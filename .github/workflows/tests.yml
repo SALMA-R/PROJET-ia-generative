@@ -1,0 +1,36 @@
+name: Tests logiciels sans modeles
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      MAINTIDOC_TEST_MODELS: "0"
+      MAINTIDOC_TEST_OLLAMA: "0"
+      MAINTIDOC_TEST_CLIP: "0"
+      MAINTIDOC_TEST_VLM: "0"
+      MAINTIDOC_VLM_ENABLED: "false"
+      MAINTIDOC_MM_CLIP_ENABLED: "false"
+      MAINTIDOC_MM_RERANKER_ENABLED: "false"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements/*.txt
+      - name: Dependances CPU, aucun poids
+        run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -c requirements/constraints-all.txt -r requirements/application.txt -r requirements/dev.txt -e .
+      - run: python -m pip check
+      - run: python -m ruff check src scripts tests
+      - run: python -m ruff format --check src scripts tests
+      - run: python -m pytest -q --junitxml=artifacts/ci.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-windows
+          path: artifacts/ci.xml

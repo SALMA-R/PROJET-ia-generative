@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "Passage": {
+      "additionalProperties": false,
+      "properties": {
+        "passage_id": {
+          "minLength": 1,
+          "title": "Passage Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_group": {
+          "minLength": 1,
+          "title": "Document Group",
+          "type": "string"
+        },
+        "document": {
+          "minLength": 1,
+          "title": "Document",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "equipment_family": {
+          "minLength": 1,
+          "title": "Equipment Family",
+          "type": "string"
+        },
+        "modality": {
+          "default": "text",
+          "enum": [
+            "text",
+            "caption",
+            "ocr"
+          ],
+          "title": "Modality",
+          "type": "string"
+        },
+        "figure_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Figure Id"
+        },
+        "allowed_groups": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Allowed Groups",
+          "type": "array"
+        },
+        "source_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "passage_id",
+        "text",
+        "document_id",
+        "document_group",
+        "document",
+        "version",
+        "page",
+        "equipment_family",
+        "allowed_groups",
+        "source_sha256"
+      ],
+      "title": "Passage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "example_id": {
+      "minLength": 1,
+      "title": "Example Id",
+      "type": "string"
+    },
+    "query_id": {
+      "minLength": 1,
+      "title": "Query Id",
+      "type": "string"
+    },
+    "question": {
+      "maxLength": 2000,
+      "minLength": 3,
+      "title": "Question",
+      "type": "string"
+    },
+    "question_document_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Question Document Ids",
+      "type": "array"
+    },
+    "query_groups": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Query Groups",
+      "type": "array"
+    },
+    "positive": {
+      "$ref": "#/$defs/Passage"
+    },
+    "hard_negative": {
+      "$ref": "#/$defs/Passage"
+    },
+    "negative_rationale": {
+      "maxLength": 1000,
+      "minLength": 10,
+      "title": "Negative Rationale",
+      "type": "string"
+    },
+    "annotator": {
+      "minLength": 1,
+      "title": "Annotator",
+      "type": "string"
+    },
+    "reviewer": {
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "verified": {
+      "default": false,
+      "title": "Verified",
+      "type": "boolean"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "source_permission": {
+      "minLength": 3,
+      "title": "Source Permission",
+      "type": "string"
+    }
+  },
+  "required": [
+    "example_id",
+    "query_id",
+    "question",
+    "question_document_ids",
+    "query_groups",
+    "positive",
+    "hard_negative",
+    "negative_rationale",
+    "annotator",
+    "reviewer",
+    "synthetic",
+    "source_permission"
+  ],
+  "title": "VerifiedTriplet",
+  "type": "object"
+}

@@ -1,0 +1,155 @@
+{
+  "time_utc": "2026-11-17T17:36:21.389032+00:00",
+  "memory_free_gib": 2.8447303771972656,
+  "minimum_free_gib": 5.0,
+  "disk_free_gib": 369.3766670227051,
+  "downloads_executed": false,
+  "heavy_models_loaded_by_this_check": false,
+  "bge": {
+    "path": "C:\\Users\\ASUS\\Desktop\\projet ia generative\\models\\bge-m3\\pytorch_model.bin",
+    "bytes": 2271145830,
+    "sha256_matches_official": true,
+    "cache_status": "cached"
+  },
+  "http": {
+    "api": {
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"services\":{\"ollama\":\"ok\",\"bge_m3\":\"cached\",\"auth\":\"configured\",\"qdrant\":\"ok\"}}"
+    },
+    "streamlit": {
+      "status": 200,
+      "body": "ok"
+    },
+    "qdrant": {
+      "status": 200,
+      "body": "{\"title\":\"qdrant - vector search engine\",\"version\":\"1.20.0\",\"commit\":\"222b2e44ab1c3f17e8246396ead6558e45041df7\"}"
+    },
+    "ollama": {
+      "status": 200,
+      "body": "{\"models\":[{\"name\":\"qwen2.5:3b\",\"model\":\"qwen2.5:3b\",\"modified_at\":\"2026-11-17T17:29:00.6717527Z\",\"size\":1929912432,\"digest\":\"357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"3.1B\",\"quantization_level\":\"Q4_K_M\",\"context_length\":32768,\"embedding_length\":2048},\"capabilities\":[\"completion\",\"tools\"]}]}"
+    },
+    "ollama_loaded": {
+      "status": 200,
+      "body": "{\"models\":[]}"
+    }
+  },
+  "qwen": {
+    "name": "qwen2.5:3b",
+    "bytes": 1929912432,
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "manifest_verified": true,
+    "blobs": [
+      {
+        "bytes": 487,
+        "matches": true
+      },
+      {
+        "bytes": 1929903008,
+        "matches": true
+      },
+      {
+        "bytes": 68,
+        "matches": true
+      },
+      {
+        "bytes": 1482,
+        "matches": true
+      },
+      {
+        "bytes": 7387,
+        "matches": true
+      }
+    ]
+  },
+  "dependencies": {
+    "fastapi": {
+      "version": "0.163.1",
+      "module_present": true
+    },
+    "streamlit": {
+      "version": "1.67.0",
+      "module_present": true
+    },
+    "uvicorn": {
+      "version": "0.54.0",
+      "module_present": true
+    },
+    "PyMuPDF": {
+      "version": "1.27.2",
+      "module_present": true
+    },
+    "qdrant-client": {
+      "version": "1.20.0",
+      "module_present": true
+    },
+    "langchain": {
+      "version": "1.5.0",
+      "module_present": true
+    },
+    "langchain-ollama": {
+      "version": "1.1.0",
+      "module_present": true
+    },
+    "torch": {
+      "version": "2.15.0",
+      "module_present": true
+    },
+    "sentence-transformers": {
+      "version": "6.3.0",
+      "module_present": true
+    },
+    "transformers": {
+      "version": "5.23.0",
+      "module_present": true
+    },
+    "python-multipart": {
+      "version": "0.0.34",
+      "module_present": true
+    }
+  },
+  "collection": {
+    "name": "maintidoc_text_v1",
+    "points": 0,
+    "vectors": {
+      "size": 1024,
+      "distance": "Cosine",
+      "hnsw_config": null,
+      "quantization_config": null,
+      "on_disk": null,
+      "memory": null,
+      "datatype": null,
+      "multivector_config": null
+    },
+    "payload_indexes": [
+      "document_id",
+      "allowed_groups"
+    ]
+  },
+  "checks": {
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    },
+    "pytest": {
+      "exit_code": 0,
+      "stdout": ".ss...............................................                       [100%]\n============================== warnings summary ===============================\ntests/security/test_access.py::test_qdrant_acl_sources_and_dedup\n  C:\\Users\\ASUS\\Desktop\\projet ia generative\\src\\maintidoc\\retrieval\\qdrant.py:20: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.\n    self.client.create_payload_index(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_live_services.py:55: Poids BGE-M3 non activés\nSKIPPED [1] tests\\integration\\test_live_services.py:66: Inférence Ollama non activée\n48 passed, 2 skipped, 1 warning in 17.56s",
+      "stderr": ""
+    }
+  },
+  "tests": {
+    "tests": 50,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "passed": 48
+  },
+  "memory_free_after_checks_gib": 2.902393341064453,
+  "decision": "No heavy inference or ingestion: memory below configured guard",
+  "smoke_executed": false
+}

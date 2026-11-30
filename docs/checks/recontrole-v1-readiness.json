@@ -1,0 +1,48 @@
+{
+  "time_utc": "2026-11-17T17:41:02.021239+00:00",
+  "memory_free_gib": 3.0589447021484375,
+  "required_gib": 5.0,
+  "disk_free_gib": 369.3335609436035,
+  "downloads": false,
+  "model_inference": false,
+  "services": {
+    "api": {
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"services\":{\"ollama\":\"ok\",\"bge_m3\":\"cached\",\"auth\":\"configured\",\"qdrant\":\"ok\"}}"
+    },
+    "streamlit": {
+      "status": 200,
+      "body": "ok"
+    },
+    "qdrant": {
+      "status": 200,
+      "body": "{\"title\":\"qdrant - vector search engine\",\"version\":\"1.20.0\",\"commit\":\"222b2e44ab1c3f17e8246396ead6558e45041df7\"}"
+    },
+    "ollama": {
+      "status": 200,
+      "body": "{\"models\":[{\"name\":\"qwen2.5:3b\",\"model\":\"qwen2.5:3b\",\"modified_at\":\"2026-11-17T17:29:00.6717527Z\",\"size\":1929912432,\"digest\":\"357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen2\",\"families\":[\"qwen2\"],\"parameter_size\":\"3.1B\",\"quantization_level\":\"Q4_K_M\",\"context_length\":32768,\"embedding_length\":2048},\"capabilities\":[\"completion\",\"tools\"]}]}"
+    },
+    "ollama_loaded": {
+      "status": 200,
+      "body": "{\"models\":[]}"
+    }
+  },
+  "bge": {
+    "cache_status": "cached",
+    "exists": true,
+    "bytes": 2271145830,
+    "sha256_verified": true
+  },
+  "qwen": {
+    "name": "qwen2.5:3b",
+    "bytes": 1929912432,
+    "manifest_verified": true,
+    "all_blobs_verified": true
+  },
+  "collection": {
+    "name": "maintidoc_text_v1",
+    "points": 0
+  },
+  "memory_free_after_verification_gib": 3.138378143310547,
+  "can_attempt_smoke": false
+}

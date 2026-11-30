@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-21",
+  "purpose": "SQLite tracking smoke, no model and no training",
+  "mlflow_version": "3.18.0",
+  "sqlalchemy_version": "2.1.9",
+  "alembic_version": "1.20.1",
+  "run_id": "4afcebb2e85b4a98b0fff685611e2868",
+  "status": "FINISHED",
+  "metrics": {},
+  "existing_packages_changed": [],
+  "training_runs": 0,
+  "model_inferences": 0,
+  "database": "artifacts/mlflow-smoke-20261121.db"
+}

@@ -1,0 +1,18 @@
+{
+  "api": {
+    "http_status": 200,
+    "body": {
+      "status": "degraded",
+      "services": {
+        "ollama": "unavailable",
+        "bge_m3": "model_missing",
+        "auth": "configured",
+        "qdrant": "unavailable"
+      }
+    }
+  },
+  "streamlit": {
+    "http_status": 200,
+    "body": "Streamlit health OK"
+  }
+}

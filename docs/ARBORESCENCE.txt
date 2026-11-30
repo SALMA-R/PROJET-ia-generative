@@ -1,0 +1,207 @@
+MaintiDoc V1 - profils academic/light ; hors environnements et sorties volumineuses.
+
+projet ia generative/
+|-- .vscode/
+|   `-- settings.json
+|-- configs/
+|   |-- demo-users.json
+|   `-- README.md
+|-- data/
+|   |-- evaluation/
+|   |   `-- .gitkeep
+|   |-- interim/
+|   |   `-- .gitkeep
+|   |-- processed/
+|   |   `-- .gitkeep
+|   |-- professor/
+|   |   `-- .gitkeep
+|   |-- raw/
+|   |   |-- demo/
+|   |   |   |-- DEMO_compresseur_C200.pdf
+|   |   |   |-- DEMO_pompe_P100.pdf
+|   |   |   `-- manifest.json
+|   |   |-- images/
+|   |   |   `-- .gitkeep
+|   |   |-- pdfs/
+|   |   |   `-- .gitkeep
+|   |   `-- uploads/
+|   |       |-- 580a7b0c7eb385322c4710c9480bdb3c8d2e88ae570f05eeb8e4b1922497c3c7.pdf
+|   |       `-- fb87caf41fb792ab3b815ba7c69d3b247231809d2a6b3ada9acb6b3ecfc4e47f.pdf
+|   |-- volumes/
+|   |   `-- .gitkeep
+|   `-- README.md
+|-- docs/
+|   |-- checks/
+|   |   |-- .gitkeep
+|   |   |-- code-checks.json
+|   |   |-- dependencies-all.json
+|   |   |-- dependency-resolution.log
+|   |   |-- environment.json
+|   |   |-- execution-v1-current.json
+|   |   |-- execution-v1-tests.log
+|   |   |-- execution-v1-tests.xml
+|   |   |-- final-checks.json
+|   |   |-- finalisation-v1-current.json
+|   |   |-- finalisation-v1-tests.log
+|   |   |-- finalisation-v1-tests.xml
+|   |   |-- light-documentation-final.json
+|   |   |-- light-downloads.json
+|   |   |-- light-e5-probe.json
+|   |   |-- light-final-tests.log
+|   |   |-- light-first-rag-real.json
+|   |   |-- light-ingestion-real.json
+|   |   |-- light-model-sources.json
+|   |   |-- light-resume-2026-11-19.json
+|   |   |-- light-unit-tests.log
+|   |   |-- light-unit-tests.xml
+|   |   |-- models-download-verification.json
+|   |   |-- models-official-sources.json
+|   |   |-- offline-editable-limitation.json
+|   |   |-- package-metadata.json
+|   |   |-- phase1-install.log
+|   |   |-- phase1-live-startup.json
+|   |   |-- phase1-tests.log
+|   |   |-- phase1-tests.xml
+|   |   |-- phase1-validation.json
+|   |   |-- powershell-syntax.json
+|   |   |-- preparation-audit-before.json
+|   |   |-- preparation-audit.json
+|   |   |-- profil-leger-checks.json
+|   |   |-- profil-leger-proposition.json
+|   |   |-- profil-leger-readiness.json
+|   |   |-- profil-leger-tests.xml
+|   |   |-- recontrole-v1-readiness.json
+|   |   |-- smoke-v1-real-2026-11-17.json
+|   |   |-- smoke-v1-real.json
+|   |   |-- validation-v1-baseline.xml
+|   |   |-- validation-v1-final.json
+|   |   |-- validation-v1-model-readiness.json
+|   |   |-- validation-v1-runtime.json
+|   |   |-- validation-v1-tests.log
+|   |   `-- validation-v1-tests.xml
+|   |-- phases/
+|   |   |-- .gitkeep
+|   |   |-- DEMO_V1.md
+|   |   |-- FICHIERS_V1.md
+|   |   |-- L1.1_CADRAGE_ARCHITECTURE.md
+|   |   |-- L1.2_INGESTION.md
+|   |   |-- L1.3_INDEX_QDRANT.md
+|   |   |-- L1.4_API_RAG.md
+|   |   |-- L1.5_INTERFACE.md
+|   |   |-- L1.6_TESTS.md
+|   |   `-- README.md
+|   |-- ARBORESCENCE.txt
+|   |-- ARCHITECTURE.md
+|   |-- AUDIT_PREPARATION.md
+|   |-- CHECKLIST_VALIDATION_V1.md
+|   |-- COMPATIBILITE.md
+|   |-- ENVIRONNEMENT.md
+|   |-- FICHIERS_CREES.md
+|   |-- PLAN.md
+|   |-- PROFIL_LEGER_V1.md
+|   `-- RAPPORT_VALIDATION_V1.md
+|-- evaluation/
+|   `-- README.md
+|-- infra/
+|   `-- docker/
+|       |-- compose.qdrant.yml
+|       `-- README.md
+|-- notebooks/
+|   |-- .gitkeep
+|   `-- README.md
+|-- requirements/
+|   |-- base.txt
+|   |-- constraints-all.txt
+|   |-- demo.txt
+|   |-- dev.txt
+|   |-- phase1.lock.txt
+|   |-- phase1.txt
+|   |-- phase2.txt
+|   |-- phase3.txt
+|   |-- phase4.txt
+|   |-- prep.lock.txt
+|   `-- training.txt
+|-- scripts/
+|   |-- bootstrap.ps1
+|   |-- check_environment.py
+|   |-- create_demo_pdfs.py
+|   |-- download_bge.py
+|   |-- download_light.py
+|   |-- ingest_local.py
+|   |-- setup_demo.py
+|   |-- smoke_v1.py
+|   |-- use_profile.ps1
+|   `-- validate_v1.py
+|-- src/
+|   `-- maintidoc/
+|       |-- agents/
+|       |   `-- __init__.py
+|       |-- api/
+|       |   |-- __init__.py
+|       |   |-- app.py
+|       |   `-- schemas.py
+|       |-- bots/
+|       |   `-- __init__.py
+|       |-- core/
+|       |   |-- __init__.py
+|       |   |-- errors.py
+|       |   |-- profile.py
+|       |   |-- resources.py
+|       |   |-- settings.py
+|       |   `-- worker.py
+|       |-- evaluation/
+|       |   `-- __init__.py
+|       |-- generation/
+|       |   |-- __init__.py
+|       |   |-- ollama.py
+|       |   |-- ollama_worker.py
+|       |   `-- rag.py
+|       |-- ingestion/
+|       |   |-- __init__.py
+|       |   |-- chunking.py
+|       |   |-- models.py
+|       |   |-- pdf.py
+|       |   `-- service.py
+|       |-- mcp_server/
+|       |   `-- __init__.py
+|       |-- multimodal/
+|       |   `-- __init__.py
+|       |-- retrieval/
+|       |   |-- __init__.py
+|       |   |-- e5.py
+|       |   |-- e5_worker.py
+|       |   |-- embeddings.py
+|       |   `-- qdrant.py
+|       |-- security/
+|       |   |-- __init__.py
+|       |   `-- auth.py
+|       |-- storage/
+|       |   `-- __init__.py
+|       |-- training/
+|       |   `-- __init__.py
+|       |-- ui/
+|       |   |-- __init__.py
+|       |   `-- app.py
+|       `-- __init__.py
+|-- tests/
+|   |-- integration/
+|   |   |-- .gitkeep
+|   |   `-- test_live_services.py
+|   |-- security/
+|   |   |-- .gitkeep
+|   |   `-- test_access.py
+|   |-- unit/
+|   |   |-- .gitkeep
+|   |   |-- test_documents.py
+|   |   |-- test_ollama.py
+|   |   |-- test_profiles.py
+|   |   |-- test_rag.py
+|   |   |-- test_ui.py
+|   |   `-- test_validation_fixes.py
+|   |-- conftest.py
+|   `-- README.md
+|-- .env
+|-- .env.example
+|-- .gitignore
+|-- pyproject.toml
+`-- README.md

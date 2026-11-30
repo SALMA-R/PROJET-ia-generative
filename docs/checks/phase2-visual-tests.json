@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-19",
+  "scope": "phase2_pdf_visual_extraction",
+  "checks": {
+    "visual_unit_tests": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_access_and_no_write_before_authorization (test_extraction.ExtractionTests.test_access_and_no_write_before_authorization) ... ok\ntest_ambiguous_caption_abstains (test_extraction.ExtractionTests.test_ambiguous_caption_abstains) ... ok\ntest_chunk_links_only_from_same_source_and_groups (test_extraction.ExtractionTests.test_chunk_links_only_from_same_source_and_groups) ... ok\ntest_demo_pdfs_contain_no_figures (test_extraction.ExtractionTests.test_demo_pdfs_contain_no_figures) ... ok\ntest_embedded_vector_and_originals (test_extraction.ExtractionTests.test_embedded_vector_and_originals) ... ok\ntest_empty_page_and_previews (test_extraction.ExtractionTests.test_empty_page_and_previews) ... ok\ntest_idempotence_and_tamper (test_extraction.ExtractionTests.test_idempotence_and_tamper) ... ok\ntest_limits_invalid_encrypted_and_memory (test_extraction.ExtractionTests.test_limits_invalid_encrypted_and_memory) ... ok\ntest_rotation_keeps_actual_pixels (test_extraction.ExtractionTests.test_rotation_keeps_actual_pixels) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.608s\n\nOK\n"
+    },
+    "preparation_regression_tests": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_answer_abstention (test_contracts.ContractsTest.test_answer_abstention) ... ok\ntest_asset_provenance_and_photo (test_contracts.ContractsTest.test_asset_provenance_and_photo) ... ok\ntest_citation (test_contracts.ContractsTest.test_citation) ... ok\ntest_grade (test_contracts.ContractsTest.test_grade) ... ok\ntest_leakage_and_duplicates (test_contracts.ContractsTest.test_leakage_and_duplicates) ... ok\ntest_region (test_contracts.ContractsTest.test_region) ... ok\ntest_unknown_field (test_contracts.ContractsTest.test_unknown_field) ... ok\ntest_valid_splits (test_contracts.ContractsTest.test_valid_splits) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\n"
+    },
+    "ruff_project": {
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    "format_visual": {
+      "exit_code": 0,
+      "stdout": "9 files already formatted\n",
+      "stderr": ""
+    },
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    "demo_cli": {
+      "exit_code": 0,
+      "stdout": "[\n  {\n    \"document\": \"DEMO_pompe_P100.pdf\",\n    \"pages\": 2,\n    \"visual_candidates\": 0,\n    \"page_previews\": 2,\n    \"manifest\": \"data\\\\processed\\\\phase2\\\\42e5a36fee108fbc54003c43d0d368b4a10f5898e3fe01d4540fbbaff8aa3f16\\\\manifest.json\",\n    \"warnings\": [\n      \"Page 1 : aucun objet visuel détecté.\",\n      \"Page 2 : aucun objet visuel détecté.\"\n    ]\n  },\n  {\n    \"document\": \"DEMO_compresseur_C200.pdf\",\n    \"pages\": 1,\n    \"visual_candidates\": 0,\n    \"page_previews\": 1,\n    \"manifest\": \"data\\\\processed\\\\phase2\\\\5d0de2027b815c994db9b13f595f8e148965e20c69850210d86056829e1a8d7b\\\\manifest.json\",\n    \"warnings\": [\n      \"Page 1 : aucun objet visuel détecté.\"\n    ]\n  }\n]\n",
+      "stderr": ""
+    }
+  },
+  "syntax_files": 62,
+  "syntax_errors": 0,
+  "missing_local_links": [],
+  "new_dependencies": [],
+  "full_v1_suite_rerun": false,
+  "v1_generative_smoke_rerun": false,
+  "model_runs": [],
+  "downloads": [],
+  "gallery_links_verified": true,
+  "visual_inspection": {
+    "demo_previews": 3,
+    "positive_fixture_assets": 2,
+    "issues_observed": []
+  }
+}

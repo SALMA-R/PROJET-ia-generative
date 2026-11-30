@@ -1,0 +1,317 @@
+{
+  "scope": "phase2_visual_extraction_only",
+  "date": "2026-11-19",
+  "ram_before_gib": 3.082347869873047,
+  "demo": [
+    {
+      "document": "DEMO_pompe_P100.pdf",
+      "source_sha256": "9ac0e03cb472149158550e7c4770d0f5e95f900c17568b86a0629ee21a56fa44",
+      "source_unchanged": true,
+      "v1_text_extraction_unchanged": true,
+      "pages": 2,
+      "visual_candidates": 0,
+      "previews": [
+        {
+          "path": "data\\processed\\phase2\\42e5a36fee108fbc54003c43d0d368b4a10f5898e3fe01d4540fbbaff8aa3f16\\assets\\0ab31710-9ef2-5173-9291-e22e18aae64d\\prepared.png",
+          "figure_id": "p001-v001",
+          "page": 1,
+          "metadata": {
+            "name": "DEMO_pompe_P100.pdf",
+            "version": "1.0",
+            "equipment_family": "pompes",
+            "allowed_groups": [
+              "pompes"
+            ],
+            "synthetic": true
+          },
+          "kind": "page_render",
+          "width": 717,
+          "height": 1014
+        },
+        {
+          "path": "data\\processed\\phase2\\42e5a36fee108fbc54003c43d0d368b4a10f5898e3fe01d4540fbbaff8aa3f16\\assets\\7dd2a60e-d8ce-5be8-a6c4-c8c5b3634027\\prepared.png",
+          "figure_id": "p002-v001",
+          "page": 2,
+          "metadata": {
+            "name": "DEMO_pompe_P100.pdf",
+            "version": "1.0",
+            "equipment_family": "pompes",
+            "allowed_groups": [
+              "pompes"
+            ],
+            "synthetic": true
+          },
+          "kind": "page_render",
+          "width": 717,
+          "height": 1014
+        }
+      ],
+      "warnings": [
+        "Page 1 : aucun objet visuel détecté.",
+        "Page 2 : aucun objet visuel détecté."
+      ],
+      "authorized_read_verified": true
+    },
+    {
+      "document": "DEMO_compresseur_C200.pdf",
+      "source_sha256": "03e9438426af92379fd31e34a72be75daa27be40033186bb269160de125accd3",
+      "source_unchanged": true,
+      "v1_text_extraction_unchanged": true,
+      "pages": 1,
+      "visual_candidates": 0,
+      "previews": [
+        {
+          "path": "data\\processed\\phase2\\5d0de2027b815c994db9b13f595f8e148965e20c69850210d86056829e1a8d7b\\assets\\be819207-8f59-5cc5-a769-01a3ad903877\\prepared.png",
+          "figure_id": "p001-v001",
+          "page": 1,
+          "metadata": {
+            "name": "DEMO_compresseur_C200.pdf",
+            "version": "1.0",
+            "equipment_family": "compresseurs",
+            "allowed_groups": [
+              "compresseurs"
+            ],
+            "synthetic": true
+          },
+          "kind": "page_render",
+          "width": 717,
+          "height": 1014
+        }
+      ],
+      "warnings": [
+        "Page 1 : aucun objet visuel détecté."
+      ],
+      "cross_group_read_refused": true
+    }
+  ],
+  "models_loaded": false,
+  "downloads": [],
+  "qdrant_writes": false,
+  "positive_fixture": {
+    "source": "artifacts\\phase2-visual\\SYNTHETIC_TEST_ONLY.pdf",
+    "not_part_of_v1_corpus": true,
+    "assets": [
+      {
+        "path": "artifacts\\phase2-visual\\extraction\\4cabb16c5210b03a1d70914d0f59dd73f36725c477ee70647ce8fbddfbb6ba41\\assets\\e11bc3e7-c12c-5462-a771-2f792712b763\\prepared.png",
+        "record": {
+          "asset": {
+            "asset_id": "e11bc3e7-c12c-5462-a771-2f792712b763",
+            "sha256": "dd5aa3028113d5dc04777bb1b4a36180a8d4917daf6005c1c783e57d33e1a970",
+            "kind": "embedded_image",
+            "metadata": {
+              "name": "SYNTHETIC_TEST_ONLY.pdf",
+              "version": "test-1",
+              "equipment_family": "pompes",
+              "allowed_groups": [
+                "pompes"
+              ],
+              "synthetic": true
+            },
+            "document_id": "fd1a2c8990b497e1f1902294d7eb2a2efd701b71f7973e0361d2454c72268d82",
+            "page": 1,
+            "region": {
+              "x0": 0.09523809523809523,
+              "y0": 0.11538461538461539,
+              "x1": 0.5238095238095238,
+              "y1": 0.34615384615384615
+            },
+            "extraction_version": "pdf-visual-1"
+          },
+          "figure_id": "p001-v001",
+          "method": "embedded_image",
+          "source_pdf_sha256": "391cc42122d3fff9db9a162a4272020dcd3400706d82c5d5bddca8dafc5bdfbb",
+          "original_path": "assets/e11bc3e7-c12c-5462-a771-2f792712b763/original.png",
+          "original_sha256": "28fb817561541a9765e2c04f31a0d58621eae1ff75e6705323cfdf7f17486cc3",
+          "prepared_path": "assets/e11bc3e7-c12c-5462-a771-2f792712b763/prepared.png",
+          "prepared_sha256": "dd5aa3028113d5dc04777bb1b4a36180a8d4917daf6005c1c783e57d33e1a970",
+          "width": 268,
+          "height": 179,
+          "rotation": 0,
+          "caption": {
+            "text_block_id": "9b06007f-0b97-5328-bb29-d8842089c539",
+            "text": "Figure 1 - Mire de test bicolore",
+            "region": {
+              "x0": 0.09523809523809523,
+              "y0": 0.36187500586876503,
+              "x1": 0.45038088843936014,
+              "y1": 0.39094038743239184
+            },
+            "method": "unique_caption_geometry",
+            "passage_ids": []
+          },
+          "nearby_text": [
+            {
+              "text_block_id": "b5bc1e0f-d4db-5349-9932-52e1b1950e9a",
+              "text": "SYNTHETIC TEST FIXTURE - NOT AN INDUSTRIAL MANUAL",
+              "region": {
+                "x0": 0.05952380952380952,
+                "y0": 0.025336536994347205,
+                "x1": 0.8031237647646949,
+                "y1": 0.05440192222595215
+              },
+              "method": "nearby_geometry",
+              "passage_ids": []
+            }
+          ],
+          "semantic_status": "unclassified_visual"
+        },
+        "qdrant_payload": {
+          "schema_version": 2,
+          "asset_id": "e11bc3e7-c12c-5462-a771-2f792712b763",
+          "figure_id": "p001-v001",
+          "document_id": "fd1a2c8990b497e1f1902294d7eb2a2efd701b71f7973e0361d2454c72268d82",
+          "metadata": {
+            "name": "SYNTHETIC_TEST_ONLY.pdf",
+            "version": "test-1",
+            "equipment_family": "pompes",
+            "allowed_groups": [
+              "pompes"
+            ],
+            "synthetic": true
+          },
+          "allowed_groups": [
+            "pompes"
+          ],
+          "page": 1,
+          "region": {
+            "x0": 0.09523809523809523,
+            "y0": 0.11538461538461539,
+            "x1": 0.5238095238095238,
+            "y1": 0.34615384615384615
+          },
+          "source_pdf_sha256": "391cc42122d3fff9db9a162a4272020dcd3400706d82c5d5bddca8dafc5bdfbb",
+          "prepared_sha256": "dd5aa3028113d5dc04777bb1b4a36180a8d4917daf6005c1c783e57d33e1a970",
+          "method": "embedded_image",
+          "semantic_status": "unclassified_visual",
+          "caption": {
+            "text_block_id": "9b06007f-0b97-5328-bb29-d8842089c539",
+            "text": "Figure 1 - Mire de test bicolore",
+            "region": {
+              "x0": 0.09523809523809523,
+              "y0": 0.36187500586876503,
+              "x1": 0.45038088843936014,
+              "y1": 0.39094038743239184
+            },
+            "method": "unique_caption_geometry",
+            "passage_ids": []
+          },
+          "nearby_text": [
+            {
+              "text_block_id": "b5bc1e0f-d4db-5349-9932-52e1b1950e9a",
+              "text": "SYNTHETIC TEST FIXTURE - NOT AN INDUSTRIAL MANUAL",
+              "region": {
+                "x0": 0.05952380952380952,
+                "y0": 0.025336536994347205,
+                "x1": 0.8031237647646949,
+                "y1": 0.05440192222595215
+              },
+              "method": "nearby_geometry",
+              "passage_ids": []
+            }
+          ],
+          "extraction_version": "pdf-visual-1",
+          "embedding_status": "pending",
+          "retrieval_eligible": true
+        }
+      },
+      {
+        "path": "artifacts\\phase2-visual\\extraction\\4cabb16c5210b03a1d70914d0f59dd73f36725c477ee70647ce8fbddfbb6ba41\\assets\\4f582a4e-b86d-520a-b538-bf421a1fc8b4\\prepared.png",
+        "record": {
+          "asset": {
+            "asset_id": "4f582a4e-b86d-520a-b538-bf421a1fc8b4",
+            "sha256": "59e942f5d2f54f0ac5e1416308c914dbd10d90fa1a2f4c8e2cfdd64855064d83",
+            "kind": "vector_candidate",
+            "metadata": {
+              "name": "SYNTHETIC_TEST_ONLY.pdf",
+              "version": "test-1",
+              "equipment_family": "pompes",
+              "allowed_groups": [
+                "pompes"
+              ],
+              "synthetic": true
+            },
+            "document_id": "fd1a2c8990b497e1f1902294d7eb2a2efd701b71f7973e0361d2454c72268d82",
+            "page": 1,
+            "region": {
+              "x0": 0.09523809523809523,
+              "y0": 0.5769230769230769,
+              "x1": 0.5238095238095238,
+              "y1": 0.7307692307692307
+            },
+            "extraction_version": "pdf-visual-1"
+          },
+          "figure_id": "p001-v002",
+          "method": "vector_render",
+          "source_pdf_sha256": "391cc42122d3fff9db9a162a4272020dcd3400706d82c5d5bddca8dafc5bdfbb",
+          "original_path": null,
+          "original_sha256": null,
+          "prepared_path": "assets/4f582a4e-b86d-520a-b538-bf421a1fc8b4/prepared.png",
+          "prepared_sha256": "59e942f5d2f54f0ac5e1416308c914dbd10d90fa1a2f4c8e2cfdd64855064d83",
+          "width": 268,
+          "height": 120,
+          "rotation": 0,
+          "caption": {
+            "text_block_id": "100c7a9c-114a-55ef-b87a-eb2f14243095",
+            "text": "Schema 2 - Trace vectoriel de test",
+            "region": {
+              "x0": 0.09523809523809523,
+              "y0": 0.7503365149864784,
+              "x1": 0.49406658354259675,
+              "y1": 0.7794019258939303
+            },
+            "method": "unique_caption_geometry",
+            "passage_ids": []
+          },
+          "nearby_text": [],
+          "semantic_status": "unclassified_visual"
+        },
+        "qdrant_payload": {
+          "schema_version": 2,
+          "asset_id": "4f582a4e-b86d-520a-b538-bf421a1fc8b4",
+          "figure_id": "p001-v002",
+          "document_id": "fd1a2c8990b497e1f1902294d7eb2a2efd701b71f7973e0361d2454c72268d82",
+          "metadata": {
+            "name": "SYNTHETIC_TEST_ONLY.pdf",
+            "version": "test-1",
+            "equipment_family": "pompes",
+            "allowed_groups": [
+              "pompes"
+            ],
+            "synthetic": true
+          },
+          "allowed_groups": [
+            "pompes"
+          ],
+          "page": 1,
+          "region": {
+            "x0": 0.09523809523809523,
+            "y0": 0.5769230769230769,
+            "x1": 0.5238095238095238,
+            "y1": 0.7307692307692307
+          },
+          "source_pdf_sha256": "391cc42122d3fff9db9a162a4272020dcd3400706d82c5d5bddca8dafc5bdfbb",
+          "prepared_sha256": "59e942f5d2f54f0ac5e1416308c914dbd10d90fa1a2f4c8e2cfdd64855064d83",
+          "method": "vector_render",
+          "semantic_status": "unclassified_visual",
+          "caption": {
+            "text_block_id": "100c7a9c-114a-55ef-b87a-eb2f14243095",
+            "text": "Schema 2 - Trace vectoriel de test",
+            "region": {
+              "x0": 0.09523809523809523,
+              "y0": 0.7503365149864784,
+              "x1": 0.49406658354259675,
+              "y1": 0.7794019258939303
+            },
+            "method": "unique_caption_geometry",
+            "passage_ids": []
+          },
+          "nearby_text": [],
+          "extraction_version": "pdf-visual-1",
+          "embedding_status": "pending",
+          "retrieval_eligible": true
+        }
+      }
+    ]
+  },
+  "ram_after_gib": 3.0628433227539062
+}

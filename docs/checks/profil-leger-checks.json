@@ -1,0 +1,12 @@
+{
+  "ruff": {
+    "exit_code": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  "pytest": {
+    "exit_code": 0,
+    "stdout": ".ss...............................................                       [100%]\n============================== warnings summary ===============================\ntests/security/test_access.py::test_qdrant_acl_sources_and_dedup\n  C:\\Users\\ASUS\\Desktop\\projet ia generative\\src\\maintidoc\\retrieval\\qdrant.py:20: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.\n    self.client.create_payload_index(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_live_services.py:55: Poids BGE-M3 non activés\nSKIPPED [1] tests\\integration\\test_live_services.py:66: Inférence Ollama non activée\n48 passed, 2 skipped, 1 warning in 18.34s\n",
+    "stderr": ""
+  }
+}

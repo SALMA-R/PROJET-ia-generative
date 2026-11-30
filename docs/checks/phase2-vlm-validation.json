@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-19",
+  "scope": "vlm_module_without_real_inference",
+  "checks": {
+    "vlm_simulated_and_photo_tests": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_acl_before_model_input (test_analysis.PhotoAndAnalysisTests.test_acl_before_model_input) ... ok\ntest_cache_missing_and_changed_no_worker (test_analysis.PhotoAndAnalysisTests.test_cache_missing_and_changed_no_worker) ... ok\ntest_clarification_does_not_publish_model_diagnosis (test_analysis.PhotoAndAnalysisTests.test_clarification_does_not_publish_model_diagnosis) ... ok\ntest_disabled_vlm_skips_retrieval_and_worker (test_analysis.PhotoAndAnalysisTests.test_disabled_vlm_skips_retrieval_and_worker) ... ok\ntest_forged_reference_quote_page_and_unsupported_number (test_analysis.PhotoAndAnalysisTests.test_forged_reference_quote_page_and_unsupported_number) ... ok\ntest_invalid_photos_and_limits (test_analysis.PhotoAndAnalysisTests.test_invalid_photos_and_limits) ... ok\ntest_low_quality_no_model_call (test_analysis.PhotoAndAnalysisTests.test_low_quality_no_model_call) ... ok\ntest_model_reports_unreadable (test_analysis.PhotoAndAnalysisTests.test_model_reports_unreadable) ... ok\ntest_no_source_no_generation (test_analysis.PhotoAndAnalysisTests.test_no_source_no_generation) ... ok\ntest_no_visual_citation_without_verified_pixels (test_analysis.PhotoAndAnalysisTests.test_no_visual_citation_without_verified_pixels) ... ok\ntest_photo_access_is_owner_only_and_tamper_refused (test_analysis.PhotoAndAnalysisTests.test_photo_access_is_owner_only_and_tamper_refused) ... ok\ntest_photo_original_orientation_and_metadata (test_analysis.PhotoAndAnalysisTests.test_photo_original_orientation_and_metadata) ... ok\ntest_semantic_rejection_and_unknown_used_source (test_analysis.PhotoAndAnalysisTests.test_semantic_rejection_and_unknown_used_source) ... ok\ntest_success_is_explicitly_simulated_and_citation_is_exact (test_analysis.PhotoAndAnalysisTests.test_success_is_explicitly_simulated_and_citation_is_exact) ... ok\ntest_vlm_failure_unloads_and_returns_safe_error (test_analysis.PhotoAndAnalysisTests.test_vlm_failure_unloads_and_returns_safe_error) ... ok\ntest_blank_photo_clarifies_without_vlm (test_api_ui.ImageApiTests.test_blank_photo_clarifies_without_vlm) ... ok\ntest_http_auth_and_input_validation (test_api_ui.ImageApiTests.test_http_auth_and_input_validation) ... ok\ntest_http_upload_owner_access_and_simulated_analysis (test_api_ui.ImageApiTests.test_http_upload_owner_access_and_simulated_analysis) ... ok\ntest_original_v1_routes_not_modified_by_optional_app (test_api_ui.ImageApiTests.test_original_v1_routes_not_modified_by_optional_app) ... ok\ntest_text_context_is_checked_against_original_pdf (test_api_ui.ImageApiTests.test_text_context_is_checked_against_original_pdf) ... ok\ntest_disabled_mode_is_visible (test_api_ui.OptionalImageUiTests.test_disabled_mode_is_visible) ... 2026-11-19 15:41:54.038 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\nok\ntest_requires_token_without_network (test_api_ui.OptionalImageUiTests.test_requires_token_without_network) ... 2026-11-19 15:41:55.568 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\nok\n\n----------------------------------------------------------------------\nRan 22 tests in 6.282s\n\nOK\n"
+    },
+    "clip_simulated_regression": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_cache_hashes_and_inventory (test_visual_search.OfflineEncoderTests.test_cache_hashes_and_inventory) ... ok\ntest_disabled_encoder_never_starts_worker (test_visual_search.OfflineEncoderTests.test_disabled_encoder_never_starts_worker) ... ok\ntest_enabled_but_missing_cache_no_worker (test_visual_search.OfflineEncoderTests.test_enabled_but_missing_cache_no_worker) ... ok\ntest_collection_idempotence_metadata_and_acl (test_visual_search.SearchTests.test_collection_idempotence_metadata_and_acl) ... ok\ntest_conflicting_evidence_refused (test_visual_search.SearchTests.test_conflicting_evidence_refused) ... ok\ntest_empty_index_no_model_and_cleanup_on_error (test_visual_search.SearchTests.test_empty_index_no_model_and_cleanup_on_error) ... ok\ntest_forbidden_ingestion_before_mutation_and_preview_rejected (test_visual_search.SearchTests.test_forbidden_ingestion_before_mutation_and_preview_rejected) ... ok\ntest_index_verified_run_with_fake_encoder (test_visual_search.SearchTests.test_index_verified_run_with_fake_encoder) ... ok\ntest_multimodal_pipeline_simulated (test_visual_search.SearchTests.test_multimodal_pipeline_simulated) ... ok\ntest_named_vector_parameters_refused (test_visual_search.SearchTests.test_named_vector_parameters_refused) ... ok\ntest_only_forbidden_points_no_model (test_visual_search.SearchTests.test_only_forbidden_points_no_model) ... ok\ntest_payload_acl_recheck (test_visual_search.SearchTests.test_payload_acl_recheck) ... ok\ntest_reranking_only_authorized_text_slots (test_visual_search.SearchTests.test_reranking_only_authorized_text_slots) ... ok\ntest_rrf_exact_weights_duplicates_acl_and_ties (test_visual_search.SearchTests.test_rrf_exact_weights_duplicates_acl_and_ties) ... ok\ntest_server_filter_excludes_forbidden_top_hit (test_visual_search.SearchTests.test_server_filter_excludes_forbidden_top_hit) ... ok\ntest_vectors_invalid (test_visual_search.SearchTests.test_vectors_invalid) ... ok\ntest_wrong_space_dimension_and_v1_untouched (test_visual_search.SearchTests.test_wrong_space_dimension_and_v1_untouched) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.167s\n\nOK\n"
+    },
+    "extraction_regression": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_access_and_no_write_before_authorization (test_extraction.ExtractionTests.test_access_and_no_write_before_authorization) ... ok\ntest_ambiguous_caption_abstains (test_extraction.ExtractionTests.test_ambiguous_caption_abstains) ... ok\ntest_chunk_links_only_from_same_source_and_groups (test_extraction.ExtractionTests.test_chunk_links_only_from_same_source_and_groups) ... ok\ntest_demo_pdfs_contain_no_figures (test_extraction.ExtractionTests.test_demo_pdfs_contain_no_figures) ... ok\ntest_embedded_vector_and_originals (test_extraction.ExtractionTests.test_embedded_vector_and_originals) ... ok\ntest_empty_page_and_previews (test_extraction.ExtractionTests.test_empty_page_and_previews) ... ok\ntest_idempotence_and_tamper (test_extraction.ExtractionTests.test_idempotence_and_tamper) ... ok\ntest_limits_invalid_encrypted_and_memory (test_extraction.ExtractionTests.test_limits_invalid_encrypted_and_memory) ... ok\ntest_rotation_keeps_actual_pixels (test_extraction.ExtractionTests.test_rotation_keeps_actual_pixels) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.654s\n\nOK\n"
+    },
+    "contracts_regression": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_answer_abstention (test_contracts.ContractsTest.test_answer_abstention) ... ok\ntest_asset_provenance_and_photo (test_contracts.ContractsTest.test_asset_provenance_and_photo) ... ok\ntest_citation (test_contracts.ContractsTest.test_citation) ... ok\ntest_grade (test_contracts.ContractsTest.test_grade) ... ok\ntest_leakage_and_duplicates (test_contracts.ContractsTest.test_leakage_and_duplicates) ... ok\ntest_region (test_contracts.ContractsTest.test_region) ... ok\ntest_unknown_field (test_contracts.ContractsTest.test_unknown_field) ... ok\ntest_valid_splits (test_contracts.ContractsTest.test_valid_splits) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\n"
+    },
+    "vlm_real_disabled": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_structured_abstention_on_synthetic_blank (test_vlm_real.RealVLMTest.test_structured_abstention_on_synthetic_blank) ... skipped 'VLM réel non autorisé/activé'\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK (skipped=1)\n"
+    },
+    "clip_real_disabled": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_sequential_text_and_image_dimensions (test_clip_real.RealClipTest.test_sequential_text_and_image_dimensions) ... skipped 'CLIP réel non autorisé/activé'\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK (skipped=1)\n"
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    "format": {
+      "exit_code": 0,
+      "stdout": "25 files already formatted\n",
+      "stderr": ""
+    },
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  },
+  "test_counts": {
+    "vlm_simulated_and_photo_tests": 22,
+    "clip_simulated_regression": 17,
+    "extraction_regression": 9,
+    "contracts_regression": 8
+  },
+  "successful_tests": 56,
+  "real_model_tests_deliberately_disabled": [
+    "MAINTIDOC_TEST_VLM",
+    "MAINTIDOC_TEST_CLIP"
+  ],
+  "syntax_files": 83,
+  "syntax_errors": 0,
+  "missing_local_links": [],
+  "model_downloads": [],
+  "model_inferences": [],
+  "packages_installed": [],
+  "qdrant_live_mutations": false,
+  "services_started": [],
+  "quality_metrics": null,
+  "full_v1_suite_rerun": false,
+  "v1_generative_smoke_rerun": false,
+  "ui_test_method": "Streamlit AppTest with mocked HTTP, no manual browser validation",
+  "api_test_method": "FastAPI TestClient with simulated VLM and authenticated temporary accounts",
+  "resources": {
+    "free_ram_before_gib": 4.005886077880859,
+    "free_ram_after_gib": 3.9851226806640625
+  },
+  "configured_vlm_caches": {
+    "models\\qwen2.5-vl-7b": false,
+    "models\\smolvlm-500m": false
+  },
+  "installed_versions": {
+    "Pillow": "13.0.0",
+    "PyMuPDF": "1.27.2",
+    "pydantic": "2.14.3",
+    "fastapi": "0.163.1",
+    "streamlit": "1.67.0",
+    "transformers": "5.23.0",
+    "torch": "2.15.0"
+  },
+  "heavy_model_mappings_checked_statically": [
+    "AutoModelForImageTextToText",
+    "qwen2_5_vl",
+    "idefics3"
+  ],
+  "final_documentation_links_valid": true
+}

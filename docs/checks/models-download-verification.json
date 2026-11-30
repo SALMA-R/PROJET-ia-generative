@@ -1,0 +1,76 @@
+{
+  "bge": {
+    "path": "C:\\Users\\ASUS\\Desktop\\projet ia generative\\models\\bge-m3\\pytorch_model.bin",
+    "bytes": 2271145830,
+    "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+    "matches_official": true,
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "loaded_for_inference": false
+  },
+  "qwen": {
+    "source": "https://ollama.com/library/qwen2.5:3b",
+    "name": "qwen2.5:3b",
+    "bytes": 1929912432,
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "3.1B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 2048
+    },
+    "manifest": "C:\\Users\\ASUS\\.ollama\\models\\manifests\\registry.ollama.ai\\library\\qwen2.5\\3b",
+    "manifest_matches_registry_digest": true,
+    "blobs": [
+      {
+        "file": "C:\\Users\\ASUS\\.ollama\\models\\blobs\\sha256-161ddde4c9cd07c9f1ccb4e0167c434bce72caeb3fc1844262fa66bc877b0426",
+        "bytes": 487,
+        "matches_manifest": true
+      },
+      {
+        "file": "C:\\Users\\ASUS\\.ollama\\models\\blobs\\sha256-5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+        "bytes": 1929903008,
+        "matches_manifest": true
+      },
+      {
+        "file": "C:\\Users\\ASUS\\.ollama\\models\\blobs\\sha256-66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+        "bytes": 68,
+        "matches_manifest": true
+      },
+      {
+        "file": "C:\\Users\\ASUS\\.ollama\\models\\blobs\\sha256-eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+        "bytes": 1482,
+        "matches_manifest": true
+      },
+      {
+        "file": "C:\\Users\\ASUS\\.ollama\\models\\blobs\\sha256-b5c0e5cf74cf51af1ecbc4af597cfcd13fd9925611838884a681070838a14a50",
+        "bytes": 7387,
+        "matches_manifest": true
+      }
+    ],
+    "loaded_for_inference": false
+  },
+  "loaded_ollama_models": [],
+  "bge_cache_status": "cached",
+  "memory_free_gib": 2.7955284118652344,
+  "disk_free_gib": 369.3948211669922,
+  "http": {
+    "api": {
+      "status": "ok",
+      "services": {
+        "ollama": "ok",
+        "bge_m3": "cached",
+        "auth": "configured",
+        "qdrant": "ok"
+      }
+    },
+    "streamlit_status": 200
+  },
+  "inference_executed_after_download": false,
+  "downloads_sequential": true
+}

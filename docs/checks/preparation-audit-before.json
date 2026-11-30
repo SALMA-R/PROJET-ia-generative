@@ -1,0 +1,126 @@
+{
+  "python": {
+    "exit_code": 0,
+    "stdout": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]\nC:\\Users\\ASUS\\Desktop\\projet ia generative\\.venv\\Scripts\\python.exe\nC:\\Users\\ASUS\\Desktop\\projet ia generative\\.venv\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\n64\nC:\\Users\\ASUS\\Desktop\\projet ia generative\\src\\maintidoc\\__init__.py",
+    "stderr": ""
+  },
+  "pip_version": {
+    "exit_code": 0,
+    "stdout": "pip 26.2.1 from C:\\Users\\ASUS\\Desktop\\projet ia generative\\.venv\\Lib\\site-packages\\pip (python 3.13)",
+    "stderr": ""
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found.",
+    "stderr": ""
+  },
+  "lint": {
+    "exit_code": 0,
+    "stdout": "All checks passed!",
+    "stderr": ""
+  },
+  "format": {
+    "exit_code": 0,
+    "stdout": "17 files already formatted",
+    "stderr": ""
+  },
+  "compile": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "pytest": {
+    "exit_code": 5,
+    "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0\nrootdir: C:\\Users\\ASUS\\Desktop\\projet ia generative\nconfigfile: pyproject.toml\ntestpaths: tests\nplugins: anyio-4.16.0\ncollected 0 items\n\n============================ no tests ran in 0.06s ============================",
+    "stderr": ""
+  },
+  "environment": {
+    "exit_code": 1,
+    "stdout": "{\n  \"python\": \"3.13.15\",\n  \"executable\": \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\projet ia generative\\\\.venv\\\\Scripts\\\\python.exe\",\n  \"virtualenv\": true,\n  \"python_supported\": true,\n  \"memory\": {\n    \"total_gib\": 15.29,\n    \"available_gib\": 1.21\n  },\n  \"disk_free_gib\": 376.23,\n  \"professor_pdfs\": [],\n  \"tools\": {\n    \"py\": \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Launcher\\\\py.EXE\",\n    \"pip\": \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Scripts\\\\pip.EXE\",\n    \"ollama\": \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Programs\\\\Ollama\\\\ollama.EXE\",\n    \"docker\": \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Programs\\\\DockerDesktop\\\\resources\\\\bin\\\\docker.EXE\"\n  },\n  \"configuration\": \"OK (sans affichage de secrets)\",\n  \"maintidoc\": \"0.1.0\",\n  \"pip_check\": {\n    \"ok\": true,\n    \"output\": \"No broken requirements found.\"\n  },\n  \"docker\": {\n    \"ok\": false,\n    \"output\": \"\\\"\\\"\\nfailed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: Le fichier spÃ©cifiÃ© est introuvable.\"\n  },\n  \"ollama\": {\n    \"ok\": false,\n    \"error\": \"<urlopen error [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée>\"\n  }\n}",
+    "stderr": ""
+  },
+  "ollama_client": {
+    "exit_code": 0,
+    "stdout": "Warning: could not connect to a running Ollama instance\nWarning: client version is 0.33.2",
+    "stderr": ""
+  },
+  "docker_client": {
+    "exit_code": 0,
+    "stdout": "Docker version 29.8.2, build 7fc2dff",
+    "stderr": ""
+  },
+  "compose": {
+    "exit_code": 0,
+    "stdout": "Docker Compose version v5.5.1",
+    "stderr": ""
+  },
+  "docker_context": {
+    "exit_code": 0,
+    "stdout": "desktop-linux",
+    "stderr": ""
+  },
+  "locked_dependencies": {
+    "exit_code": 0,
+    "stdout": "Requirement already satisfied: annotated-types==0.8.0 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 2)) (0.8.0)\nRequirement already satisfied: anyio==4.16.0 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 3)) (4.16.0)\nRequirement already satisfied: certifi==2026.10.23 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 4)) (2026.10.23)\nRequirement already satisfied: colorama==0.4.6 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 5)) (0.4.6)\nRequirement already satisfied: h11==0.16.0 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 6)) (0.16.0)\nRequirement already satisfied: httpcore==1.0.9 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 7)) (1.0.9)\nRequirement already satisfied: httpx==0.28.1 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 8)) (0.28.1)\nRequirement already satisfied: idna==3.20 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 9)) (3.20)\nRequirement already satisfied: iniconfig==2.3.1 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 10)) (2.3.1)\nRequirement already satisfied: packaging==26.3 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 11)) (26.3)\nRequirement already satisfied: pluggy==1.7.0 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 12)) (1.7.0)\nRequirement already satisfied: pydantic==2.14.3 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 13)) (2.14.3)\nRequirement already satisfied: pydantic-settings==2.16.3 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 14)) (2.16.3)\nRequirement already satisfied: pydantic_core==2.50.4 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 15)) (2.50.4)\nRequirement already satisfied: Pygments==2.21.0 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 16)) (2.21.0)\nRequirement already satisfied: pytest==9.2.0 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 17)) (9.2.0)\nRequirement already satisfied: python-dotenv==1.2.4 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 18)) (1.2.4)\nRequirement already satisfied: ruff==0.17.5 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 19)) (0.17.5)\nRequirement already satisfied: typing-inspection==0.4.5 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 20)) (0.4.5)\nRequirement already satisfied: typing_extensions==4.16.0 in .\\.venv\\Lib\\site-packages (from -r requirements/prep.lock.txt (line 21)) (4.16.0)",
+    "stderr": ""
+  },
+  "defaults": {
+    "ok": true
+  },
+  "env_example": {
+    "ok": false,
+    "errors": [
+      {
+        "field": [
+          "embedding_dimension"
+        ],
+        "type": "literal_error"
+      },
+      {
+        "field": [
+          "require_ticket_approval"
+        ],
+        "type": "literal_error"
+      }
+    ]
+  },
+  "local_env_exists": false,
+  "structure": {
+    "checked": 55,
+    "missing": []
+  },
+  "env_example_secrets": {
+    "sensitive_fields": {
+      "MAINTIDOC_EMBEDDING_MAX_TOKENS": "NONEMPTY",
+      "MAINTIDOC_POSTGRES_DSN": "empty",
+      "MAINTIDOC_MINIO_ACCESS_KEY": "empty",
+      "MAINTIDOC_MINIO_SECRET_KEY": "empty",
+      "MAINTIDOC_TELEGRAM_BOT_TOKEN": "empty"
+    },
+    "private_key_marker": false
+  },
+  "installed_packages": {
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "certifi": "2026.10.23",
+    "colorama": "0.4.6",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.28.1",
+    "idna": "3.20",
+    "iniconfig": "2.3.1",
+    "maintidoc": "0.1.0",
+    "packaging": "26.3",
+    "pip": "26.2.1",
+    "pluggy": "1.7.0",
+    "pydantic": "2.14.3",
+    "pydantic_core": "2.50.4",
+    "pydantic-settings": "2.16.3",
+    "Pygments": "2.21.0",
+    "pytest": "9.2.0",
+    "python-dotenv": "1.2.4",
+    "ruff": "0.17.5",
+    "typing_extensions": "4.16.0",
+    "typing-inspection": "0.4.5"
+  }
+}

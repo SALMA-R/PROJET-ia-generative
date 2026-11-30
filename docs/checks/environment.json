@@ -1,0 +1,32 @@
+{
+  "python": "3.13.15",
+  "executable": "C:\\Users\\ASUS\\Desktop\\projet ia generative\\.venv\\Scripts\\python.exe",
+  "virtualenv": true,
+  "python_supported": true,
+  "memory": {
+    "total_gib": 15.29,
+    "available_gib": 1.23
+  },
+  "disk_free_gib": 375.2,
+  "professor_pdfs": [],
+  "tools": {
+    "py": "C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Launcher\\py.EXE",
+    "pip": "C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\pip.EXE",
+    "ollama": "C:\\Users\\ASUS\\AppData\\Local\\Programs\\Ollama\\ollama.EXE",
+    "docker": "C:\\Users\\ASUS\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.EXE"
+  },
+  "configuration": "OK (sans affichage de secrets)",
+  "maintidoc": "0.1.0",
+  "pip_check": {
+    "ok": true,
+    "output": "No broken requirements found."
+  },
+  "docker": {
+    "ok": false,
+    "output": "\"\"\nfailed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: Le fichier spÃ©cifiÃ© est introuvable."
+  },
+  "ollama": {
+    "ok": false,
+    "error": "<urlopen error [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée>"
+  }
+}
