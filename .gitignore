@@ -1,0 +1,45 @@
+# Python / environnement local
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Secrets : seul l'exemple est versionné
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+configs/demo-users.json
+configs/telegram-bindings.json
+# Corpus, images, extractions, modèles, volumes et expériences
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/**/README.md
+models/**
+!models/.gitkeep
+logs/**
+!logs/.gitkeep
+artifacts/**
+!artifacts/.gitkeep
+mlruns/
+*.log
+*.db
+*.sqlite*
+# Éditeurs et système
+.idea/
+.vscode/*
+!.vscode/settings.json
+Thumbs.db
+.DS_Store
+.env
+.env.*
+!.env.example
+data/private/
+artifacts/demo-credentials.json

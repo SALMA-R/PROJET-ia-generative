@@ -1,0 +1,7 @@
+# Application complète : pas de nouvel encodeur/modèle téléchargé.
+-r reranker.txt
+langgraph==1.2.22
+mcp==2.3.0
+psycopg[binary]==3.3.9
+minio==7.2.20
+# Telegram utilise HTTPX, déjà inclus dans base.txt.

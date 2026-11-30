@@ -1,0 +1,91 @@
+{
+  "memory_free_gib": 2.1984786987304688,
+  "commands": {
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    },
+    "pytest": {
+      "exit_code": 0,
+      "stdout": ".ss...............................................                       [100%]\n============================== warnings summary ===============================\ntests/security/test_access.py::test_qdrant_acl_sources_and_dedup\n  C:\\Users\\ASUS\\Desktop\\projet ia generative\\src\\maintidoc\\retrieval\\qdrant.py:20: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.\n    self.client.create_payload_index(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_live_services.py:55: Poids BGE-M3 non activés\nSKIPPED [1] tests\\integration\\test_live_services.py:66: Inférence Ollama non activée\n48 passed, 2 skipped, 1 warning in 18.98s",
+      "stderr": ""
+    },
+    "runtime": {
+      "exit_code": 0,
+      "stdout": "{\n  \"memory_free_gib\": 2.362499237060547,\n  \"cache_status\": \"weights_missing\",\n  \"heavy_model_loaded\": false,\n  \"pdfs\": [\n    {\n      \"file\": \"DEMO_pompe_P100.pdf\",\n      \"pages\": 2,\n      \"groups\": [\n        \"pompes\"\n      ],\n      \"warnings\": [],\n      \"passages\": 2,\n      \"pages_retained\": [\n        1,\n        2\n      ],\n      \"token_counts\": [\n        115,\n        91\n      ],\n      \"offsets_verified\": true\n    },\n    {\n      \"file\": \"DEMO_compresseur_C200.pdf\",\n      \"pages\": 1,\n      \"groups\": [\n        \"compresseurs\"\n      ],\n      \"warnings\": [],\n      \"passages\": 1,\n      \"pages_retained\": [\n        1\n      ],\n      \"token_counts\": [\n        114\n      ],\n      \"offsets_verified\": true\n    }\n  ],\n  \"http\": {\n    \"/health\": {\n      \"status\": 200,\n      \"body\": {\n        \"status\": \"degraded\",\n        \"services\": {\n          \"ollama\": \"model_missing\",\n          \"bge_m3\": \"weights_missing\",\n          \"auth\": \"configured\",\n          \"qdrant\": \"ok\"\n        }\n      }\n    },\n    \"/documents\": {\n      \"status\": 200,\n      \"body\": []\n    },\n    \"/me\": {\n      \"status\": 200,\n      \"body\": {\n        \"name\": \"technicien_pompes\",\n        \"groups\": [\n          \"pompes\"\n        ],\n        \"can_ingest\": false\n      }\n    },\n    \"without_token\": {\n      \"status\": 401\n    },\n    \"no_authorized_documents\": {\n      \"status\": 200,\n      \"body\": {\n        \"status\": \"no_source\",\n        \"answer\": \"Aucune source autoris\\u00e9e pertinente trouv\\u00e9e.\",\n        \"sources\": [],\n        \"mode\": \"none\"\n      }\n    },\n    \"ingestion_without_weights\": {\n      \"status\": 503,\n      \"body\": {\n        \"detail\": \"BGE-M3 : cache local incomplet (poids/tokenizer). Ex\\u00e9cuter scripts/download_bge.py --confirm.\"\n      }\n    },\n    \"forbidden_ingestion\": {\n      \"status\": 403\n    },\n    \"qdrant\": {\n      \"status\": 200,\n      \"body\": \"{\\\"title\\\":\\\"qdrant - vector search engine\\\",\\\"version\\\":\\\"1.20.0\\\",\\\"commit\\\":\\\"222b2e44ab1c3f17e8246396ead6558e45041df7\\\"}\"\n    },\n    \"ollama\": {\n      \"status\": 200,\n      \"body\": \"{\\\"models\\\":[]}\"\n    },\n    \"streamlit\": {\n      \"status\": 200,\n      \"body\": \"ok\"\n    }\n  },\n  \"blocked\": [\n    \"BGE-M3 weights missing\",\n    \"Insufficient free RAM for model loading\",\n    \"Configured Ollama model is not installed\"\n  ]\n}",
+      "stderr": ""
+    },
+    "smoke": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\ASUS\\Desktop\\projet ia generative\\scripts\\smoke_v1.py\", line 90, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Users\\ASUS\\Desktop\\projet ia generative\\scripts\\smoke_v1.py\", line 14, in main\n    require_model_memory(Settings().model_min_free_gib)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS\\Desktop\\projet ia generative\\src\\maintidoc\\core\\resources.py\", line 37, in require_model_memory\n    raise Unavailable(\n    ...<2 lines>...\n    )\nmaintidoc.core.errors.Unavailable: RAM insuffisante : 2.40 Gio libres, 5.0 Gio requis avant chargement. Fermer les applications inutilisées puis réessayer."
+    }
+  },
+  "bge_cache": "weights_missing",
+  "dependencies": {
+    "fastapi": "0.163.1",
+    "uvicorn": "0.54.0",
+    "streamlit": "1.67.0",
+    "PyMuPDF": "1.27.2",
+    "qdrant-client": "1.20.0",
+    "langchain": "1.5.0",
+    "langchain-ollama": "1.1.0",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "sentence-transformers": "6.3.0",
+    "python-multipart": "0.0.34"
+  },
+  "http": {
+    "api": {
+      "status": 200,
+      "body": "{\"status\":\"degraded\",\"services\":{\"ollama\":\"model_missing\",\"bge_m3\":\"weights_missing\",\"auth\":\"configured\",\"qdrant\":\"ok\"}}"
+    },
+    "streamlit": {
+      "status": 200,
+      "body": "ok"
+    },
+    "ollama": {
+      "status": 200,
+      "body": "{\"models\":[]}"
+    },
+    "ollama_loaded": {
+      "status": 200,
+      "body": "{\"models\":[]}"
+    },
+    "qdrant": {
+      "status": 200,
+      "body": "{\"title\":\"qdrant - vector search engine\",\"version\":\"1.20.0\",\"commit\":\"222b2e44ab1c3f17e8246396ead6558e45041df7\"}"
+    }
+  },
+  "collection": {
+    "name": "maintidoc_text_v1",
+    "points": 0,
+    "vectors": {
+      "size": 1024,
+      "distance": "Cosine",
+      "hnsw_config": null,
+      "quantization_config": null,
+      "on_disk": null,
+      "memory": null,
+      "datatype": null,
+      "multivector_config": null
+    },
+    "payload_indexes": [
+      "document_id",
+      "allowed_groups"
+    ]
+  },
+  "tests": {
+    "tests": 50,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "passed": 48
+  }
+}

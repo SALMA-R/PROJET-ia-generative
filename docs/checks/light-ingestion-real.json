@@ -1,0 +1,24 @@
+{
+  "documents": [
+    {
+      "file": "DEMO_pompe_P100.pdf",
+      "http_status": 200,
+      "body": {
+        "document_id": "580a7b0c7eb385322c4710c9480bdb3c8d2e88ae570f05eeb8e4b1922497c3c7",
+        "passages": 2,
+        "warnings": []
+      },
+      "seconds": 19.456131700000697
+    },
+    {
+      "file": "DEMO_compresseur_C200.pdf",
+      "http_status": 200,
+      "body": {
+        "document_id": "fb87caf41fb792ab3b815ba7c69d3b247231809d2a6b3ada9acb6b3ecfc4e47f",
+        "passages": 1,
+        "warnings": []
+      },
+      "seconds": 18.306063099998937
+    }
+  ]
+}

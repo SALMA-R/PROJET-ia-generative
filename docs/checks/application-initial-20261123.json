@@ -1,0 +1,45 @@
+{
+  "observed_at_utc": "2026-11-23T21:03:03.845240+00:00",
+  "ram_free_gib": 2.6697921752929688,
+  "disk_free_gib": 361.9712142944336,
+  "models_loaded_by_check": false,
+  "services": {
+    "qdrant": {
+      "status": "unreachable"
+    },
+    "ollama_models": {
+      "status": "unreachable"
+    },
+    "ollama_loaded": {
+      "status": "unreachable"
+    },
+    "api_v1": {
+      "status": "unreachable"
+    },
+    "api_complete": {
+      "status": "unreachable"
+    },
+    "streamlit": {
+      "status": "unreachable"
+    },
+    "minio": {
+      "status": "unreachable"
+    },
+    "docker": {
+      "returncode": 1,
+      "server_version": ""
+    }
+  },
+  "packages": {
+    "langgraph": "1.2.22",
+    "mcp": "2.3.0",
+    "psycopg": "3.3.9",
+    "minio": "7.2.20",
+    "SQLAlchemy": "2.1.9",
+    "mlflow-skinny": "3.18.0"
+  },
+  "model_directories": [
+    "bge-m3",
+    "multilingual-e5-small"
+  ]
+}

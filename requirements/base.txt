@@ -1,0 +1,3 @@
+# Installation légère de préparation ; dépendances centrales dans pyproject.toml.
+-c constraints-all.txt
+-e .

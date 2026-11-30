@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-21",
+  "scope": "software_finalisation_models_and_dataset_pending",
+  "tests": {
+    "passed": 149,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 5,
+    "collected": 154
+  },
+  "test_groups": {
+    "v1": {
+      "passed": 64,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    "phase2": {
+      "passed": 85,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 2
+    }
+  },
+  "checks": {
+    "pytest_all_light": {
+      "exit_code": 0,
+      "stdout": "sss.....s..................................................... [ 40%]\n...........................s............................................ [ 87%]\n....................                                                     [100%]\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_live_services.py:16: Serveur Qdrant non activé\nSKIPPED [1] tests\\integration\\test_live_services.py:55: Poids BGE-M3 non activés\nSKIPPED [1] tests\\integration\\test_live_services.py:66: Inférence Ollama non activée\nSKIPPED [1] tests\\phase2_clip_real\\test_clip_real.py:14: CLIP réel non autorisé/activé\nSKIPPED [1] tests\\phase2_vlm_real\\test_vlm_real.py:14: VLM réel non autorisé/activé\n149 passed, 5 skipped, 10 subtests passed in 29.74s\n",
+      "stderr": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    "format": {
+      "exit_code": 0,
+      "stdout": "97 files already formatted\n",
+      "stderr": ""
+    },
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    "training_dry_run": {
+      "exit_code": 0,
+      "stdout": "{\n  \"mode\": \"dry_run_no_model_no_training\",\n  \"model\": \"cross-encoder/mmarco-mMiniLMv2-L12-H384-v1\",\n  \"revision\": \"1427fd652930e4ba29e8149678df786c240d8825\",\n  \"options\": {\n    \"cache\": \"models\\\\mmarco-minilm-reranker\",\n    \"epochs\": 3,\n    \"max_length\": 256,\n    \"accumulation_steps\": 8,\n    \"learning_rate\": 2e-05,\n    \"seed\": 42,\n    \"threads\": 2,\n    \"minimum_free_gib\": 6.0,\n    \"timeout_seconds\": 7200,\n    \"mlflow_uri\": \"sqlite:///artifacts/mlflow-reranker.db\"\n  },\n  \"dataset\": null,\n  \"available_ram_gib\": 5.122135162353516,\n  \"blockers\": [\n    \"[Errno 2] No such file or directory: 'data\\\\\\\\training\\\\\\\\phase2\\\\\\\\versions\\\\\\\\v001\\\\\\\\manifest.json'\",\n    \"Cache reranker local non préparé.\",\n    \"Budget RAM non satisfait ou impossible à vérifier.\"\n  ],\n  \"cache_integrity_checked\": false,\n  \"note\": \"Le lancement réel revérifie données, cache, RAM et absence d'autres modèles.\"\n}\n",
+      "stderr": ""
+    }
+  },
+  "python_syntax_files": 96,
+  "protected_v1_changes": [],
+  "active_v1_profile": "light",
+  "new_packages": {
+    "alembic": "1.20.1",
+    "cachetools": "7.3.2",
+    "cffi": "2.1.1",
+    "cryptography": "50.0.2",
+    "databricks-sdk": "0.167.0",
+    "gitdb": "4.0.12",
+    "GitPython": "3.2.1",
+    "google-auth": "2.62.2",
+    "importlib_metadata": "10.2.0",
+    "lazy-importer": "0.1.0",
+    "Mako": "1.4.3",
+    "mlflow-skinny": "3.18.0",
+    "opentelemetry-proto": "1.45.2",
+    "opentelemetry-sdk": "1.45.2",
+    "opentelemetry-semantic-conventions": "0.66b2",
+    "pyasn1": "0.6.5",
+    "pyasn1_modules": "0.4.2",
+    "pycparser": "3.12",
+    "smmap": "5.0.3",
+    "SQLAlchemy": "2.1.9",
+    "sqlparse": "0.6.1",
+    "zipp": "4.1.2"
+  },
+  "mlflow_sqlite_real_smoke": {
+    "date": "2026-11-21",
+    "purpose": "SQLite tracking smoke, no model and no training",
+    "mlflow_version": "3.18.0",
+    "sqlalchemy_version": "2.1.9",
+    "alembic_version": "1.20.1",
+    "run_id": "4afcebb2e85b4a98b0fff685611e2868",
+    "status": "FINISHED",
+    "metrics": {},
+    "existing_packages_changed": [],
+    "training_runs": 0,
+    "model_inferences": 0,
+    "database": "artifacts/mlflow-smoke-20261121.db"
+  },
+  "training_dry_run": {
+    "mode": "dry_run_no_model_no_training",
+    "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "options": {
+      "cache": "models\\mmarco-minilm-reranker",
+      "epochs": 3,
+      "max_length": 256,
+      "accumulation_steps": 8,
+      "learning_rate": 2e-05,
+      "seed": 42,
+      "threads": 2,
+      "minimum_free_gib": 6.0,
+      "timeout_seconds": 7200,
+      "mlflow_uri": "sqlite:///artifacts/mlflow-reranker.db"
+    },
+    "dataset": null,
+    "available_ram_gib": 5.122135162353516,
+    "blockers": [
+      "[Errno 2] No such file or directory: 'data\\\\training\\\\phase2\\\\versions\\\\v001\\\\manifest.json'",
+      "Cache reranker local non préparé.",
+      "Budget RAM non satisfait ou impossible à vérifier."
+    ],
+    "cache_integrity_checked": false,
+    "note": "Le lancement réel revérifie données, cache, RAM et absence d'autres modèles."
+  },
+  "free_ram_before_gib": 5.170497894287109,
+  "free_ram_after_gib": 5.147678375244141,
+  "model_downloads": [],
+  "model_inferences": [],
+  "training_runs": [],
+  "academic_phase2_complete": false,
+  "pending": [
+    "explicit_model_download_and_inference_approval",
+    "authorized_illustrated_corpus",
+    "800_to_1500_human_verified_triplets",
+    "real_model_evaluation"
+  ],
+  "existing_packages_changed": []
+}

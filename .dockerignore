@@ -1,0 +1,14 @@
+.venv
+.git
+.env
+.env.*
+artifacts
+logs
+models
+data
+mlruns
+configs/demo-users.json
+configs/telegram-bindings.json
+__pycache__
+.pytest_cache
+.ruff_cache

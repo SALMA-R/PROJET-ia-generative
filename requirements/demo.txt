@@ -1,0 +1,3 @@
+# Génération facultative des manuels synthétiques, sans modèle ni entraînement.
+-r phase1.txt
+reportlab==5.1.0
