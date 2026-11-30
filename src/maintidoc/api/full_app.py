@@ -1,0 +1,208 @@
+"""Application complète, routes nouvelles puis applications V2/V1 conservées."""
+
+from contextlib import asynccontextmanager
+from threading import Event, Thread
+from typing import Annotated
+
+import httpx
+from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import Response
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pydantic import ValidationError
+from sqlalchemy import text
+
+from maintidoc.agents.workflow import AgentRequest, AgentWorkflow, ApprovalRequest
+from maintidoc.api.app import get_services, known_error, service_error
+from maintidoc.bots.telegram import main as telegram_polling
+from maintidoc.bots.telegram import telegram_status
+from maintidoc.core.application import ApplicationOptions
+from maintidoc.core.errors import MaintiDocError
+from maintidoc.core.settings import Settings
+from maintidoc.ingestion.models import DocumentMetadata
+from maintidoc.ingestion.service import ingest
+from maintidoc.mcp_server.client import MaintenanceMCP
+from maintidoc.security.auth import authenticate, require_ingestion
+from maintidoc.storage.catalog import DocumentCatalog
+from maintidoc.storage.maintenance import MaintenanceStore
+from maintidoc.storage.objects import ObjectStore
+
+bearer = HTTPBearer(auto_error=False)
+
+
+def identity(credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
+    if credentials is None:
+        raise HTTPException(401, "Jeton Bearer requis.")
+    token = credentials.credentials
+    return authenticate(token, Settings().users_file), token
+
+
+def create_app(store=None, workflow=None, auth_dependency=identity, mount_documents=True):
+    options = ApplicationOptions()
+    owns_store = store is None
+    store = store or MaintenanceStore(options.database_url, options.approval_ttl_seconds)
+    catalog = DocumentCatalog(store)
+    objects = ObjectStore(options)
+
+    @asynccontextmanager
+    async def lifespan(application):
+        stop_telegram = Event()
+        telegram_thread = None
+        if options.telegram_enable and options.telegram_token.get_secret_value():
+            telegram_thread = Thread(
+                target=telegram_polling,
+                kwargs={"stop_event": stop_telegram},
+                name="maintidoc-telegram",
+                daemon=True,
+            )
+            telegram_thread.start()
+        application.state.telegram_thread = telegram_thread
+        try:
+            yield
+        finally:
+            stop_telegram.set()
+            if owns_store:
+                store.engine.dispose()
+
+    application = FastAPI(
+        title="MaintiDoc — démonstration complète", version="0.4.0", lifespan=lifespan
+    )
+    application.add_exception_handler(MaintiDocError, known_error)
+    application.add_exception_handler(Exception, service_error)
+
+    @application.middleware("http")
+    async def private_headers(request, call_next):
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        return response
+
+    image_application = None
+    if mount_documents:
+        from maintidoc.api.image_app import app as image_application
+
+    def answer(question, user):
+        services = get_services()
+        with services.lock:
+            return services.rag.invoke(question, user.groups).model_dump(mode="json")
+
+    def image_answer(req, user):
+        services = get_services()
+        with services.lock:
+            return image_application.state.image_service.analyze(
+                req["question"], req["photo_id"], user
+            ).model_dump(mode="json")
+
+    def tools_factory(token):
+        return MaintenanceMCP(token, options.database_url, Settings().users_file)
+
+    agent = workflow or AgentWorkflow(store, tools_factory, answer, image_answer)
+    user_dep = Annotated[tuple, Depends(auth_dependency)]
+
+    @application.get("/maintenance/health")
+    def health():
+        with store.engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+        return {
+            "status": "ok",
+            "database": store.engine.dialect.name,
+            "scope": "synthetic_equipment_only",
+            "health_loads_models": False,
+        }
+
+    @application.get("/maintenance/overview")
+    def overview(user: user_dep):
+        return store.overview(user[0], catalog)
+
+    @application.get("/telegram/status")
+    def bot_status():
+        thread = getattr(application.state, "telegram_thread", None)
+        return telegram_status(options, running=bool(thread and thread.is_alive()))
+
+    @application.get("/equipment")
+    def equipment(user: user_dep):
+        return store.list_equipment(user[0])
+
+    @application.get("/infrastructure/health")
+    def infrastructure(user: user_dep):
+        states = {"database": "ok", "object_backend": options.object_backend}
+        endpoints = {
+            "qdrant": Settings().qdrant_url + "/collections",
+            "ollama": Settings().ollama_base_url + "/api/tags",
+        }
+        if options.object_backend == "minio":
+            scheme = "https" if options.minio_secure else "http"
+            endpoints["minio"] = f"{scheme}://{options.minio_endpoint}/minio/health/live"
+        with httpx.Client(timeout=2, trust_env=False) as client:
+            for name, url in endpoints.items():
+                try:
+                    states[name] = "ok" if client.get(url).status_code == 200 else "degraded"
+                except httpx.HTTPError:
+                    states[name] = "unavailable"
+        return states
+
+    @application.get("/equipment/{eid}/history")
+    def history(eid: str, user: user_dep):
+        return tools_factory(user[1]).call("get_equipment_history", {"equipment_id": eid})
+
+    @application.get("/equipment/{eid}/tickets")
+    def tickets(eid: str, user: user_dep):
+        return tools_factory(user[1]).call("get_open_tickets", {"equipment_id": eid})
+
+    @application.get("/agent/runs")
+    def list_runs(user: user_dep):
+        return store.list_flows(user[0])
+
+    @application.post("/agent/runs", status_code=201)
+    def start(body: AgentRequest, user: user_dep):
+        return agent.start(body, user[0], user[1])
+
+    @application.get("/agent/runs/{fid}")
+    def get_run(fid: str, user: user_dep):
+        return {"workflow_id": fid, **store.load_flow(fid, user[0])}
+
+    @application.post("/agent/runs/{fid}/decision")
+    def decide(fid: str, body: ApprovalRequest, user: user_dep):
+        return agent.resume(fid, body, user[0], user[1])
+
+    @application.get("/catalog/documents")
+    def list_documents(user: user_dep):
+        return catalog.list(user[0])
+
+    @application.post("/catalog/ingest", status_code=201)
+    def ingest_catalog(
+        user: user_dep,
+        metadata: Annotated[str, Form(max_length=4000)],
+        file: Annotated[UploadFile, File()],
+    ):
+        try:
+            parsed = DocumentMetadata.model_validate_json(metadata)
+        except ValidationError:
+            raise HTTPException(422, "Métadonnées invalides.") from None
+        require_ingestion(user[0], parsed.allowed_groups)
+        services = get_services()
+        content = file.file.read(services.settings.max_pdf_bytes + 1)
+        with services.lock:
+            result = ingest(
+                content, parsed, user[0], services.settings, services.embeddings, services.index
+            )
+            key = objects.put(content)
+            catalog.put(result.document_id, parsed.model_dump(), key)
+            return result
+
+    @application.get("/catalog/documents/{document_id}/file")
+    def source(document_id: str, user: user_dep):
+        item = catalog.get(document_id, user[0])
+        return Response(
+            objects.get(item["object_key"]),
+            media_type="application/pdf",
+            headers={"Cache-Control": "no-store"},
+        )
+
+    if image_application:
+        application.mount("/", image_application)
+    application.state.store, application.state.agent = store, agent
+    return application
+
+
+app = create_app()
