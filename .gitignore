@@ -38,8 +38,9 @@ mlruns/
 !.vscode/settings.json
 Thumbs.db
 .DS_Store
-.env
-.env.*
-!.env.example
 data/private/
 artifacts/demo-credentials.json
+.streamlit/secrets.toml
+/PROJET ia generative/
+*.tmp
+*.bak

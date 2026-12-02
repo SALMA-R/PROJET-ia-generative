@@ -5,7 +5,6 @@ from hashlib import sha256
 
 import pymupdf
 from fastapi import FastAPI
-from qdrant_client import QdrantClient
 
 from maintidoc.api.app import (
     app as text_app,
@@ -21,6 +20,7 @@ from maintidoc.multimodal.runtime import MultimodalOptions
 from maintidoc.multimodal.visual_index import VisualIndex
 from maintidoc.multimodal.visual_search import VisualSearchService
 from maintidoc.multimodal.vlm import LocalVisionLanguageModel
+from maintidoc.retrieval.client import create_qdrant_client
 from maintidoc.training.reranker import OfflineReranker
 
 
@@ -59,7 +59,7 @@ def create_app():
     settings = Settings()
     options = MultimodalOptions()
     encoder = LocalClipEncoder(options.clip_options())
-    client = QdrantClient(url=settings.qdrant_url, timeout=10, check_compatibility=False)
+    client = create_qdrant_client(settings, "visual")
     library = VisualLibrary(
         settings.data_dir / "processed/phase2",
         VisualSearchService(encoder, VisualIndex(client, encoder.space)),

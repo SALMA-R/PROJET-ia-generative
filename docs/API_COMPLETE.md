@@ -20,6 +20,8 @@ pas fusionnés dans le document OpenAPI du parent.
 | GET `/agent/runs/{id}` | État persistant réservé à son propriétaire |
 | POST `/agent/runs/{id}/decision` | Approbation stricte ou annulation |
 | GET `/catalog/documents` | Métadonnées autorisées du nouveau catalogue |
+| POST `/catalog/prepare` | PDF validé, extraction et conservation privée sans modèle ni indexation |
+| GET `/system/resources` | RAM disponible, profil et noms de modèles, sans secret |
 | POST `/catalog/ingest` | Multipart PDF + metadata JSON ; V1 puis objets/catalogue |
 | GET `/catalog/documents/{id}/file` | Original privé, empreinte vérifiée |
 | GET `/health`, `/me`, `/documents` | Routes V1 préservées |
@@ -55,3 +57,9 @@ processus puis réauthentifiée à chaque appel. Aucun outil MCP ne peut approuv
 
 Les historiques sont des données structurées, séparées des citations documentaires.
 Un appel réussi ne vaut pas preuve d'un diagnostic ou d'une compréhension visuelle.
+
+Depuis le 2 décembre, le lancement `-LocalQdrant` active le moteur persistant
+réel du SDK dans des répertoires texte et visuel séparés. Le mode serveur reste
+disponible par défaut. `/maintenance/health` et `/infrastructure/health` précisent
+le mode effectif. Une préparation PDF retourne `index_status=prepared` ; seule
+une indexation réellement exécutée peut annoncer un document indexé.

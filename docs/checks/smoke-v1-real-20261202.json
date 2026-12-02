@@ -1,0 +1,35 @@
+{
+  "profile": "light",
+  "question": "{\"question\":\"Quelle est la pression nominale de la pompe P-100 ?\"}",
+  "answer": {
+    "status": "answered",
+    "answer": "La pression nominale de la pompe fictive P-100 est de 4 bars.\n\n[1]",
+    "sources": [
+      {
+        "number": 1,
+        "document_id": "580a7b0c7eb385322c4710c9480bdb3c8d2e88ae570f05eeb8e4b1922497c3c7",
+        "passage_id": "0fcba68e-fda2-5101-a9eb-224ede1cfb0a",
+        "document": "DEMO_pompe_P100.pdf",
+        "version": "1.0",
+        "page": 1,
+        "quote": "La pression nominale de la pompe fictive P-100 est de 4 bars.",
+        "url": "/documents/580a7b0c7eb385322c4710c9480bdb3c8d2e88ae570f05eeb8e4b1922497c3c7/file#page=1"
+      }
+    ],
+    "mode": "generative"
+  },
+  "no_information": {
+    "status": "unverified",
+    "answer": "La réponse n'est pas étayée par les sources.",
+    "sources": [],
+    "mode": "none"
+  },
+  "access_isolation": "passed",
+  "document_ids": {
+    "pompes": "580a7b0c7eb385322c4710c9480bdb3c8d2e88ae570f05eeb8e4b1922497c3c7",
+    "compresseurs": "fb87caf41fb792ab3b815ba7c69d3b247231809d2a6b3ada9acb6b3ecfc4e47f"
+  },
+  "observed_date": "2026-12-02",
+  "qdrant_mode": "local_sdk_persistent",
+  "new_models_downloaded": false
+}

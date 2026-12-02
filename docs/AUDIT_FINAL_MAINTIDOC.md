@@ -1,5 +1,7 @@
 # Audit Final et Rapport de Validation — MaintiDoc
 
+**Portée précisée le 2 décembre 2026 :** cet audit décrit une démonstration, pas une validation académique intégrale ni une garantie d’absence de bugs ou de dépassement mémoire. Les 183 tests ont été reproduits indépendamment. Les nouveaux résultats, le RAG réel Qdrant local et les limites sont dans [le rapport final](RAPPORT_FINAL_MAINTIDOC.md).
+
 Date d'évaluation : **25 novembre 2026**  
 Environnement : Windows 11, Python 3.13.15 x64, 16 Go de RAM, PyTorch 2.15.0+cpu.
 

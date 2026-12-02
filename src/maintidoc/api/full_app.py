@@ -17,8 +17,11 @@ from maintidoc.bots.telegram import main as telegram_polling
 from maintidoc.bots.telegram import telegram_status
 from maintidoc.core.application import ApplicationOptions
 from maintidoc.core.errors import MaintiDocError
+from maintidoc.core.resources import available_memory_gib
 from maintidoc.core.settings import Settings
+from maintidoc.ingestion.chunking import document_id
 from maintidoc.ingestion.models import DocumentMetadata
+from maintidoc.ingestion.pdf import extract_pdf
 from maintidoc.ingestion.service import ingest
 from maintidoc.mcp_server.client import MaintenanceMCP
 from maintidoc.security.auth import authenticate, require_ingestion
@@ -108,6 +111,7 @@ def create_app(store=None, workflow=None, auth_dependency=identity, mount_docume
             "database": store.engine.dialect.name,
             "scope": "synthetic_equipment_only",
             "health_loads_models": False,
+            "qdrant_mode": "local" if Settings().qdrant_local_path else "server",
         }
 
     @application.get("/maintenance/overview")
@@ -125,11 +129,26 @@ def create_app(store=None, workflow=None, auth_dependency=identity, mount_docume
 
     @application.get("/infrastructure/health")
     def infrastructure(user: user_dep):
-        states = {"database": "ok", "object_backend": options.object_backend}
+        states = {"object_backend": options.object_backend}
+        try:
+            with store.engine.connect() as connection:
+                connection.execute(text("SELECT 1"))
+            states["database"] = "ok"
+        except Exception:
+            states["database"] = "unavailable"
         endpoints = {
-            "qdrant": Settings().qdrant_url + "/collections",
             "ollama": Settings().ollama_base_url + "/api/tags",
         }
+        settings = Settings()
+        states["qdrant_mode"] = "local" if settings.qdrant_local_path else "server"
+        if settings.qdrant_local_path:
+            try:
+                get_services().index.client.get_collections()
+                states["qdrant"] = "ok"
+            except Exception:
+                states["qdrant"] = "unavailable"
+        else:
+            endpoints["qdrant"] = settings.qdrant_url + "/collections"
         if options.object_backend == "minio":
             scheme = "https" if options.minio_secure else "http"
             endpoints["minio"] = f"{scheme}://{options.minio_endpoint}/minio/health/live"
@@ -140,6 +159,18 @@ def create_app(store=None, workflow=None, auth_dependency=identity, mount_docume
                 except httpx.HTTPError:
                     states[name] = "unavailable"
         return states
+
+    @application.get("/system/resources")
+    def resources(user: user_dep):
+        settings = Settings()
+        return {
+            "memory_available_gib": available_memory_gib(),
+            "profile": settings.profile,
+            "llm_model": settings.llm_model,
+            "qdrant_mode": "local" if settings.qdrant_local_path else "server",
+            "embedding_model": settings.embedding_model,
+            "model_min_free_gib": settings.model_min_free_gib,
+        }
 
     @application.get("/equipment/{eid}/history")
     def history(eid: str, user: user_dep):
@@ -189,6 +220,42 @@ def create_app(store=None, workflow=None, auth_dependency=identity, mount_docume
             key = objects.put(content)
             catalog.put(result.document_id, parsed.model_dump(), key)
             return result
+
+    @application.post("/catalog/prepare", status_code=201)
+    def prepare_catalog(
+        user: user_dep,
+        metadata: Annotated[str, Form(max_length=4000)],
+        file: Annotated[UploadFile, File()],
+    ):
+        """Préparation réelle et consultation d'un PDF, sans embeddings ni indexation."""
+        try:
+            parsed = DocumentMetadata.model_validate_json(metadata)
+        except ValidationError:
+            raise HTTPException(422, "Métadonnées invalides.") from None
+        require_ingestion(user[0], parsed.allowed_groups)
+        settings = Settings()
+        content = file.file.read(settings.max_pdf_bytes + 1)
+        pages, warnings = extract_pdf(content, settings)
+        did = document_id(
+            content,
+            parsed,
+            settings.chunk_tokens,
+            settings.chunk_overlap,
+            pages,
+            {
+                "model": settings.embedding_model,
+                "revision": settings.embedding_revision,
+                "profile": settings.profile,
+            },
+        )
+        key = objects.put(content)
+        catalog.put(did, parsed.model_dump(), key, index_status="prepared")
+        return {
+            "document_id": did,
+            "index_status": "prepared",
+            "pages_with_text": len(pages),
+            "warnings": warnings,
+        }
 
     @application.get("/catalog/documents/{document_id}/file")
     def source(document_id: str, user: user_dep):

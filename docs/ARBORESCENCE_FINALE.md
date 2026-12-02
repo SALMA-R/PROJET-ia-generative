@@ -1,285 +1,374 @@
-# Arborescence finale des sources et livrables
+# Arborescence publique de MaintiDoc
 
-État du 23 novembre 2026. Caches, poids, secrets, volumes et artefacts temporaires résumés.
+État du 2 décembre 2026. Les données privées, caches, poids, environnements et le clone imbriqué sont exclus.
 
 ```text
-projet ia generative/
-  .github/
-    workflows/tests.yml
-  src/
-    maintidoc/__init__.py
-    maintidoc/agents/__init__.py
-    maintidoc/agents/workflow.py
-    maintidoc/api/__init__.py
-    maintidoc/api/app.py
-    maintidoc/api/full_app.py
-    maintidoc/api/image_app.py
-    maintidoc/api/image_routes.py
-    maintidoc/api/schemas.py
-    maintidoc/bots/__init__.py
-    maintidoc/bots/telegram.py
-    maintidoc/core/__init__.py
-    maintidoc/core/application.py
-    maintidoc/core/errors.py
-    maintidoc/core/profile.py
-    maintidoc/core/resources.py
-    maintidoc/core/settings.py
-    maintidoc/core/worker.py
-    maintidoc/evaluation/__init__.py
-    maintidoc/evaluation/ranking.py
-    maintidoc/generation/__init__.py
-    maintidoc/generation/ollama.py
-    maintidoc/generation/ollama_worker.py
-    maintidoc/generation/rag.py
-    maintidoc/ingestion/__init__.py
-    maintidoc/ingestion/chunking.py
-    maintidoc/ingestion/models.py
-    maintidoc/ingestion/pdf.py
-    maintidoc/ingestion/service.py
-    maintidoc/mcp_server/__init__.py
-    maintidoc/mcp_server/client.py
-    maintidoc/mcp_server/server.py
-    maintidoc/multimodal/__init__.py
-    maintidoc/multimodal/association.py
-    maintidoc/multimodal/clip_encoder.py
-    maintidoc/multimodal/clip_worker.py
-    maintidoc/multimodal/contracts.py
-    maintidoc/multimodal/extract_cli.py
-    maintidoc/multimodal/extraction.py
-    maintidoc/multimodal/extraction_models.py
-    maintidoc/multimodal/fusion.py
-    maintidoc/multimodal/image_analysis.py
-    maintidoc/multimodal/library.py
-    maintidoc/multimodal/photos.py
-    maintidoc/multimodal/runtime.py
-    maintidoc/multimodal/schemas.py
-    maintidoc/multimodal/search_models.py
-    maintidoc/multimodal/visual_index.py
-    maintidoc/multimodal/visual_search.py
-    maintidoc/multimodal/vlm.py
-    maintidoc/multimodal/vlm_models.py
-    maintidoc/multimodal/vlm_worker.py
-    maintidoc/retrieval/__init__.py
-    maintidoc/retrieval/e5.py
-    maintidoc/retrieval/e5_worker.py
-    maintidoc/retrieval/embeddings.py
-    maintidoc/retrieval/qdrant.py
-    maintidoc/security/__init__.py
-    maintidoc/security/auth.py
-    maintidoc/storage/__init__.py
-    maintidoc/storage/catalog.py
-    maintidoc/storage/maintenance.py
-    maintidoc/storage/objects.py
-    maintidoc/training/__init__.py
-    maintidoc/training/reranker.py
-    maintidoc/training/reranker_worker.py
-    maintidoc/training/schemas.py
-    maintidoc/training/tracking.py
-    maintidoc/training/triplets.py
-    maintidoc/ui/__init__.py
-    maintidoc/ui/app.py
-    maintidoc/ui/full_app.py
-    maintidoc/ui/image_app.py
-    maintidoc.egg-info/dependency_links.txt
-    maintidoc.egg-info/PKG-INFO
-    maintidoc.egg-info/requires.txt
-    maintidoc.egg-info/SOURCES.txt
-    maintidoc.egg-info/top_level.txt
-  scripts/
-    bootstrap.ps1
-    check_application.py
-    check_environment.py
-    create_demo_pdfs.py
-    download_bge.py
-    download_light.py
-    evaluate_reranker.py
-    ingest_local.py
-    prepare_evaluation.py
-    prepare_reranker_data.py
-    setup_demo.py
-    setup_maintenance.py
-    smoke_agent.py
-    smoke_multimodal_simulated.py
-    smoke_v1.py
-    start_application.ps1
-    train_reranker.py
-    use_profile.ps1
-    validate_v1.py
-  tests/
-    conftest.py
-    integration/.gitkeep
-    integration/test_live_services.py
-    phase2_audit/test_audit_regressions.py
-    phase2_clip_real/test_clip_real.py
-    phase2_integration/test_multimodal_web.py
-    phase2_preparation/test_contracts.py
-    phase2_search/test_visual_search.py
-    phase2_training/test_reranker.py
-    phase2_visual/fixtures.py
-    phase2_visual/test_extraction.py
-    phase2_vlm/helpers.py
-    phase2_vlm/test_analysis.py
-    phase2_vlm/test_api_ui.py
-    phase2_vlm_real/test_vlm_real.py
-    phase3/test_api_mcp_e2e.py
-    phase3/test_maintenance.py
-    phase3/test_mcp_real.py
-    phase4/test_dashboard.py
-    phase4/test_external_data_services.py
-    phase4/test_web_bot_storage.py
-    README.md
-    security/.gitkeep
-    security/test_access.py
-    unit/.gitkeep
-    unit/test_documents.py
-    unit/test_ollama.py
-    unit/test_profiles.py
-    unit/test_rag.py
-    unit/test_ui.py
-    unit/test_validation_fixes.py
-  requirements/
-    application-windows.lock.txt
-    application.txt
-    base.txt
-    constraints-all.txt
-    demo.txt
-    dev.txt
-    phase1.lock.txt
-    phase1.txt
-    phase2.txt
-    phase3.txt
-    phase4.txt
-    prep.lock.txt
-    reranker.txt
-    training.txt
-  infra/
-    docker/compose.full.yml
-    docker/compose.qdrant.yml
-    docker/Dockerfile
-    docker/README.md
-  configs/
-    phase2.example.json
-    prompts/agent-v1.json
-    README.md
-    reranker.example.json
-    telegram-bindings.example.json
-  docs/
-    API_COMPLETE.md
-    ARBORESCENCE.txt
-    ARCHITECTURE.md
-    ARCHITECTURE_COMPLETE.md
-    AUDIT_PREPARATION.md
-    BILAN_FINAL.md
-    CHECKLIST_FINALISATION.md
-    CHECKLIST_VALIDATION_V1.md
-    checks/.gitkeep
-    checks/application-final-20261123.json
-    checks/application-initial-20261123.json
-    checks/application-services-20261123.json
-    checks/application-services-final-20261123.json
-    checks/code-checks.json
-    checks/dependencies-all.json
-    checks/dependency-resolution.log
-    checks/environment.json
-    checks/execution-v1-current.json
-    checks/execution-v1-tests.log
-    checks/execution-v1-tests.xml
-    checks/final-checks.json
-    checks/finalisation-v1-current.json
-    checks/finalisation-v1-tests.log
-    checks/finalisation-v1-tests.xml
-    checks/light-documentation-final.json
-    checks/light-downloads.json
-    checks/light-e5-probe.json
-    checks/light-final-tests.log
-    checks/light-first-rag-real.json
-    checks/light-ingestion-real.json
-    checks/light-model-sources.json
-    checks/light-resume-2026-11-19.json
-    checks/light-unit-tests.log
-    checks/light-unit-tests.xml
-    checks/mlflow-sqlite-real-20261121.json
-    checks/models-download-verification.json
-    checks/models-official-sources.json
-    checks/offline-editable-limitation.json
-    checks/package-metadata.json
-    checks/phase1-install.log
-    checks/phase1-live-startup.json
-    checks/phase1-tests.log
-    checks/phase1-tests.xml
-    checks/phase1-validation.json
-    checks/phase2-clip-model-sources.json
-    checks/phase2-finalisation-20261121.json
-    checks/phase2-preparation.json
-    checks/phase2-visual-extraction.json
-    checks/phase2-visual-search.json
-    checks/phase2-visual-tests.json
-    checks/phase2-vlm-model-sources.json
-    checks/phase2-vlm-validation.json
-    checks/powershell-syntax.json
-    checks/preparation-audit-before.json
-    checks/preparation-audit.json
-    checks/profil-leger-checks.json
-    checks/profil-leger-proposition.json
-    checks/profil-leger-readiness.json
-    checks/profil-leger-tests.xml
-    checks/recontrole-v1-readiness.json
-    checks/reranker-model-sources.json
-    checks/reranker-preparation.json
-    checks/smoke-v1-real-2026-11-17.json
-    checks/smoke-v1-real.json
-    checks/v2-audit.json
-    checks/validation-v1-baseline.xml
-    checks/validation-v1-final.json
-    checks/validation-v1-model-readiness.json
-    checks/validation-v1-runtime.json
-    checks/validation-v1-tests.log
-    checks/validation-v1-tests.xml
-    COMPATIBILITE.md
-    DEMONSTRATION_COMPLETE.md
-    ENVIRONNEMENT.md
-    FICHIERS_CREES.md
-    FINALISATION_PHASE_2.md
-    GUIDE_UTILISATEUR.md
-    INSTALLATION_WINDOWS.md
-    LIMITES_SECURITE.md
-    LIVRABLES_COMPLETS.md
-    phases/.gitkeep
-    phases/DEMO_V1.md
-    phases/FICHIERS_V1.md
-    phases/L1.1_CADRAGE_ARCHITECTURE.md
-    phases/L1.2_INGESTION.md
-    phases/L1.3_INDEX_QDRANT.md
-    phases/L1.4_API_RAG.md
-    phases/L1.5_INTERFACE.md
-    phases/L1.6_TESTS.md
-    phases/L2.1_EXTRACTION_VISUELLE.md
-    phases/L2.2_INTEGRATION_VLM.md
-    phases/L2.3_RECHERCHE_VISUELLE.md
-    phases/L2.5_FINETUNING_RERANKER.md
-    phases/README.md
-    PLAN.md
-    PLAN_PHASE_2.md
-    PROFIL_LEGER_V1.md
-    PUBLICATION_GITHUB.md
-    RAPPORT_EVALUATION.md
-    RAPPORT_VALIDATION_V1.md
-    RAPPORT_VALIDATION_V2.md
-    RAPPORT_VALIDATION_V3.md
-    RAPPORT_VALIDATION_V4.md
-    templates/reranker_triplet.example.json
-    templates/RERANKER_TRIPLET.schema.json
-  evaluation/
-    README.md
-    scenarios_template.json
-  data/  # corpus et données locales privées
-  models/  # caches conservés
-  artifacts/  # JUnit, bases de tests et identifiants privés
-  logs/
-  .venv/
-  README.md
-  pyproject.toml
-  .env.example
-  .gitignore
-  .dockerignore
+MaintiDoc/
+├── .dockerignore
+├── .env.example
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── .gitignore
+├── .streamlit/
+│   └── config.toml
+├── .vscode/
+│   └── settings.json
+├── README.md
+├── artifacts/
+│   └── .gitkeep
+├── configs/
+│   ├── README.md
+│   ├── phase2.example.json
+│   ├── prompts/
+│   │   └── agent-v1.json
+│   ├── reranker.example.json
+│   └── telegram-bindings.example.json
+├── data/
+│   ├── README.md
+│   ├── evaluation/
+│   │   └── .gitkeep
+│   ├── interim/
+│   │   └── .gitkeep
+│   ├── processed/
+│   │   └── .gitkeep
+│   ├── professor/
+│   │   └── .gitkeep
+│   ├── raw/
+│   │   ├── images/
+│   │   │   └── .gitkeep
+│   │   └── pdfs/
+│   │       └── .gitkeep
+│   ├── training/
+│   │   └── phase2/
+│   │       ├── README.md
+│   │       ├── annotations/
+│   │       │   └── .gitkeep
+│   │       ├── test/
+│   │       │   └── .gitkeep
+│   │       ├── train/
+│   │       │   └── .gitkeep
+│   │       ├── validation/
+│   │       │   └── .gitkeep
+│   │       └── versions/
+│   │           └── .gitkeep
+│   └── volumes/
+│       └── .gitkeep
+├── docs/
+│   ├── API_COMPLETE.md
+│   ├── ARBORESCENCE.txt
+│   ├── ARBORESCENCE_FINALE.md
+│   ├── ARCHITECTURE.md
+│   ├── ARCHITECTURE_COMPLETE.md
+│   ├── AUDIT_FINALISATION_20261125.md
+│   ├── AUDIT_FINAL_MAINTIDOC.md
+│   ├── AUDIT_PREPARATION.md
+│   ├── BILAN_FINAL.md
+│   ├── CHECKLIST_FINALISATION.md
+│   ├── CHECKLIST_VALIDATION_V1.md
+│   ├── COMPATIBILITE.md
+│   ├── DEMONSTRATION_COMPLETE.md
+│   ├── ENVIRONNEMENT.md
+│   ├── FICHIERS_CREES.md
+│   ├── FICHIERS_FINALISATION_20261202.md
+│   ├── FINALISATION_PHASE_2.md
+│   ├── GUIDE_DEMONSTRATION_PROFESSEUR.md
+│   ├── GUIDE_UTILISATEUR.md
+│   ├── INSTALLATION_WINDOWS.md
+│   ├── LIMITES_SECURITE.md
+│   ├── LIVRABLES_COMPLETS.md
+│   ├── PLAN.md
+│   ├── PLAN_PHASE_2.md
+│   ├── PROFIL_LEGER_V1.md
+│   ├── PUBLICATION_GITHUB.md
+│   ├── RAPPORT_EVALUATION.md
+│   ├── RAPPORT_FINAL_MAINTIDOC.md
+│   ├── RAPPORT_TESTS.md
+│   ├── RAPPORT_VALIDATION_V1.md
+│   ├── RAPPORT_VALIDATION_V2.md
+│   ├── RAPPORT_VALIDATION_V3.md
+│   ├── RAPPORT_VALIDATION_V4.md
+│   ├── checks/
+│   │   ├── .gitkeep
+│   │   ├── application-final-20261123.json
+│   │   ├── application-initial-20261123.json
+│   │   ├── application-services-20261123.json
+│   │   ├── application-services-final-20261123.json
+│   │   ├── code-checks.json
+│   │   ├── dependencies-all.json
+│   │   ├── environment.json
+│   │   ├── execution-v1-current.json
+│   │   ├── execution-v1-tests.xml
+│   │   ├── final-checks.json
+│   │   ├── final-validation-20261202.json
+│   │   ├── finalisation-v1-current.json
+│   │   ├── finalisation-v1-tests.xml
+│   │   ├── light-documentation-final.json
+│   │   ├── light-downloads.json
+│   │   ├── light-e5-probe.json
+│   │   ├── light-first-rag-real.json
+│   │   ├── light-ingestion-real.json
+│   │   ├── light-model-sources.json
+│   │   ├── light-resume-2026-11-19.json
+│   │   ├── light-unit-tests.xml
+│   │   ├── live-ui-20261202.json
+│   │   ├── live-ui-realrag-20261202.json
+│   │   ├── mlflow-sqlite-real-20261121.json
+│   │   ├── models-download-verification.json
+│   │   ├── models-official-sources.json
+│   │   ├── offline-editable-limitation.json
+│   │   ├── package-metadata.json
+│   │   ├── phase1-live-startup.json
+│   │   ├── phase1-tests.xml
+│   │   ├── phase1-validation.json
+│   │   ├── phase2-clip-model-sources.json
+│   │   ├── phase2-finalisation-20261121.json
+│   │   ├── phase2-preparation.json
+│   │   ├── phase2-visual-extraction.json
+│   │   ├── phase2-visual-search.json
+│   │   ├── phase2-visual-tests.json
+│   │   ├── phase2-vlm-model-sources.json
+│   │   ├── phase2-vlm-validation.json
+│   │   ├── powershell-syntax.json
+│   │   ├── preparation-audit-before.json
+│   │   ├── preparation-audit.json
+│   │   ├── profil-leger-checks.json
+│   │   ├── profil-leger-proposition.json
+│   │   ├── profil-leger-readiness.json
+│   │   ├── profil-leger-tests.xml
+│   │   ├── publication-audit-20261202.json
+│   │   ├── recontrole-v1-readiness.json
+│   │   ├── reranker-model-sources.json
+│   │   ├── reranker-preparation.json
+│   │   ├── smoke-v1-real-2026-11-17.json
+│   │   ├── smoke-v1-real-20261202.json
+│   │   ├── smoke-v1-real.json
+│   │   ├── v2-audit.json
+│   │   ├── validation-v1-baseline.xml
+│   │   ├── validation-v1-final.json
+│   │   ├── validation-v1-model-readiness.json
+│   │   ├── validation-v1-runtime.json
+│   │   └── validation-v1-tests.xml
+│   ├── phases/
+│   │   ├── .gitkeep
+│   │   ├── DEMO_V1.md
+│   │   ├── FICHIERS_V1.md
+│   │   ├── L1.1_CADRAGE_ARCHITECTURE.md
+│   │   ├── L1.2_INGESTION.md
+│   │   ├── L1.3_INDEX_QDRANT.md
+│   │   ├── L1.4_API_RAG.md
+│   │   ├── L1.5_INTERFACE.md
+│   │   ├── L1.6_TESTS.md
+│   │   ├── L2.1_EXTRACTION_VISUELLE.md
+│   │   ├── L2.2_INTEGRATION_VLM.md
+│   │   ├── L2.3_RECHERCHE_VISUELLE.md
+│   │   ├── L2.5_FINETUNING_RERANKER.md
+│   │   └── README.md
+│   └── templates/
+│       ├── RERANKER_TRIPLET.schema.json
+│       └── reranker_triplet.example.json
+├── evaluation/
+│   ├── README.md
+│   └── scenarios_template.json
+├── infra/
+│   └── docker/
+│       ├── Dockerfile
+│       ├── README.md
+│       ├── compose.full.yml
+│       └── compose.qdrant.yml
+├── logs/
+│   └── .gitkeep
+├── models/
+│   └── .gitkeep
+├── notebooks/
+│   ├── .gitkeep
+│   └── README.md
+├── pyproject.toml
+├── requirements/
+│   ├── application-windows.lock.txt
+│   ├── application.txt
+│   ├── base.txt
+│   ├── constraints-all.txt
+│   ├── demo.txt
+│   ├── dev.txt
+│   ├── phase1.lock.txt
+│   ├── phase1.txt
+│   ├── phase2.txt
+│   ├── phase3.txt
+│   ├── phase4.txt
+│   ├── prep.lock.txt
+│   ├── reranker.txt
+│   └── training.txt
+├── scripts/
+│   ├── audit_publication.py
+│   ├── bootstrap.ps1
+│   ├── check_application.py
+│   ├── check_environment.py
+│   ├── create_demo_pdfs.py
+│   ├── download_bge.py
+│   ├── download_light.py
+│   ├── evaluate_reranker.py
+│   ├── ingest_local.py
+│   ├── prepare_demo_catalog.py
+│   ├── prepare_evaluation.py
+│   ├── prepare_reranker_data.py
+│   ├── setup_demo.py
+│   ├── setup_maintenance.py
+│   ├── smoke_agent.py
+│   ├── smoke_multimodal_simulated.py
+│   ├── smoke_v1.py
+│   ├── start_application.ps1
+│   ├── train_reranker.py
+│   ├── use_profile.ps1
+│   ├── validate_live_ui.py
+│   └── validate_v1.py
+├── src/
+│   └── maintidoc/
+│       ├── __init__.py
+│       ├── agents/
+│       │   ├── __init__.py
+│       │   └── workflow.py
+│       ├── api/
+│       │   ├── __init__.py
+│       │   ├── app.py
+│       │   ├── full_app.py
+│       │   ├── image_app.py
+│       │   ├── image_routes.py
+│       │   └── schemas.py
+│       ├── bots/
+│       │   ├── __init__.py
+│       │   └── telegram.py
+│       ├── core/
+│       │   ├── __init__.py
+│       │   ├── application.py
+│       │   ├── errors.py
+│       │   ├── profile.py
+│       │   ├── resources.py
+│       │   ├── settings.py
+│       │   └── worker.py
+│       ├── evaluation/
+│       │   ├── __init__.py
+│       │   └── ranking.py
+│       ├── generation/
+│       │   ├── __init__.py
+│       │   ├── ollama.py
+│       │   ├── ollama_worker.py
+│       │   └── rag.py
+│       ├── ingestion/
+│       │   ├── __init__.py
+│       │   ├── chunking.py
+│       │   ├── models.py
+│       │   ├── pdf.py
+│       │   └── service.py
+│       ├── mcp_server/
+│       │   ├── __init__.py
+│       │   ├── client.py
+│       │   └── server.py
+│       ├── multimodal/
+│       │   ├── __init__.py
+│       │   ├── association.py
+│       │   ├── clip_encoder.py
+│       │   ├── clip_worker.py
+│       │   ├── contracts.py
+│       │   ├── extract_cli.py
+│       │   ├── extraction.py
+│       │   ├── extraction_models.py
+│       │   ├── fusion.py
+│       │   ├── image_analysis.py
+│       │   ├── library.py
+│       │   ├── photos.py
+│       │   ├── runtime.py
+│       │   ├── schemas.py
+│       │   ├── search_models.py
+│       │   ├── visual_index.py
+│       │   ├── visual_search.py
+│       │   ├── vlm.py
+│       │   ├── vlm_models.py
+│       │   └── vlm_worker.py
+│       ├── retrieval/
+│       │   ├── __init__.py
+│       │   ├── client.py
+│       │   ├── e5.py
+│       │   ├── e5_worker.py
+│       │   ├── embeddings.py
+│       │   └── qdrant.py
+│       ├── security/
+│       │   ├── __init__.py
+│       │   └── auth.py
+│       ├── storage/
+│       │   ├── __init__.py
+│       │   ├── catalog.py
+│       │   ├── maintenance.py
+│       │   └── objects.py
+│       ├── training/
+│       │   ├── __init__.py
+│       │   ├── reranker.py
+│       │   ├── reranker_worker.py
+│       │   ├── schemas.py
+│       │   ├── tracking.py
+│       │   └── triplets.py
+│       └── ui/
+│           ├── __init__.py
+│           ├── app.py
+│           ├── application.py
+│           ├── assets/
+│           │   └── theme.css
+│           ├── client.py
+│           ├── components.py
+│           ├── full_app.py
+│           ├── image_app.py
+│           ├── pages.py
+│           ├── presentation.py
+│           └── theme.py
+└── tests/
+    ├── README.md
+    ├── conftest.py
+    ├── integration/
+    │   ├── .gitkeep
+    │   └── test_live_services.py
+    ├── phase2_audit/
+    │   └── test_audit_regressions.py
+    ├── phase2_clip_real/
+    │   └── test_clip_real.py
+    ├── phase2_integration/
+    │   └── test_multimodal_web.py
+    ├── phase2_preparation/
+    │   └── test_contracts.py
+    ├── phase2_search/
+    │   └── test_visual_search.py
+    ├── phase2_training/
+    │   └── test_reranker.py
+    ├── phase2_visual/
+    │   ├── fixtures.py
+    │   └── test_extraction.py
+    ├── phase2_vlm/
+    │   ├── helpers.py
+    │   ├── test_analysis.py
+    │   └── test_api_ui.py
+    ├── phase2_vlm_real/
+    │   └── test_vlm_real.py
+    ├── phase3/
+    │   ├── test_api_mcp_e2e.py
+    │   ├── test_maintenance.py
+    │   └── test_mcp_real.py
+    ├── phase4/
+    │   ├── test_dashboard.py
+    │   ├── test_external_data_services.py
+    │   ├── test_local_qdrant.py
+    │   ├── test_pdf_preparation.py
+    │   ├── test_professional_ui.py
+    │   └── test_web_bot_storage.py
+    ├── security/
+    │   ├── .gitkeep
+    │   └── test_access.py
+    └── unit/
+        ├── .gitkeep
+        ├── test_documents.py
+        ├── test_ollama.py
+        ├── test_profiles.py
+        ├── test_rag.py
+        ├── test_ui.py
+        └── test_validation_fixes.py
 ```
+
+Non versionnés et conservés localement : `.venv/`, `.env`, données privées, modèles, logs et artefacts.

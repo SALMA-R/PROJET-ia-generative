@@ -1,4 +1,4 @@
-﻿param([switch]$NoUi)
+﻿param([switch]$NoUi, [switch]$LocalQdrant)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
@@ -11,13 +11,24 @@ if ($LASTEXITCODE -ne 0 -or [double]$free -lt 1.5) {
 $env:MAINTIDOC_VLM_ENABLED = 'false'
 $env:MAINTIDOC_MM_CLIP_ENABLED = 'false'
 $env:MAINTIDOC_MM_RERANKER_ENABLED = 'false'
+$env:MAINTIDOC_UI_DEMO_LOGIN = 'true'
+$env:MAINTIDOC_APP_TELEGRAM_ENABLE = 'false'
+if ($LocalQdrant) {
+    $env:MAINTIDOC_QDRANT_LOCAL_PATH = 'data/private/qdrant-demo'
+}
 New-Item -ItemType Directory -Force -Path 'logs' | Out-Null
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 function Start-IfFree($port, $arguments, $name, $healthPath) {
     $listener = Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue
     if ($listener) {
         try {
-            $null = Invoke-WebRequest -Uri "http://127.0.0.1:$port$healthPath" -UseBasicParsing -TimeoutSec 3
+            $existingResponse = Invoke-WebRequest -Uri "http://127.0.0.1:$port$healthPath" -UseBasicParsing -TimeoutSec 3
+            if ($port -eq 8003 -and $LocalQdrant) {
+                $existingMode = ($existingResponse.Content | ConvertFrom-Json).qdrant_mode
+                if ($existingMode -ne 'local') {
+                    throw 'Le backend actif utilise un autre mode. Arrêter ce backend avant de relancer -LocalQdrant.'
+                }
+            }
             Write-Host "$name : service existant réutilisé sur $port."
             return
         } catch { throw "Port $port occupé : vérifier le processus existant ; aucun doublon démarré." }
@@ -44,4 +55,4 @@ if (-not $NoUi) {
     Start-IfFree 8503 @('-m','streamlit','run','src/maintidoc/ui/full_app.py','--server.address','127.0.0.1','--server.port','8503','--server.headless','true','--browser.gatherUsageStats','false') 'ui-complete' '/_stcore/health'
 }
 Write-Host 'Interface : http://127.0.0.1:8503 ; API : http://127.0.0.1:8003/docs'
-Write-Host 'Aucune IA démarrée par ce script. Le RAG nécessite Qdrant/Ollama et suffisamment de RAM.'
+Write-Host 'Aucun modèle chargé par le lanceur. Consultez Paramètres pour vérifier le RAG.'

@@ -328,20 +328,25 @@ class MaintenanceStore:
                     "has_draft": bool(data.get("draft")),
                 }
             )
-            if len(items) >= limit:
+            if limit is not None and len(items) >= limit:
                 break
         return items
 
     def overview(self, user, catalog=None):
         equipment_items = self.list_equipment(user)
         ticket_count = 0
+        open_count = 0
         for item in equipment_items:
-            ticket_count += len(self.open_tickets(item["equipment_id"], user))
-        flows = self.list_flows(user, limit=500)
+            visible = self.open_tickets(item["equipment_id"], user)
+            ticket_count += len(visible)
+            open_count += sum(t.get("status") == "open" for t in visible)
+        flows = self.list_flows(user, limit=None)
         return {
             "documents": len(catalog.list(user)) if catalog is not None else 0,
             "questions": sum(1 for item in flows if str(item.get("question", "")).strip()),
             "tickets": ticket_count,
+            "tickets_created": ticket_count,
+            "tickets_open": open_count,
             "equipment": len(equipment_items),
             "workflows": len(flows),
             "scope": "synthetic_equipment_only",
