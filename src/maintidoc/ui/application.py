@@ -18,9 +18,19 @@ def clear_private_state():
             del st.session_state[key]
 
 
+def logout():
+    clear_private_state()
+    st.session_state.md_token = ""
+    st.session_state.md_demo_role = "Saisie manuelle"
+    st.session_state.pop("md_permissions", None)
+
+
 def main():
     st.set_page_config(
-        page_title="MaintiDoc · Maintenance documentaire", page_icon="🔧", layout="wide"
+        page_title="MaintiDoc · Maintenance documentaire",
+        page_icon="🔧",
+        layout="wide",
+        initial_sidebar_state="expanded",
     )
     st.markdown(inject_css(), unsafe_allow_html=True)
     credentials = {}
@@ -39,12 +49,23 @@ def main():
             "<div><strong>MaintiDoc</strong><small>Espace de maintenance</small></div></div>",
             unsafe_allow_html=True,
         )
-        with st.expander("Connexion", expanded=not bool(st.session_state.get("md_token"))):
-            api = st.text_input(
-                "Adresse de l'API",
-                value=os.getenv("MAINTIDOC_APP_API_URL", "http://127.0.0.1:8003"),
-                key="md_api",
-            )
+    identity_slot = st.sidebar.container()
+    navigation_slot = st.sidebar.container()
+    connection_slot = st.sidebar.container()
+    connected = bool(st.session_state.get("md_token"))
+    if not connected:
+        st.caption("DOCUMENTATION • MAINTENANCE • DÉCISIONS CONTRÔLÉES")
+        st.title("Bienvenue sur MaintiDoc")
+        st.write("Assistant documentaire multimodal et agentique pour la maintenance.")
+    connection_parent = connection_slot if connected else st.container(border=True)
+    with connection_parent:
+        with st.expander("Changer de compte" if connected else "Connexion", expanded=not connected):
+            with st.expander("Configuration avancée", expanded=False):
+                api = st.text_input(
+                    "Adresse de l'API",
+                    value=os.getenv("MAINTIDOC_APP_API_URL", "http://127.0.0.1:8003"),
+                    key="md_api",
+                )
             if credentials:
 
                 def select_identity():
@@ -59,19 +80,17 @@ def main():
                 )
                 st.caption("Mode local explicite · les permissions restent vérifiées par FastAPI.")
             token = st.text_input("Jeton personnel", type="password", key="md_token").strip()
-        st.caption("Assistant documentaire multimodal et agentique")
+            st.button("Se connecter", type="primary", width="stretch")
     identity = sha256(f"{api}:{token}".encode()).hexdigest()
     if st.session_state.get("md_identity") != identity:
         clear_private_state()
         st.session_state.md_identity = identity
     if not token:
-        st.caption("DOCUMENTATION • MAINTENANCE • DÉCISIONS CONTRÔLÉES")
-        st.title("La bonne information,\nau bon moment.")
         st.write(
             "MaintiDoc réunit vos manuels, les preuves documentaires et "
             "les demandes de maintenance dans un espace sécurisé."
         )
-        st.info("Connectez-vous dans la barre latérale avec votre jeton personnel.")
+        st.info("Sélectionnez votre compte de démonstration ou saisissez votre jeton personnel.")
         cols = st.columns(3)
         for column, title, body in zip(
             cols,
@@ -98,13 +117,22 @@ def main():
     if st.session_state.get("md_permissions") != permissions:
         clear_private_state()
         st.session_state.md_permissions = permissions
-    with st.sidebar:
-        st.markdown("---")
+    with identity_slot:
         st.write("**" + user["name"] + "**")
         st.caption(" · ".join(user["groups"]))
-        page = st.radio("Navigation", PAGES, key="md_page", label_visibility="collapsed")
-        st.markdown("---")
-        st.caption("Démonstration académique\nÉquipements fictifs uniquement")
+        st.caption(
+            "Importation autorisée" if user.get("can_ingest") else "Consultation documentaire"
+        )
+    with navigation_slot:
+        symbols = ["▦", "◌", "▧", "▤", "⚒", "⚙"]
+        page = st.radio(
+            "Navigation",
+            PAGES,
+            key="md_page",
+            label_visibility="collapsed",
+            format_func=lambda name: f"{symbols[PAGES.index(name)]}  {name}",
+        )
+        st.button("Se déconnecter", on_click=logout, width="stretch")
     try:
         RENDERERS[page](client, user)
     except APIError as exc:

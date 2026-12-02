@@ -174,6 +174,9 @@ Les preuves détaillées sont consignées dans le
 Les tests UI utilisent AppTest ; une validation navigateur distincte est signalée
 uniquement lorsqu'elle a réellement été effectuée.
 
+La [correction UI/UX](docs/RAPPORT_CORRECTION_INTERFACE.md) documente la revue
+réelle dans Edge, les captures masquées et les contrôles responsive des six pages.
+
 ## Sécurité et limites
 
 - Aucun ticket sans approbation explicite liée au propriétaire et au contenu exact.

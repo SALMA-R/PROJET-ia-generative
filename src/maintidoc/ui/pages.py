@@ -1,6 +1,7 @@
 """Les six pages de l'interface existante ; une seule page calculée par interaction."""
 
 import json
+from html import escape
 
 import streamlit as st
 
@@ -74,7 +75,7 @@ def dashboard(client, user):
         ],
         strict=True,
     ):
-        with column, st.container(border=True):
+        with column, st.container(border=True, key=f"quick-{PAGES.index(title)}"):
             st.markdown(f"**{title}**")
             st.write(description)
             st.button("Ouvrir", key=f"go-{title}", on_click=go, args=(title,), width="stretch")
@@ -90,8 +91,19 @@ def dashboard(client, user):
     ):
         with column, st.container(border=True):
             st.markdown(f"**{name}**")
-            st.write(label("ok" if key is None else health.get(key, "unknown")))
-    st.subheader("Mes parcours enregistrés")
+            state = "ok" if key is None else health.get(key, "unknown")
+            status_text = label(state)
+            tone = {
+                "ok": "success",
+                "unavailable": "error",
+                "degraded": "warning",
+                "pending": "warning",
+            }.get(state, "neutral")
+            st.markdown(
+                f'<span class="md-status md-status-{tone}">● {escape(status_text)}</span>',
+                unsafe_allow_html=True,
+            )
+    st.subheader("Activité enregistrée")
     runs = safe_get(client, "/agent/runs", [])
     if runs:
         st.dataframe(
@@ -100,7 +112,7 @@ def dashboard(client, user):
                     "Demande": row.get("question") or "Brouillon de ticket",
                     "État": label(row.get("status")),
                 }
-                for row in runs[:5]
+                for row in runs
             ],
             hide_index=True,
             width="stretch",
@@ -214,14 +226,19 @@ def multimodal(client, user):
         )
     ids = equipment_ids(client)
     photo = st.file_uploader(
-        "Photographie JPEG ou PNG", type=["jpg", "jpeg", "png"], key="md_private_photo_upload"
+        "Photographie JPEG ou PNG",
+        type=["jpg", "jpeg", "png"],
+        max_upload_size=8,
+        key="md_private_photo_upload",
     )
     if photo:
         if photo.size > caps.get("max_photo_bytes", 8 * 1024 * 1024):
             st.error("La photographie dépasse la limite de 8 Mo.")
             return
         st.image(
-            photo.getvalue(), caption="Photographie envoyée — aucune analyse implicite", width=480
+            photo.getvalue(),
+            caption="Photographie envoyée — aucune analyse implicite",
+            width="stretch",
         )
     with st.form("photo"):
         eid = st.selectbox(
@@ -499,7 +516,9 @@ def settings(client, user):
         resources.get("profile"), "Non vérifié"
     )
     c2.metric("Profil actif", profile)
-    c3.metric("Identité", user["name"])
+    with c3, st.container(border=True, key="identity-card"):
+        st.caption("Identité")
+        st.write(user["name"])
     health = safe_get(client, "/infrastructure/health", {})
     rag = safe_get(client, "/health", {})
     st.caption(

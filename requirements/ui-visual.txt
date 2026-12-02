@@ -1,0 +1,2 @@
+# Tests visuels optionnels : Edge installé, aucun navigateur téléchargé.
+playwright==1.65.3
