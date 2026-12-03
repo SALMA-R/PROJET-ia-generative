@@ -69,7 +69,44 @@ Preuves : [réponse RAG](checks/cleanup-rag-20261203.json),
 Le démarrage du test précédemment rejeté par le contrôle d’approbation sur une
 limite d’utilisation n’est pas compté comme un essai exécuté.
 
-## Limites
+## Correction de GitHub Actions — 3 décembre 2026
+
+Le [run du commit 4288729](https://github.com/SALMA-R/PROJET-ia-generative/actions/runs/47091307263)
+a exécuté les tests sous Windows avec Python 3.13.17 : **17 échecs, 185 réussites,
+7 ignorés et 10 sous-tests réussis**. L’installation, `pip check`, Ruff et le
+formatage avaient réussi. Les 17 échecs sont des `FileNotFoundError` sur le
+manifeste ou le manuel pompe sous `data/raw/demo/`.
+
+Ce corpus existe sur le PC de démonstration mais n’est volontairement pas suivi
+par Git. Le workflow ne le préparait pas sur le runner neuf. La correction :
+
+- Installer également `requirements/demo.txt`, qui déclare ReportLab.
+- Exécuter `python scripts/create_demo_pdfs.py` avant pytest : seuls des PDF
+  synthétiques sont générés dans le runner, toujours exclus de Git.
+- Conserver tous les tests, les assertions et les indicateurs d’intégration existants.
+- Utiliser UTF-8 et inclure `pyproject.toml` dans la clé de cache pip.
+- Mettre à jour checkout, setup-python et upload-artifact vers leurs versions
+  officielles Node.js 24, épinglées à des commits immuables.
+
+Le contrôle local reproduit un checkout propre sans `.env`, sans PDF préexistants
+et sans import depuis les sources du workspace original. Il génère le corpus
+avant de lancer toute la suite. Les modèles restent hors ligne et aucun poids
+n’est téléchargé. [Preuve locale](checks/ci-correction-local-20261203.json).
+Résultat de ce contrôle propre : **202 réussites, 0 échec, 7 ignorés et
+10 sous-tests réussis**, en **107,47 s**, code 0. Ruff, le formatage et `pip check`
+ont également réussi. Les sources et assertions des tests restent inchangées.
+
+La CI utilise `windows-latest`, comme le système local Windows ; elle n’exécute
+pas de job Linux. Le résultat officiel du commit correctif se consulte dans
+[GitHub Actions](https://github.com/SALMA-R/PROJET-ia-generative/actions/workflows/tests.yml).
+Cette correction n’est pas une validation de modèles IA réels supplémentaires.
+
+Versions officielles vérifiées :
+[checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1),
+[setup-python v7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0),
+[upload-artifact v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2).
+
+## Limites des modèles et évaluations
 
 Ces tests n'exécutent pas d'inférence multimodale réelle et ne valident pas
 Qwen2.5-VL-7B. Les 150 scénarios de `evaluation/scenarios_template.json` restent

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-03",
+  "quality": {
+    "pip_check": {
+      "returncode": 0,
+      "stdout": "No broken requirements found."
+    },
+    "ruff_check": {
+      "returncode": 0,
+      "stdout": "All checks passed!"
+    },
+    "ruff_format": {
+      "returncode": 0,
+      "stdout": "131 files already formatted"
+    }
+  },
+  "clean_checkout": true,
+  "private_env_absent": true,
+  "demo_absent_initially": true,
+  "generated_synthetic_pdfs": 2,
+  "imports_from_clean_checkout": true,
+  "pytest_returncode": 0,
+  "tests_unchanged": true,
+  "model_downloads": false,
+  "pytest": {
+    "passed": 202,
+    "failed": 0,
+    "skipped": 7,
+    "subtests_passed": 10,
+    "seconds": 107.47
+  }
+}

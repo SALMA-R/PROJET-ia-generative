@@ -99,7 +99,7 @@ Sur une nouvelle machine seulement : Python 3.13 et un environnement virtuel.
 # Uniquement si .venv n'existe pas :
 py -3.13 -m venv .venv
 # Installation des bibliothèques, aucun poids de modèle :
-& .\.venv\Scripts\python.exe -m pip install -c requirements\constraints-all.txt -r requirements\application.txt -r requirements\dev.txt -e .
+& .\.venv\Scripts\python.exe -m pip install -c requirements\constraints-all.txt -r requirements\application.txt -r requirements\dev.txt -r requirements\demo.txt -e .
 & .\.venv\Scripts\python.exe -m pip check
 ```
 
@@ -158,6 +158,11 @@ par des gardes mémoire. Aucun téléchargement de poids n'est automatique.
 
 ## Tests et validation
 
+Sur un clone neuf, générer d’abord les deux manuels synthétiques avec
+`& .\.venv\Scripts\python.exe scripts\create_demo_pdfs.py`. Le workflow GitHub Actions
+effectue cette préparation avant pytest ; les PDF générés restent exclus de Git.
+Les dépendances de génération sont dans `requirements/demo.txt` (ReportLab).
+
 ```powershell
 & .\.venv\Scripts\python.exe -m pytest -q
 & .\.venv\Scripts\python.exe -m ruff check src scripts tests
@@ -209,5 +214,5 @@ Les champs de jeton sont masqués dans les captures. Le
 - [Limites et sécurité](docs/LIMITES_SECURITE.md)
 - [Publication GitHub](docs/PUBLICATION_GITHUB.md)
 
-Dépôt cible : https://github.com/SALMA-R/MaintiDoc.git. Publication uniquement après
+Dépôt cible : https://github.com/SALMA-R/PROJET-ia-generative.git. Publication uniquement après
 contrôle de l'index Git, de l'historique et confirmation explicite du push.
