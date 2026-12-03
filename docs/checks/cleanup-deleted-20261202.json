@@ -1,0 +1,826 @@
+{
+  "directories": [
+    "src/maintidoc/multimodal/__pycache__",
+    "src/maintidoc/ingestion/__pycache__",
+    "src/maintidoc/training/__pycache__",
+    "src/maintidoc/storage/__pycache__",
+    "src/maintidoc/agents/__pycache__",
+    "tests/phase2_search/__pycache__",
+    "src/maintidoc/core/__pycache__",
+    "src/maintidoc/api/__pycache__",
+    "src/maintidoc/ui/__pycache__",
+    "tests/security/__pycache__",
+    "src/maintidoc/__pycache__",
+    "tests/phase4/__pycache__",
+    "tests/unit/__pycache__",
+    ".pytest_cache/v/cache",
+    ".ruff_cache/0.17.5",
+    "tests/__pycache__",
+    ".pytest_cache/v",
+    ".pytest_cache",
+    ".ruff_cache"
+  ],
+  "files": [
+    {
+      "path": ".pytest_cache/.gitignore",
+      "bytes": 37,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".pytest_cache/CACHEDIR.TAG",
+      "bytes": 191,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".pytest_cache/README.md",
+      "bytes": 302,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".pytest_cache/v/cache/lastfailed",
+      "bytes": 2,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".pytest_cache/v/cache/nodeids",
+      "bytes": 19099,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/.gitignore",
+      "bytes": 35,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/CACHEDIR.TAG",
+      "bytes": 43,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/11351543507222265647",
+      "bytes": 204,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/12166157132487432191",
+      "bytes": 204,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/12500387542235111746",
+      "bytes": 220,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/12546905516825201534",
+      "bytes": 4644,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/12815880247390437334",
+      "bytes": 212,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/13208959898536636816",
+      "bytes": 204,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/13641310908736125428",
+      "bytes": 204,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/13987123918972275845",
+      "bytes": 2020,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/15938335209885476492",
+      "bytes": 1188,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/16131847538983612642",
+      "bytes": 244,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/16504982913847097481",
+      "bytes": 196,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/17008518030489977686",
+      "bytes": 172,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/1752861713164511008",
+      "bytes": 196,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/2045664388973169670",
+      "bytes": 804,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/2710599099606229507",
+      "bytes": 180,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/4901209560014596782",
+      "bytes": 428,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/5048633517573752290",
+      "bytes": 172,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/5224960891082893424",
+      "bytes": 188,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/5591428380919325380",
+      "bytes": 292,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/6041054469364220707",
+      "bytes": 180,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/6061262824118023702",
+      "bytes": 188,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/6138411936659377826",
+      "bytes": 204,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/6345227440180349702",
+      "bytes": 180,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/7937762562474883074",
+      "bytes": 468,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/8895802868003598355",
+      "bytes": 284,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": ".ruff_cache/0.17.5/9251905273270190974",
+      "bytes": 180,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "artifacts/debug_sidebar.py",
+      "bytes": 1233,
+      "reason": "diagnostic UI ou fichier de message temporaire, sans reference"
+    },
+    {
+      "path": "artifacts/final-commit-message-20261202.txt",
+      "bytes": 69,
+      "reason": "diagnostic UI ou fichier de message temporaire, sans reference"
+    },
+    {
+      "path": "artifacts/sidebar-small.png",
+      "bytes": 28790,
+      "reason": "diagnostic UI ou fichier de message temporaire, sans reference"
+    },
+    {
+      "path": "artifacts/uiux-debug.png",
+      "bytes": 238257,
+      "reason": "diagnostic UI ou fichier de message temporaire, sans reference"
+    },
+    {
+      "path": "artifacts/uiux-visual-effective.log",
+      "bytes": 6306,
+      "reason": "trace de diagnostic navigateur echoue, remplacee par la preuve finale conservee"
+    },
+    {
+      "path": "artifacts/uiux-visual-expanded.log",
+      "bytes": 6608,
+      "reason": "trace de diagnostic navigateur echoue, remplacee par la preuve finale conservee"
+    },
+    {
+      "path": "artifacts/uiux-visual-final.log",
+      "bytes": 6608,
+      "reason": "trace de diagnostic navigateur echoue, remplacee par la preuve finale conservee"
+    },
+    {
+      "path": "artifacts/uiux-visual-scroll-fixed.log",
+      "bytes": 6588,
+      "reason": "trace de diagnostic navigateur echoue, remplacee par la preuve finale conservee"
+    },
+    {
+      "path": "artifacts/uiux-visual-verified.log",
+      "bytes": 6606,
+      "reason": "trace de diagnostic navigateur echoue, remplacee par la preuve finale conservee"
+    },
+    {
+      "path": "artifacts/uiux-visual/connexion.png",
+      "bytes": 54165,
+      "reason": "copie binaire identique de docs/screenshots/uiux/connexion.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/mobile-0.png",
+      "bytes": 34511,
+      "reason": "copie binaire identique de docs/screenshots/uiux/mobile-0.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/mobile-1.png",
+      "bytes": 33947,
+      "reason": "copie binaire identique de docs/screenshots/uiux/mobile-1.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/mobile-2.png",
+      "bytes": 46554,
+      "reason": "copie binaire identique de docs/screenshots/uiux/mobile-2.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/mobile-3.png",
+      "bytes": 37002,
+      "reason": "copie binaire identique de docs/screenshots/uiux/mobile-3.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/mobile-4.png",
+      "bytes": 33515,
+      "reason": "copie binaire identique de docs/screenshots/uiux/mobile-4.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/mobile-5.png",
+      "bytes": 38228,
+      "reason": "copie binaire identique de docs/screenshots/uiux/mobile-5.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/page-0.png",
+      "bytes": 87812,
+      "reason": "copie binaire identique de docs/screenshots/uiux/page-0.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/page-1.png",
+      "bytes": 67249,
+      "reason": "copie binaire identique de docs/screenshots/uiux/page-1.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/page-2.png",
+      "bytes": 79784,
+      "reason": "copie binaire identique de docs/screenshots/uiux/page-2.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/page-3.png",
+      "bytes": 75026,
+      "reason": "copie binaire identique de docs/screenshots/uiux/page-3.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/page-4.png",
+      "bytes": 66790,
+      "reason": "copie binaire identique de docs/screenshots/uiux/page-4.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/page-5.png",
+      "bytes": 81520,
+      "reason": "copie binaire identique de docs/screenshots/uiux/page-5.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/sidebar-1366.png",
+      "bytes": 92438,
+      "reason": "copie binaire identique de docs/screenshots/uiux/sidebar-1366.png ; original public conserve"
+    },
+    {
+      "path": "artifacts/uiux-visual/sidebar-390.png",
+      "bytes": 45639,
+      "reason": "copie binaire identique de docs/screenshots/uiux/sidebar-390.png ; original public conserve"
+    },
+    {
+      "path": "logs/api-current.err.log",
+      "bytes": 0,
+      "reason": "journal vide ancien, non reference, processus historique inactif"
+    },
+    {
+      "path": "logs/api-current.out.log",
+      "bytes": 0,
+      "reason": "journal vide ancien, non reference, processus historique inactif"
+    },
+    {
+      "path": "logs/api-daemon-20261125-191541.out",
+      "bytes": 0,
+      "reason": "journal vide ancien, non reference, processus historique inactif"
+    },
+    {
+      "path": "src/maintidoc/agents/__pycache__/workflow.cpython-313.pyc",
+      "bytes": 14092,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/agents/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 252,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/api/__pycache__/app.cpython-313.pyc",
+      "bytes": 9909,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/api/__pycache__/full_app.cpython-313.pyc",
+      "bytes": 17696,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/api/__pycache__/image_app.cpython-313.pyc",
+      "bytes": 6208,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/api/__pycache__/image_routes.cpython-313.pyc",
+      "bytes": 7327,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/api/__pycache__/schemas.cpython-313.pyc",
+      "bytes": 2676,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/api/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 246,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/bots/__pycache__/telegram.cpython-313.pyc",
+      "bytes": 11911,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/bots/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 248,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/core/__pycache__/application.cpython-313.pyc",
+      "bytes": 1717,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/core/__pycache__/errors.cpython-313.pyc",
+      "bytes": 1023,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/core/__pycache__/resources.cpython-313.pyc",
+      "bytes": 2197,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/core/__pycache__/settings.cpython-313.pyc",
+      "bytes": 7597,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/core/__pycache__/worker.cpython-313.pyc",
+      "bytes": 4621,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/core/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 231,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/evaluation/__pycache__/ranking.cpython-313.pyc",
+      "bytes": 16957,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/evaluation/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 260,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/generation/__pycache__/ollama.cpython-313.pyc",
+      "bytes": 8096,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/generation/__pycache__/rag.cpython-313.pyc",
+      "bytes": 12367,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/generation/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 260,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ingestion/__pycache__/chunking.cpython-313.pyc",
+      "bytes": 3334,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ingestion/__pycache__/models.cpython-313.pyc",
+      "bytes": 3402,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ingestion/__pycache__/pdf.cpython-313.pyc",
+      "bytes": 3915,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ingestion/__pycache__/service.cpython-313.pyc",
+      "bytes": 3428,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ingestion/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 258,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/mcp_server/__pycache__/client.cpython-313.pyc",
+      "bytes": 3172,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/mcp_server/__pycache__/server.cpython-313.pyc",
+      "bytes": 3981,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/mcp_server/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 260,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/association.cpython-313.pyc",
+      "bytes": 5233,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/clip_encoder.cpython-313.pyc",
+      "bytes": 11602,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/contracts.cpython-313.pyc",
+      "bytes": 3342,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/extraction.cpython-313.pyc",
+      "bytes": 14853,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/extraction_models.cpython-313.pyc",
+      "bytes": 8662,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/fusion.cpython-313.pyc",
+      "bytes": 8527,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/image_analysis.cpython-313.pyc",
+      "bytes": 14134,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/library.cpython-313.pyc",
+      "bytes": 8934,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/photos.cpython-313.pyc",
+      "bytes": 9265,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/runtime.cpython-313.pyc",
+      "bytes": 1286,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/schemas.cpython-313.pyc",
+      "bytes": 8883,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/search_models.cpython-313.pyc",
+      "bytes": 3419,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/visual_index.cpython-313.pyc",
+      "bytes": 9383,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/visual_search.cpython-313.pyc",
+      "bytes": 5953,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/vlm.cpython-313.pyc",
+      "bytes": 9456,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/vlm_models.cpython-313.pyc",
+      "bytes": 5418,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/multimodal/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 260,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/retrieval/__pycache__/client.cpython-313.pyc",
+      "bytes": 949,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/retrieval/__pycache__/e5.cpython-313.pyc",
+      "bytes": 7322,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/retrieval/__pycache__/embeddings.cpython-313.pyc",
+      "bytes": 6531,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/retrieval/__pycache__/qdrant.cpython-313.pyc",
+      "bytes": 7196,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/retrieval/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 258,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/security/__pycache__/auth.cpython-313.pyc",
+      "bytes": 2467,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/security/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 256,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/storage/__pycache__/catalog.cpython-313.pyc",
+      "bytes": 3627,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/storage/__pycache__/maintenance.cpython-313.pyc",
+      "bytes": 21295,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/storage/__pycache__/objects.cpython-313.pyc",
+      "bytes": 4338,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/storage/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 254,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/training/__pycache__/reranker.cpython-313.pyc",
+      "bytes": 13009,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/training/__pycache__/schemas.cpython-313.pyc",
+      "bytes": 3665,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/training/__pycache__/tracking.cpython-313.pyc",
+      "bytes": 2023,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/training/__pycache__/triplets.cpython-313.pyc",
+      "bytes": 17286,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/training/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 256,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ui/__pycache__/application.cpython-313.pyc",
+      "bytes": 9317,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ui/__pycache__/client.cpython-313.pyc",
+      "bytes": 5275,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ui/__pycache__/pages.cpython-313.pyc",
+      "bytes": 34429,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ui/__pycache__/presentation.cpython-313.pyc",
+      "bytes": 8020,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ui/__pycache__/theme.cpython-313.pyc",
+      "bytes": 572,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/ui/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 228,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "src/maintidoc/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 282,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/integration/__pycache__/test_live_services.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 14677,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_audit/__pycache__/test_audit_regressions.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 9255,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_clip_real/__pycache__/test_clip_real.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 2791,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_integration/__pycache__/test_multimodal_web.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 18050,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_preparation/__pycache__/test_contracts.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 6602,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_search/__pycache__/test_visual_search.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 30214,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_training/__pycache__/test_reranker.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 26181,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_visual/__pycache__/fixtures.cpython-313.pyc",
+      "bytes": 2252,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_visual/__pycache__/test_extraction.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 14945,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_vlm/__pycache__/helpers.cpython-313.pyc",
+      "bytes": 5250,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_vlm/__pycache__/test_analysis.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 22660,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_vlm/__pycache__/test_api_ui.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 14688,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase2_vlm_real/__pycache__/test_vlm_real.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 2435,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase3/__pycache__/test_api_mcp_e2e.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 12071,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase3/__pycache__/test_maintenance.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 20956,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase3/__pycache__/test_mcp_real.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 5883,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase4/__pycache__/test_dashboard.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 5884,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase4/__pycache__/test_external_data_services.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 4915,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase4/__pycache__/test_local_qdrant.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 5742,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase4/__pycache__/test_pdf_preparation.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 9177,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase4/__pycache__/test_professional_ui.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 22175,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/phase4/__pycache__/test_web_bot_storage.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 19366,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/security/__pycache__/test_access.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 32251,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/unit/__pycache__/test_documents.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 21651,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/unit/__pycache__/test_ollama.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 5928,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/unit/__pycache__/test_profiles.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 15334,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/unit/__pycache__/test_rag.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 21546,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/unit/__pycache__/test_ui.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 16780,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/unit/__pycache__/test_validation_fixes.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 22980,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    },
+    {
+      "path": "tests/__pycache__/conftest.cpython-313-pytest-9.2.0.pyc",
+      "bytes": 7487,
+      "reason": "cache regenere automatiquement, hors environnement virtuel"
+    }
+  ],
+  "volume_free_before": 375482380288,
+  "volume_free_delta": -251486208,
+  "deleted_files": 159,
+  "deleted_bytes": 2053842,
+  "volume_free_after": 375230894080,
+  "volume_delta_note": "Variation du volume entier pendant la mesure, non attribuable au nettoyage seul."
+}

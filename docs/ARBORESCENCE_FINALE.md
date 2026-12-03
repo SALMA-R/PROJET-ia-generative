@@ -1,31 +1,28 @@
-# Arborescence publique de MaintiDoc
+# Arborescence finale — 3 décembre 2026
 
-État du 2 décembre 2026. Les données privées, caches, poids, environnements et le clone imbriqué sont exclus.
+Les 334 fichiers publics présents, suivis ou préparés pour Git.
+Les dépendances installées, poids, données et secrets privés ne sont pas développés
+dans cet arbre. Les profils et livrables historiques utiles sont conservés.
 
 ```text
-MaintiDoc/
-├── .dockerignore
-├── .env.example
+projet ia generative/
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
-├── .gitignore
 ├── .streamlit/
 │   └── config.toml
 ├── .vscode/
 │   └── settings.json
-├── README.md
 ├── artifacts/
 │   └── .gitkeep
 ├── configs/
-│   ├── README.md
-│   ├── phase2.example.json
 │   ├── prompts/
 │   │   └── agent-v1.json
+│   ├── phase2.example.json
+│   ├── README.md
 │   ├── reranker.example.json
 │   └── telegram-bindings.example.json
 ├── data/
-│   ├── README.md
 │   ├── evaluation/
 │   │   └── .gitkeep
 │   ├── interim/
@@ -41,7 +38,6 @@ MaintiDoc/
 │   │       └── .gitkeep
 │   ├── training/
 │   │   └── phase2/
-│   │       ├── README.md
 │   │       ├── annotations/
 │   │       │   └── .gitkeep
 │   │       ├── test/
@@ -50,50 +46,32 @@ MaintiDoc/
 │   │       │   └── .gitkeep
 │   │       ├── validation/
 │   │       │   └── .gitkeep
-│   │       └── versions/
-│   │           └── .gitkeep
-│   └── volumes/
-│       └── .gitkeep
+│   │       ├── versions/
+│   │       │   └── .gitkeep
+│   │       └── README.md
+│   ├── volumes/
+│   │   └── .gitkeep
+│   └── README.md
 ├── docs/
-│   ├── API_COMPLETE.md
-│   ├── ARBORESCENCE.txt
-│   ├── ARBORESCENCE_FINALE.md
-│   ├── ARCHITECTURE.md
-│   ├── ARCHITECTURE_COMPLETE.md
-│   ├── AUDIT_FINALISATION_20261125.md
-│   ├── AUDIT_FINAL_MAINTIDOC.md
-│   ├── AUDIT_PREPARATION.md
-│   ├── BILAN_FINAL.md
-│   ├── CHECKLIST_FINALISATION.md
-│   ├── CHECKLIST_VALIDATION_V1.md
-│   ├── COMPATIBILITE.md
-│   ├── DEMONSTRATION_COMPLETE.md
-│   ├── ENVIRONNEMENT.md
-│   ├── FICHIERS_CREES.md
-│   ├── FICHIERS_FINALISATION_20261202.md
-│   ├── FINALISATION_PHASE_2.md
-│   ├── GUIDE_DEMONSTRATION_PROFESSEUR.md
-│   ├── GUIDE_UTILISATEUR.md
-│   ├── INSTALLATION_WINDOWS.md
-│   ├── LIMITES_SECURITE.md
-│   ├── LIVRABLES_COMPLETS.md
-│   ├── PLAN.md
-│   ├── PLAN_PHASE_2.md
-│   ├── PROFIL_LEGER_V1.md
-│   ├── PUBLICATION_GITHUB.md
-│   ├── RAPPORT_EVALUATION.md
-│   ├── RAPPORT_FINAL_MAINTIDOC.md
-│   ├── RAPPORT_TESTS.md
-│   ├── RAPPORT_VALIDATION_V1.md
-│   ├── RAPPORT_VALIDATION_V2.md
-│   ├── RAPPORT_VALIDATION_V3.md
-│   ├── RAPPORT_VALIDATION_V4.md
 │   ├── checks/
 │   │   ├── .gitkeep
 │   │   ├── application-final-20261123.json
 │   │   ├── application-initial-20261123.json
 │   │   ├── application-services-20261123.json
 │   │   ├── application-services-final-20261123.json
+│   │   ├── cleanup-archived-files-20261203.json
+│   │   ├── cleanup-deleted-20261202.json
+│   │   ├── cleanup-dependencies-20261202.json
+│   │   ├── cleanup-inventory-archive-20261203.json
+│   │   ├── cleanup-public-files-20261203.csv
+│   │   ├── cleanup-rag-20261203.json
+│   │   ├── cleanup-rag-status-20261203.json
+│   │   ├── cleanup-runtime-20261202.json
+│   │   ├── cleanup-runtime-20261203.json
+│   │   ├── cleanup-summary-20261203.json
+│   │   ├── cleanup-test-fixtures-20261203.json
+│   │   ├── cleanup-tests-20261203.json
+│   │   ├── cleanup-ui-20261203.json
 │   │   ├── code-checks.json
 │   │   ├── dependencies-all.json
 │   │   ├── environment.json
@@ -137,12 +115,14 @@ MaintiDoc/
 │   │   ├── profil-leger-readiness.json
 │   │   ├── profil-leger-tests.xml
 │   │   ├── publication-audit-20261202.json
+│   │   ├── publication-audit-20261203.json
 │   │   ├── recontrole-v1-readiness.json
 │   │   ├── reranker-model-sources.json
 │   │   ├── reranker-preparation.json
 │   │   ├── smoke-v1-real-2026-11-17.json
 │   │   ├── smoke-v1-real-20261202.json
 │   │   ├── smoke-v1-real.json
+│   │   ├── uiux-visual-20261202.json
 │   │   ├── v2-audit.json
 │   │   ├── validation-v1-baseline.xml
 │   │   ├── validation-v1-final.json
@@ -164,18 +144,71 @@ MaintiDoc/
 │   │   ├── L2.3_RECHERCHE_VISUELLE.md
 │   │   ├── L2.5_FINETUNING_RERANKER.md
 │   │   └── README.md
-│   └── templates/
-│       ├── RERANKER_TRIPLET.schema.json
-│       └── reranker_triplet.example.json
+│   ├── screenshots/
+│   │   └── uiux/
+│   │       ├── connexion.png
+│   │       ├── mobile-0.png
+│   │       ├── mobile-1.png
+│   │       ├── mobile-2.png
+│   │       ├── mobile-3.png
+│   │       ├── mobile-4.png
+│   │       ├── mobile-5.png
+│   │       ├── page-0.png
+│   │       ├── page-1.png
+│   │       ├── page-2.png
+│   │       ├── page-3.png
+│   │       ├── page-4.png
+│   │       ├── page-5.png
+│   │       ├── sidebar-1366.png
+│   │       └── sidebar-390.png
+│   ├── templates/
+│   │   ├── reranker_triplet.example.json
+│   │   └── RERANKER_TRIPLET.schema.json
+│   ├── API_COMPLETE.md
+│   ├── ARBORESCENCE.txt
+│   ├── ARBORESCENCE_FINALE.md
+│   ├── ARCHITECTURE.md
+│   ├── ARCHITECTURE_COMPLETE.md
+│   ├── AUDIT_FINAL_MAINTIDOC.md
+│   ├── AUDIT_FINALISATION_20261125.md
+│   ├── AUDIT_PREPARATION.md
+│   ├── BILAN_FINAL.md
+│   ├── CHECKLIST_FINALISATION.md
+│   ├── CHECKLIST_VALIDATION_V1.md
+│   ├── COMPATIBILITE.md
+│   ├── DEMONSTRATION_COMPLETE.md
+│   ├── ENVIRONNEMENT.md
+│   ├── FICHIERS_CREES.md
+│   ├── FICHIERS_FINALISATION_20261202.md
+│   ├── FINALISATION_PHASE_2.md
+│   ├── GUIDE_DEMONSTRATION_PROFESSEUR.md
+│   ├── GUIDE_UTILISATEUR.md
+│   ├── INSTALLATION_WINDOWS.md
+│   ├── LIMITES_SECURITE.md
+│   ├── LIVRABLES_COMPLETS.md
+│   ├── PLAN.md
+│   ├── PLAN_PHASE_2.md
+│   ├── PROFIL_LEGER_V1.md
+│   ├── PUBLICATION_GITHUB.md
+│   ├── RAPPORT_CORRECTION_INTERFACE.md
+│   ├── RAPPORT_EVALUATION.md
+│   ├── RAPPORT_FINAL_MAINTIDOC.md
+│   ├── RAPPORT_NETTOYAGE.md
+│   ├── RAPPORT_TESTS.md
+│   ├── RAPPORT_VALIDATION_V1.md
+│   ├── RAPPORT_VALIDATION_V2.md
+│   ├── RAPPORT_VALIDATION_V3.md
+│   ├── RAPPORT_VALIDATION_V4.md
+│   └── README.md
 ├── evaluation/
 │   ├── README.md
 │   └── scenarios_template.json
 ├── infra/
 │   └── docker/
-│       ├── Dockerfile
-│       ├── README.md
 │       ├── compose.full.yml
-│       └── compose.qdrant.yml
+│       ├── compose.qdrant.yml
+│       ├── Dockerfile
+│       └── README.md
 ├── logs/
 │   └── .gitkeep
 ├── models/
@@ -183,7 +216,6 @@ MaintiDoc/
 ├── notebooks/
 │   ├── .gitkeep
 │   └── README.md
-├── pyproject.toml
 ├── requirements/
 │   ├── application-windows.lock.txt
 │   ├── application.txt
@@ -197,8 +229,10 @@ MaintiDoc/
 │   ├── phase3.txt
 │   ├── phase4.txt
 │   ├── prep.lock.txt
+│   ├── README.md
 │   ├── reranker.txt
-│   └── training.txt
+│   ├── training.txt
+│   └── ui-visual.txt
 ├── scripts/
 │   ├── audit_publication.py
 │   ├── bootstrap.ps1
@@ -221,10 +255,10 @@ MaintiDoc/
 │   ├── train_reranker.py
 │   ├── use_profile.ps1
 │   ├── validate_live_ui.py
-│   └── validate_v1.py
+│   ├── validate_v1.py
+│   └── visual_uiux.py
 ├── src/
 │   └── maintidoc/
-│       ├── __init__.py
 │       ├── agents/
 │       │   ├── __init__.py
 │       │   └── workflow.py
@@ -307,68 +341,76 @@ MaintiDoc/
 │       │   ├── schemas.py
 │       │   ├── tracking.py
 │       │   └── triplets.py
-│       └── ui/
-│           ├── __init__.py
-│           ├── app.py
-│           ├── application.py
-│           ├── assets/
-│           │   └── theme.css
-│           ├── client.py
-│           ├── components.py
-│           ├── full_app.py
-│           ├── image_app.py
-│           ├── pages.py
-│           ├── presentation.py
-│           └── theme.py
-└── tests/
-    ├── README.md
-    ├── conftest.py
-    ├── integration/
-    │   ├── .gitkeep
-    │   └── test_live_services.py
-    ├── phase2_audit/
-    │   └── test_audit_regressions.py
-    ├── phase2_clip_real/
-    │   └── test_clip_real.py
-    ├── phase2_integration/
-    │   └── test_multimodal_web.py
-    ├── phase2_preparation/
-    │   └── test_contracts.py
-    ├── phase2_search/
-    │   └── test_visual_search.py
-    ├── phase2_training/
-    │   └── test_reranker.py
-    ├── phase2_visual/
-    │   ├── fixtures.py
-    │   └── test_extraction.py
-    ├── phase2_vlm/
-    │   ├── helpers.py
-    │   ├── test_analysis.py
-    │   └── test_api_ui.py
-    ├── phase2_vlm_real/
-    │   └── test_vlm_real.py
-    ├── phase3/
-    │   ├── test_api_mcp_e2e.py
-    │   ├── test_maintenance.py
-    │   └── test_mcp_real.py
-    ├── phase4/
-    │   ├── test_dashboard.py
-    │   ├── test_external_data_services.py
-    │   ├── test_local_qdrant.py
-    │   ├── test_pdf_preparation.py
-    │   ├── test_professional_ui.py
-    │   └── test_web_bot_storage.py
-    ├── security/
-    │   ├── .gitkeep
-    │   └── test_access.py
-    └── unit/
-        ├── .gitkeep
-        ├── test_documents.py
-        ├── test_ollama.py
-        ├── test_profiles.py
-        ├── test_rag.py
-        ├── test_ui.py
-        └── test_validation_fixes.py
+│       ├── ui/
+│       │   ├── assets/
+│       │   │   └── theme.css
+│       │   ├── __init__.py
+│       │   ├── app.py
+│       │   ├── application.py
+│       │   ├── client.py
+│       │   ├── components.py
+│       │   ├── full_app.py
+│       │   ├── image_app.py
+│       │   ├── pages.py
+│       │   ├── presentation.py
+│       │   └── theme.py
+│       └── __init__.py
+├── tests/
+│   ├── integration/
+│   │   ├── .gitkeep
+│   │   └── test_live_services.py
+│   ├── phase2_audit/
+│   │   └── test_audit_regressions.py
+│   ├── phase2_clip_real/
+│   │   └── test_clip_real.py
+│   ├── phase2_integration/
+│   │   └── test_multimodal_web.py
+│   ├── phase2_preparation/
+│   │   └── test_contracts.py
+│   ├── phase2_search/
+│   │   └── test_visual_search.py
+│   ├── phase2_training/
+│   │   └── test_reranker.py
+│   ├── phase2_visual/
+│   │   ├── fixtures.py
+│   │   └── test_extraction.py
+│   ├── phase2_vlm/
+│   │   ├── helpers.py
+│   │   ├── test_analysis.py
+│   │   └── test_api_ui.py
+│   ├── phase2_vlm_real/
+│   │   └── test_vlm_real.py
+│   ├── phase3/
+│   │   ├── test_api_mcp_e2e.py
+│   │   ├── test_maintenance.py
+│   │   └── test_mcp_real.py
+│   ├── phase4/
+│   │   ├── test_dashboard.py
+│   │   ├── test_external_data_services.py
+│   │   ├── test_local_qdrant.py
+│   │   ├── test_pdf_preparation.py
+│   │   ├── test_professional_ui.py
+│   │   └── test_web_bot_storage.py
+│   ├── security/
+│   │   ├── .gitkeep
+│   │   └── test_access.py
+│   ├── unit/
+│   │   ├── .gitkeep
+│   │   ├── test_documents.py
+│   │   ├── test_ollama.py
+│   │   ├── test_profiles.py
+│   │   ├── test_rag.py
+│   │   ├── test_ui.py
+│   │   └── test_validation_fixes.py
+│   ├── conftest.py
+│   └── README.md
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── pyproject.toml
+└── README.md
 ```
 
-Non versionnés et conservés localement : `.venv/`, `.env`, données privées, modèles, logs et artefacts.
+Conservés localement hors Git : `.venv/`, `.env`, `models/`, `data/private/`,
+`data/raw/uploads/`, identifiants, index, logs, archives privées et `PROJET ia generative/`.
+Les fichiers `.gitkeep` et README publics de ces dossiers peuvent figurer ci-dessus.

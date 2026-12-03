@@ -76,3 +76,6 @@ plusieurs minutes sur CPU ; attendre la fin avant une nouvelle question.
   complète dans un navigateur. Les captures ne doivent être ajoutées qu'après prise réelle.
 
 Les résultats du jour et blocages sont dans [le rapport final](RAPPORT_FINAL_MAINTIDOC.md).
+Les [captures réelles et contrôles responsive](RAPPORT_CORRECTION_INTERFACE.md)
+sont disponibles. Pour les commandes et résultats de la dernière vérification,
+consulter [le rapport de tests](RAPPORT_TESTS.md).

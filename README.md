@@ -166,8 +166,9 @@ par des gardes mémoire. Aucun téléchargement de poids n'est automatique.
 & .\.venv\Scripts\python.exe scripts\audit_publication.py
 ```
 
-Le contrôle initial indépendant du 2 décembre 2026 a reproduit **183 réussites,
-0 échec et 7 tests ignorés**, plus 10 sous-tests réussis. **Après refonte : 202 réussites, 0 échec, 7 ignorés et 10 sous-tests réussis.**
+Dernière référence validée : **202 réussites, 0 échec, 7 ignorés et 10 sous-tests réussis**.
+Ces résultats ont été reproduits après nettoyage le 3 décembre 2026 ; le scénario
+RAG léger a aussi réussi avec les modèles locaux, sans téléchargement.
 Le scénario RAG réel et le formulaire génératif Streamlit ont réussi le 2 décembre.
 Les preuves détaillées sont consignées dans le
 [rapport final](docs/RAPPORT_FINAL_MAINTIDOC.md). Un test ignoré n'est pas une réussite.
@@ -176,6 +177,13 @@ uniquement lorsqu'elle a réellement été effectuée.
 
 La [correction UI/UX](docs/RAPPORT_CORRECTION_INTERFACE.md) documente la revue
 réelle dans Edge, les captures masquées et les contrôles responsive des six pages.
+
+## Aperçu réel de l’interface
+
+![Tableau de bord MaintiDoc — données synthétiques](docs/screenshots/uiux/page-0.png)
+
+Les champs de jeton sont masqués dans les captures. Le
+[rapport des tests](docs/RAPPORT_TESTS.md) distingue les simulations des essais réels.
 
 ## Sécurité et limites
 
@@ -191,6 +199,9 @@ réelle dans Edge, les captures masquées et les contrôles responsive des six p
 
 ## Guides
 
+- [Sommaire de la documentation](docs/README.md)
+- [Architecture technique](docs/ARCHITECTURE.md)
+- [Guide utilisateur](docs/GUIDE_UTILISATEUR.md)
 - [Démonstration devant le professeur](docs/GUIDE_DEMONSTRATION_PROFESSEUR.md)
 - [Installation Windows](docs/INSTALLATION_WINDOWS.md)
 - [API complète](docs/API_COMPLETE.md)

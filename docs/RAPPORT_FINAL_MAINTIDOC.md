@@ -2,6 +2,10 @@
 
 ## Périmètre et conclusion
 
+Complément du 3 décembre : [nettoyage et comptages](RAPPORT_NETTOYAGE.md),
+[tests finaux et nouvelle exécution RAG](RAPPORT_TESTS.md).
+Les résultats datés ci-dessous restent conservés comme historique de validation.
+
 Le projet existant a été corrigé et son interface complète remaniée, sans recréer
 la racine ni remplacer les fonctions IA par des réponses prédéfinies. Le scénario
 RAG léger et le circuit de maintenance fonctionnent réellement sur cette machine.
@@ -89,10 +93,12 @@ Maintenance et tickets ; Paramètres. Boutons reliés aux véritables routes, so
 privées persistantes entre rafraîchissements, cases d'approbation liées au brouillon.
 Le backend ne gère pas la priorité des tickets ; aucun champ inopérant n'a été ajouté.
 
-**Limite visuelle :** le canal navigateur était indisponible et la demande de
-contrôle Windows a expiré. Aucune capture réelle n'a été obtenue. Les tests AppTest,
-y compris HTTP réel, ne certifient pas l'apparence pixel par pixel sur tous les écrans.
-Une revue visuelle humaine reste nécessaire avant projection définitive.
+**Complément visuel du 2 décembre :** lors du premier audit, le canal navigateur
+était indisponible. La reprise a ensuite permis une inspection réelle dans Edge,
+les captures masquées et les contrôles responsive documentés dans le
+[rapport UI/UX](RAPPORT_CORRECTION_INTERFACE.md). Le zoom natif et les parcours
+longs restent à vérifier manuellement. Les tests AppTest seuls ne certifient pas
+l’apparence pixel par pixel sur tous les écrans.
 
 ## Nettoyage
 

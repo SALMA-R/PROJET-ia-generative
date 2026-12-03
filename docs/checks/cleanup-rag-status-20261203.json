@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-03",
+  "ram_before_gib": 5.430576324462891,
+  "minimum_gib": 2.2,
+  "download_performed": false,
+  "ollama_models": [
+    "qwen2.5:1.5b",
+    "qwen2.5:3b"
+  ],
+  "returncode": 0,
+  "status": "passed",
+  "ram_after_gib": 5.6751708984375
+}

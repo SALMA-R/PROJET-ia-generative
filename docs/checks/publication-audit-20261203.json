@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "history_and_index_blobs_inspected": 355,
+  "tracked_files": 334,
+  "issues": [],
+  "scope": "reachable_git_history_index_and_public_worktree_known_tokens_and_key_patterns",
+  "limitations": "Heuristiques ciblées ; ne garantit pas l'absence de tout secret inconnu.",
+  "process_returncode": 0
+}

@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-03",
+  "ram_free_gib": 5.832977294921875,
+  "models_loaded_by_check": false,
+  "http": {
+    "api": 200,
+    "swagger": 200,
+    "streamlit": 200
+  },
+  "documents": {
+    "pompes": {
+      "count": 1,
+      "unique_document_ids": true,
+      "group_filter": true
+    },
+    "compresseurs": {
+      "count": 1,
+      "unique_document_ids": true,
+      "group_filter": true
+    }
+  },
+  "mcp_history": {
+    "DEMO-P100": {
+      "http": 200,
+      "synthetic": true
+    },
+    "DEMO-C200": {
+      "http": 200,
+      "synthetic": true
+    }
+  },
+  "tickets": {
+    "DEMO-P100": 3,
+    "DEMO-C200": 0
+  },
+  "ollama_loaded_models": 0
+}

@@ -1,0 +1,24 @@
+{
+  "source_bytes": 23765638,
+  "archive_bytes": 1285727,
+  "lossless_reduction_bytes": 22479911,
+  "archive": "artifacts/cleanup-inventory-20261202.zip",
+  "entries": [
+    {
+      "name": "cleanup-before.json",
+      "sha256": "2a1564f7734b04887027d56862fa5c703625378afa311def2bdbb69fd91e0de4"
+    },
+    {
+      "name": "cleanup-classification.json",
+      "sha256": "053785dfd0923f0aa32a2ff6e17694ffcf5e72720fdd932a0aae4e14bc3a37e0"
+    },
+    {
+      "name": "cleanup-delete-plan.json",
+      "sha256": "32aa0528d287374e0e412e2c4be92a051d084350d28dec426a2e1f4a3ac21ef1"
+    },
+    {
+      "name": "cleanup-links-before.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ]
+}

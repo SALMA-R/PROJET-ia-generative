@@ -44,3 +44,17 @@ artifacts/demo-credentials.json
 /PROJET ia generative/
 *.tmp
 *.bak
+*.swp
+*.swo
+*~
+.mypy_cache/
+.hypothesis/
+.ipynb_checkpoints/
+.cache/
+wandb/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.onnx
+*.db-journal
