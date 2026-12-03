@@ -1,3 +1,2 @@
 -r phase3.txt
-# Telegram retenu provisoirement : un seul adaptateur de bot.
-python-telegram-bot==22.8
+# Le bot utilise directement HTTPX (base.txt), sans python-telegram-bot.

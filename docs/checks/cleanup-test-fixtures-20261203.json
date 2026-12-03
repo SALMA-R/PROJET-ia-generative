@@ -1,0 +1,26 @@
+{
+  "roots": [
+    "artifacts/audit-20261202-baseline",
+    "artifacts/audit-20261202-commit-ready",
+    "artifacts/audit-20261202-final",
+    "artifacts/audit-20261202-local-qdrant",
+    "artifacts/audit-20261202-release",
+    "artifacts/audit-20261202-ui",
+    "artifacts/test-full-20261123",
+    "artifacts/test-full-final-20261123",
+    "artifacts/test-mcp-fixed",
+    "artifacts/test-release-20261123",
+    "artifacts/test-v3-v4-corrected",
+    "artifacts/test-v3-v4-initial",
+    "artifacts/test-v3-v4-ready",
+    "artifacts/test-v3-v4-web",
+    "artifacts/uiux-final-tests"
+  ],
+  "files_archived": 510,
+  "original_bytes": 12603876,
+  "archive_bytes": 528786,
+  "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+  "manifest_inside_archive": "MANIFEST.json",
+  "verification": "SHA-256 de chaque fichier relu depuis archive",
+  "reason": "Fixtures temporaires pytest reproductibles ; tests sources, rapports, logs et XML conserves"
+}

@@ -12,3 +12,5 @@ configs/telegram-bindings.json
 __pycache__
 .pytest_cache
 .ruff_cache
+.streamlit/secrets.toml
+PROJET ia generative

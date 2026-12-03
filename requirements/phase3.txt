@@ -1,5 +1,6 @@
 -r phase2.txt
 langgraph==1.2.22
 mcp==2.3.0
+SQLAlchemy==2.1.9
 psycopg[binary]==3.3.9
 minio==7.2.20

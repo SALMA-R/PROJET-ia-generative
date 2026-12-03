@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-02",
+  "baseline": {
+    "passed": 183,
+    "failed": 0,
+    "skipped": 7,
+    "subtests_passed": 10
+  },
+  "final_tests": {
+    "passed": 202,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 7,
+    "subtests_passed": 10,
+    "seconds": 106.36
+  },
+  "junit": "artifacts/audit-20261202-commit-ready.xml",
+  "raw_junit_suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "7",
+      "tests": "219",
+      "time": "106.362",
+      "timestamp": "2026-12-02T15:48:31.165041+00:00",
+      "hostname": "DESKTOP-MJBHUJM"
+    }
+  ],
+  "checks": {
+    "ruff_check": {
+      "exit_code": 0,
+      "summary": "All checks passed!",
+      "stderr": ""
+    },
+    "ruff_format": {
+      "exit_code": 0,
+      "summary": "130 files already formatted",
+      "stderr": ""
+    },
+    "pip_check": {
+      "exit_code": 0,
+      "summary": "No broken requirements found."
+    }
+  },
+  "python_files_parsed": 129,
+  "compose_config_exit": 0,
+  "powershell_parse_errors": 0,
+  "runtime": {
+    "api_health": {
+      "status": "ok",
+      "database": "sqlite",
+      "scope": "synthetic_equipment_only",
+      "health_loads_models": false,
+      "qdrant_mode": "local"
+    },
+    "streamlit_http": 200,
+    "ollama_http": 200,
+    "ollama_loaded_models": []
+  },
+  "ram_available_gib_snapshot": 5.475025177001953,
+  "cleanup": {
+    "cache_directories_removed": 33,
+    "cache_files_removed": 163,
+    "important_files_removed": false,
+    "venv_preserved": true
+  },
+  "rag_real": {
+    "passed": true,
+    "backend": "qdrant_local_sdk_persistent",
+    "embedding": "intfloat/multilingual-e5-small",
+    "generator": "qwen2.5:1.5b",
+    "french_answer": "4 bars",
+    "citation_page": 1,
+    "new_models_downloaded": false
+  },
+  "live_ui": {
+    "six_pages": true,
+    "http_real": true,
+    "source_pdf": true,
+    "identity_isolation": true,
+    "generative_question": true
+  },
+  "live_mcp_workflow": {
+    "history": "passed",
+    "decision": "approved_synthetic_ticket",
+    "idempotence": "passed"
+  },
+  "browser": {
+    "visual_inspection": false,
+    "screenshots": false,
+    "blockers": [
+      "browser_host_unavailable",
+      "windows_app_approval_timed_out"
+    ]
+  },
+  "github": {
+    "branch": "main",
+    "remote": "https://github.com/SALMA-R/MaintiDoc.git",
+    "remote_read": "repository_not_found",
+    "push_executed": false,
+    "push_requires_confirmation": true,
+    "nested_clone_excluded": true
+  },
+  "not_validated": [
+    "real_CLIP",
+    "real_VLM",
+    "reranker_finetuning",
+    "reviewed_150_scenarios",
+    "PostgreSQL",
+    "MinIO",
+    "Docker_runtime",
+    "Telegram_network"
+  ],
+  "markdown_missing_links": []
+}

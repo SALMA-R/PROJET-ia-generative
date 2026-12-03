@@ -6,6 +6,7 @@ COPY requirements ./requirements
 COPY src ./src
 RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/application.txt -e .
 COPY configs ./configs
+COPY .streamlit ./.streamlit
 COPY scripts ./scripts
 RUN useradd --uid 10001 --create-home maintidoc && mkdir -p data/private artifacts && chown -R maintidoc:maintidoc /app
 USER maintidoc

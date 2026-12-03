@@ -1,6 +1,5 @@
 # Pipeline ciblé : boucle PyTorch/Transformers sans Trainer, PEFT ni datasets.
--r phase1.txt
-mlflow-skinny==3.18.0
+-r phase2.txt
 # Stockage SQLite local de MLflow (non inclus dans skinny).
 SQLAlchemy==2.1.9
 alembic==1.20.1

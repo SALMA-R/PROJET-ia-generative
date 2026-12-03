@@ -1,29 +1,55 @@
-# Préparation de publication GitHub
+﻿# Publication GitHub de MaintiDoc
 
-Aucun dépôt distant n'a été créé et aucun fichier n'a été publié. La racine actuelle
-ne contient pas de dépôt Git reconnu lors de l'audit du 23 novembre.
+État au 2 décembre 2026 : dépôt local existant, branche `main`, remote `origin`
+vers `https://github.com/SALMA-R/MaintiDoc.git`. Le distant répond « Repository not
+found » ; un dépôt privé sans authentification peut produire ce message. Vérifier
+son existence et l'authentification avant toute publication.
 
-Avant publication : relire README, rapports et licences des dépendances ; remplacer
-les seules valeurs d'exemple nécessaires, garder les secrets dans les fichiers privés.
-`.gitignore` exclut `.env`, jetons, liaisons Telegram réelles, modèles, données,
-volumes, logs et expériences. `.dockerignore` exclut aussi les secrets du contexte de build.
+## Contrôles préalables
 
 ```powershell
-git init
 git status --short
-# Ajouter explicitement le code/documentation/configurations publiques :
-git add README.md pyproject.toml .gitignore .dockerignore .env.example .github src scripts tests requirements infra docs evaluation configs/prompts configs/telegram-bindings.example.json
-git add data models/.gitkeep logs/.gitkeep artifacts/.gitkeep
-git diff --cached --stat
-git diff --cached
-git status --ignored --short
+git remote -v
+git branch --show-current
+& .\.venv\Scripts\python.exe scripts\audit_publication.py
 ```
 
-Inspecter les rapports JSON : aucune donnée privée ou sortie d'outil contenant un
-jeton ne doit être ajoutée. Si un secret a été publié, le révoquer, pas seulement
-le masquer dans un commit suivant. Ne pas ajouter `artifacts/`, `.venv/`, `models/`,
-`configs/demo-users.json` ou `configs/telegram-bindings.json` de force.
+Le contrôle inspecte les objets de fichiers de tout l'historique local accessible,
+les fichiers suivis et les fichiers publics non commis. Il recherche les jetons
+locaux connus, certains formats de clés et les chemins privés. Toute alerte doit
+bloquer le push. Ne pas réécrire un historique contenant un secret sans plan de
+révocation et accord explicite.
 
-Après validation humaine de l'index : commit et création manuelle d'un dépôt privé
-initialement, puis configuration de `origin`. Le push est une publication externe
-et nécessite votre décision explicite ; il n'est pas effectué ici.
+Le clone `PROJET ia generative` est conservé sur disque mais exclu du parent.
+Ne pas ajouter de gitlink/sous-module par accident. Ne jamais forcer l'ajout de
+`.env`, `.venv`, `data/private`, uploads, modèles, bases, logs et identifiants.
+`.gitignore` ne retire pas rétroactivement les fichiers déjà suivis : le contrôle
+porte donc aussi sur l'index et l'historique.
+
+## Préparer et relire
+
+```powershell
+git add .gitignore .dockerignore .env.example .streamlit/config.toml README.md pyproject.toml src scripts tests docs infra
+git diff --cached --stat
+git diff --cached --check
+git diff --cached
+```
+
+Message demandé : `Finalisation de MaintiDoc - Interface professionnelle et validation`.
+Consulter `git log -1 --oneline` pour identifier le commit local. La génération
+locale de modèles, les bases et les jetons ne doivent pas apparaître dans le commit.
+
+## Push uniquement après confirmation
+
+Rétablir l'accès au dépôt sans transmettre de jeton dans le chat ou dans un remote.
+Une fois l'accès disponible et l'accord donné, analyser les références et le contenu
+distant avant le push. S'il existe un historique distant non ancêtre du commit local,
+s'arrêter pour préparer une intégration conservant les deux historiques.
+
+```powershell
+git fetch origin
+# Vérifier les branches et l'ascendance avant cette commande :
+git push origin main
+```
+
+Aucun push automatique, aucun `--force`, aucun remplacement aveugle du dépôt distant.

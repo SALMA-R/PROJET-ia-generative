@@ -36,5 +36,8 @@ def test_dashboard_render_and_ticket_form(monkeypatch):
     assert not app.exception
     app.text_input[1].set_value("test-only").run()
     assert not app.exception
-    assert len(app.tabs) == 6
+    navigation = next(w for w in app.radio if w.label == "Navigation")
+    assert len(navigation.options) == 6
+    navigation.set_value("Maintenance et tickets").run()
+    assert not app.exception
     assert any("Préparer le brouillon" in button.label for button in app.button)

@@ -1,0 +1,335 @@
+path,category,reason,reference_count
+.dockerignore,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+.env.example,conserver,"fonctionnement, tests, configuration, documentation ou livrable",17
+.github/workflows/tests.yml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+.gitignore,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+.streamlit/config.toml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+.vscode/settings.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+README.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",11
+artifacts/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+configs/README.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",11
+configs/phase2.example.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+configs/prompts/agent-v1.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+configs/reranker.example.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+configs/telegram-bindings.example.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+data/README.md,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",11
+data/evaluation/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/interim/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/processed/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/professor/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/raw/images/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/raw/pdfs/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/training/phase2/README.md,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",11
+data/training/phase2/annotations/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/training/phase2/test/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/training/phase2/train/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/training/phase2/validation/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/training/phase2/versions/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+data/volumes/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+docs/API_COMPLETE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/ARBORESCENCE.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/ARBORESCENCE_FINALE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/ARCHITECTURE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",6
+docs/ARCHITECTURE_COMPLETE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+docs/AUDIT_FINALISATION_20261125.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,1
+docs/AUDIT_FINAL_MAINTIDOC.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,2
+docs/AUDIT_PREPARATION.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,4
+docs/BILAN_FINAL.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,1
+docs/CHECKLIST_FINALISATION.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,1
+docs/CHECKLIST_VALIDATION_V1.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,6
+docs/COMPATIBILITE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/DEMONSTRATION_COMPLETE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/ENVIRONNEMENT.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/FICHIERS_CREES.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,2
+docs/FICHIERS_FINALISATION_20261202.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,1
+docs/FINALISATION_PHASE_2.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,3
+docs/GUIDE_DEMONSTRATION_PROFESSEUR.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/GUIDE_UTILISATEUR.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/INSTALLATION_WINDOWS.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/LIMITES_SECURITE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/LIVRABLES_COMPLETS.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",6
+docs/PLAN.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/PLAN_PHASE_2.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/PROFIL_LEGER_V1.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/PUBLICATION_GITHUB.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/RAPPORT_CORRECTION_INTERFACE.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,1
+docs/RAPPORT_EVALUATION.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,2
+docs/RAPPORT_FINAL_MAINTIDOC.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,5
+docs/RAPPORT_NETTOYAGE.md,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/RAPPORT_TESTS.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,1
+docs/RAPPORT_VALIDATION_V1.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,12
+docs/RAPPORT_VALIDATION_V2.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,2
+docs/RAPPORT_VALIDATION_V3.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,3
+docs/RAPPORT_VALIDATION_V4.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,3
+docs/README.md,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/.gitkeep,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/checks/application-final-20261123.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/application-initial-20261123.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+docs/checks/application-services-20261123.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+docs/checks/application-services-final-20261123.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/cleanup-archived-files-20261203.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-deleted-20261202.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-dependencies-20261202.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-inventory-archive-20261203.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-public-files-20261203.csv,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-rag-20261203.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-rag-status-20261203.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-runtime-20261202.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-runtime-20261203.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-summary-20261203.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-test-fixtures-20261203.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-tests-20261203.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/cleanup-ui-20261203.json,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+docs/checks/code-checks.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/dependencies-all.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/checks/environment.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/execution-v1-current.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/execution-v1-tests.xml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/final-checks.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/final-validation-20261202.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/finalisation-v1-current.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/finalisation-v1-tests.xml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/light-documentation-final.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/light-downloads.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/light-e5-probe.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/light-first-rag-real.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/light-ingestion-real.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/light-model-sources.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/light-resume-2026-11-19.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/light-unit-tests.xml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/checks/live-ui-20261202.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/live-ui-realrag-20261202.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/mlflow-sqlite-real-20261121.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/checks/models-download-verification.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/models-official-sources.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/offline-editable-limitation.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/package-metadata.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/phase1-live-startup.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/phase1-tests.xml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/phase1-validation.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/checks/phase2-clip-model-sources.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/checks/phase2-finalisation-20261121.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/phase2-preparation.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/checks/phase2-visual-extraction.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/checks/phase2-visual-search.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/phase2-visual-tests.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/checks/phase2-vlm-model-sources.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/checks/phase2-vlm-validation.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/powershell-syntax.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/preparation-audit-before.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/preparation-audit.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/checks/profil-leger-checks.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/profil-leger-proposition.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/profil-leger-readiness.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/profil-leger-tests.xml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/publication-audit-20261202.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/publication-audit-20261203.json,conserver,preuve publique du controle final,0
+docs/checks/recontrole-v1-readiness.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/reranker-model-sources.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/checks/reranker-preparation.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/smoke-v1-real-2026-11-17.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",6
+docs/checks/smoke-v1-real-20261202.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/smoke-v1-real.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",6
+docs/checks/uiux-visual-20261202.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+docs/checks/v2-audit.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/checks/validation-v1-baseline.xml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/validation-v1-final.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/validation-v1-model-readiness.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/checks/validation-v1-runtime.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/checks/validation-v1-tests.xml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/phases/.gitkeep,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/phases/DEMO_V1.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+docs/phases/FICHIERS_V1.md,regrouper_sans_supprimer,historique academique conserve ; syntheses finales a privilegier,2
+docs/phases/L1.1_CADRAGE_ARCHITECTURE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/phases/L1.2_INGESTION.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/phases/L1.3_INDEX_QDRANT.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/phases/L1.4_API_RAG.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/phases/L1.5_INTERFACE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/phases/L1.6_TESTS.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/phases/L2.1_EXTRACTION_VISUELLE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+docs/phases/L2.2_INTEGRATION_VLM.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/phases/L2.3_RECHERCHE_VISUELLE.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+docs/phases/L2.5_FINETUNING_RERANKER.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+docs/phases/README.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",11
+docs/screenshots/uiux/connexion.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/screenshots/uiux/mobile-0.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+docs/screenshots/uiux/mobile-1.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",0
+docs/screenshots/uiux/mobile-2.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",0
+docs/screenshots/uiux/mobile-3.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",0
+docs/screenshots/uiux/mobile-4.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",0
+docs/screenshots/uiux/mobile-5.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",0
+docs/screenshots/uiux/page-0.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/screenshots/uiux/page-1.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/screenshots/uiux/page-2.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/screenshots/uiux/page-3.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/screenshots/uiux/page-4.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/screenshots/uiux/page-5.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/screenshots/uiux/sidebar-1366.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",0
+docs/screenshots/uiux/sidebar-390.png,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+docs/templates/RERANKER_TRIPLET.schema.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+docs/templates/reranker_triplet.example.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+evaluation/README.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",11
+evaluation/scenarios_template.json,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+infra/docker/Dockerfile,conserver,"fonctionnement, tests, configuration, documentation ou livrable",6
+infra/docker/README.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",11
+infra/docker/compose.full.yml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+infra/docker/compose.qdrant.yml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",8
+logs/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+models/.gitkeep,conserver,"environnement, modele, donnees privees, preuve locale ou depot distinct",5
+notebooks/.gitkeep,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+notebooks/README.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",11
+pyproject.toml,conserver,"fonctionnement, tests, configuration, documentation ou livrable",12
+requirements/README.md,conserver,"documentation, preuve ou configuration issue du nettoyage",0
+requirements/application-windows.lock.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+requirements/application.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+requirements/base.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",9
+requirements/constraints-all.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",8
+requirements/demo.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+requirements/dev.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+requirements/phase1.lock.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+requirements/phase1.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",8
+requirements/phase2.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+requirements/phase3.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+requirements/phase4.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+requirements/prep.lock.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",9
+requirements/reranker.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+requirements/training.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+requirements/ui-visual.txt,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+scripts/audit_publication.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+scripts/bootstrap.ps1,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+scripts/check_application.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+scripts/check_environment.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+scripts/create_demo_pdfs.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",6
+scripts/download_bge.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",10
+scripts/download_light.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+scripts/evaluate_reranker.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+scripts/ingest_local.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+scripts/prepare_demo_catalog.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+scripts/prepare_evaluation.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+scripts/prepare_reranker_data.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+scripts/setup_demo.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+scripts/setup_maintenance.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+scripts/smoke_agent.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+scripts/smoke_multimodal_simulated.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+scripts/smoke_v1.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",16
+scripts/start_application.ps1,conserver,"fonctionnement, tests, configuration, documentation ou livrable",8
+scripts/train_reranker.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+scripts/use_profile.ps1,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+scripts/validate_live_ui.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+scripts/validate_v1.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+scripts/visual_uiux.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+src/maintidoc/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",142
+src/maintidoc/agents/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",11
+src/maintidoc/agents/workflow.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/api/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",27
+src/maintidoc/api/app.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",10
+src/maintidoc/api/full_app.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",14
+src/maintidoc/api/image_app.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",9
+src/maintidoc/api/image_routes.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",8
+src/maintidoc/api/schemas.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",12
+src/maintidoc/bots/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",11
+src/maintidoc/bots/telegram.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/core/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",74
+src/maintidoc/core/application.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",10
+src/maintidoc/core/errors.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",50
+src/maintidoc/core/profile.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",8
+src/maintidoc/core/resources.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",22
+src/maintidoc/core/settings.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",30
+src/maintidoc/core/worker.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",15
+src/maintidoc/evaluation/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",12
+src/maintidoc/evaluation/ranking.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",9
+src/maintidoc/generation/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",16
+src/maintidoc/generation/ollama.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",9
+src/maintidoc/generation/ollama_worker.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/generation/rag.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+src/maintidoc/ingestion/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",36
+src/maintidoc/ingestion/chunking.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",13
+src/maintidoc/ingestion/models.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",37
+src/maintidoc/ingestion/pdf.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+src/maintidoc/ingestion/service.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",9
+src/maintidoc/mcp_server/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",11
+src/maintidoc/mcp_server/client.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/mcp_server/server.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+src/maintidoc/multimodal/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",41
+src/maintidoc/multimodal/association.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/multimodal/clip_encoder.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",9
+src/maintidoc/multimodal/clip_worker.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/multimodal/contracts.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+src/maintidoc/multimodal/extract_cli.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+src/maintidoc/multimodal/extraction.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",16
+src/maintidoc/multimodal/extraction_models.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",14
+src/maintidoc/multimodal/fusion.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+src/maintidoc/multimodal/image_analysis.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",10
+src/maintidoc/multimodal/library.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",6
+src/maintidoc/multimodal/photos.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",10
+src/maintidoc/multimodal/runtime.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+src/maintidoc/multimodal/schemas.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",24
+src/maintidoc/multimodal/search_models.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",14
+src/maintidoc/multimodal/visual_index.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",8
+src/maintidoc/multimodal/visual_search.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",9
+src/maintidoc/multimodal/vlm.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",9
+src/maintidoc/multimodal/vlm_models.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",12
+src/maintidoc/multimodal/vlm_worker.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/retrieval/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",21
+src/maintidoc/retrieval/client.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",6
+src/maintidoc/retrieval/e5.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+src/maintidoc/retrieval/e5_worker.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/retrieval/embeddings.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",13
+src/maintidoc/retrieval/qdrant.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",17
+src/maintidoc/security/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",33
+src/maintidoc/security/auth.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",27
+src/maintidoc/storage/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",17
+src/maintidoc/storage/catalog.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+src/maintidoc/storage/maintenance.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",14
+src/maintidoc/storage/objects.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+src/maintidoc/training/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",19
+src/maintidoc/training/reranker.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",10
+src/maintidoc/training/reranker_worker.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/training/schemas.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",10
+src/maintidoc/training/tracking.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+src/maintidoc/training/triplets.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",10
+src/maintidoc/ui/__init__.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",15
+src/maintidoc/ui/app.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/ui/application.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+src/maintidoc/ui/assets/theme.css,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+src/maintidoc/ui/client.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+src/maintidoc/ui/components.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+src/maintidoc/ui/full_app.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",10
+src/maintidoc/ui/image_app.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",8
+src/maintidoc/ui/pages.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",7
+src/maintidoc/ui/presentation.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+src/maintidoc/ui/theme.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+tests/README.md,conserver,"fonctionnement, tests, configuration, documentation ou livrable",11
+tests/conftest.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+tests/integration/.gitkeep,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+tests/integration/test_live_services.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",13
+tests/phase2_audit/test_audit_regressions.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+tests/phase2_clip_real/test_clip_real.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+tests/phase2_integration/test_multimodal_web.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+tests/phase2_preparation/test_contracts.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/phase2_search/test_visual_search.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/phase2_training/test_reranker.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/phase2_visual/fixtures.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+tests/phase2_visual/test_extraction.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/phase2_vlm/helpers.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/phase2_vlm/test_analysis.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/phase2_vlm/test_api_ui.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/phase2_vlm_real/test_vlm_real.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",4
+tests/phase3/test_api_mcp_e2e.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/phase3/test_maintenance.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/phase3/test_mcp_real.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/phase4/test_dashboard.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+tests/phase4/test_external_data_services.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+tests/phase4/test_local_qdrant.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+tests/phase4/test_pdf_preparation.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+tests/phase4/test_professional_ui.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",2
+tests/phase4/test_web_bot_storage.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",1
+tests/security/.gitkeep,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+tests/security/test_access.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",8
+tests/unit/.gitkeep,conserver,"fonctionnement, tests, configuration, documentation ou livrable",5
+tests/unit/test_documents.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+tests/unit/test_ollama.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+tests/unit/test_profiles.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+tests/unit/test_rag.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+tests/unit/test_ui.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3
+tests/unit/test_validation_fixes.py,conserver,"fonctionnement, tests, configuration, documentation ou livrable",3

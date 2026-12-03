@@ -34,12 +34,15 @@ fichiers sont déjà présents : ne pas les régénérer.
 
 ```powershell
 # Lanceur avec garde RAM, réutilisation des ports et journaux sans fenêtre supplémentaire :
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start_application.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start_application.ps1 -LocalQdrant
 ```
 
 Interface : **http://127.0.0.1:8503** ; backend : **http://127.0.0.1:8003**.
 Les modèles multimodaux sont désactivés par ce lanceur. SQLite et les objets locaux
 ne remplacent pas la validation PostgreSQL/MinIO : c'est un mode de démonstration.
+L’option `-LocalQdrant` utilise le moteur Qdrant persistant local ; Docker n’est
+pas nécessaire pour ce parcours. Omettre cette option sélectionne la configuration
+serveur, qui doit être prête séparément.
 
 Alternative manuelle, un terminal par application (ne pas doubler le lanceur) :
 
@@ -48,11 +51,13 @@ Alternative manuelle, un terminal par application (ne pas doubler le lanceur) :
 $env:MAINTIDOC_VLM_ENABLED='false'
 $env:MAINTIDOC_MM_CLIP_ENABLED='false'
 $env:MAINTIDOC_MM_RERANKER_ENABLED='false'
+$env:MAINTIDOC_QDRANT_LOCAL_PATH='data/private/qdrant-demo'
 & .\.venv\Scripts\python.exe -m uvicorn maintidoc.api.full_app:app --host 127.0.0.1 --port 8003 --workers 1
 ```
 
 ```powershell
 $env:MAINTIDOC_APP_API_URL='http://127.0.0.1:8003'
+$env:MAINTIDOC_UI_DEMO_LOGIN='true'
 & .\.venv\Scripts\python.exe -m streamlit run src\maintidoc\ui\full_app.py --server.address 127.0.0.1 --server.port 8503 --server.headless true --browser.gatherUsageStats false
 ```
 
@@ -64,7 +69,7 @@ démarrage. Fermer les applications inutilisées après sauvegarde, éventuellem
 redémarrer Windows. Ne pas fermer automatiquement de processus système.
 
 ```powershell
-# Ne lancer Docker qu'avec une marge suffisante, puis attendre docker info :
+# Alternative facultative au moteur Qdrant local, avec marge RAM suffisante :
 Start-Process -FilePath "$env:LOCALAPPDATA\Programs\DockerDesktop\Docker Desktop.exe" -WindowStyle Hidden
 docker info
 docker compose -f infra\docker\compose.qdrant.yml up -d
