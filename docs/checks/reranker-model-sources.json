@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-19",
+  "method": "Official repository and PyPI metadata only, no weights or packages installed",
+  "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "source": "https://huggingface.co/api/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1?blobs=true",
+  "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+  "safetensors_bytes": 470592698,
+  "mlflow_skinny_version": "3.18.0",
+  "mlflow_skinny_wheel_bytes": 4421618,
+  "sqlite_dependencies_selected": {"SQLAlchemy": "2.1.9", "alembic": "1.20.1"},
+  "dependency_compatibility": "Declared Python/version ranges checked; actual installation/runtime pending",
+  "models_downloaded": [],
+  "training_runs": [],
+  "experimental_scores": null
+}

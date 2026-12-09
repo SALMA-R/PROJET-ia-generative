@@ -1,0 +1,8 @@
+{
+  "repo_weight_files": [
+    "pytorch_model.bin"
+  ],
+  "memory_free_gib": 2.7125091552734375,
+  "load": "blocked_without_loading",
+  "reason": "BGE-M3 : cache local incomplet (poids/tokenizer). Exécuter scripts/download_bge.py --confirm."
+}

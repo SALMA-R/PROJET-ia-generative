@@ -1,0 +1,49 @@
+{
+  "example_id": "TEMPLATE-DO-NOT-TRAIN",
+  "query_id": "TEMPLATE-QUERY",
+  "question": "SYNTHETIC placeholder question to replace.",
+  "question_document_ids": [
+    "TEMPLATE-DOC"
+  ],
+  "query_groups": [
+    "TEMPLATE-GROUP"
+  ],
+  "positive": {
+    "passage_id": "TEMPLATE-POS",
+    "text": "SYNTHETIC placeholder positive. Replace with an authorized exact passage.",
+    "document_id": "TEMPLATE-DOC",
+    "document_group": "TEMPLATE-ALL-VERSIONS",
+    "document": "TEMPLATE_NOT_A_REAL_MANUAL.pdf",
+    "version": "TO_COMPLETE",
+    "page": 1,
+    "equipment_family": "TEMPLATE-FAMILY",
+    "modality": "text",
+    "figure_id": null,
+    "allowed_groups": [
+      "TEMPLATE-GROUP"
+    ],
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "hard_negative": {
+    "passage_id": "TEMPLATE-NEG",
+    "text": "SYNTHETIC placeholder hard negative. Replace with a different authorized passage.",
+    "document_id": "TEMPLATE-DOC",
+    "document_group": "TEMPLATE-ALL-VERSIONS",
+    "document": "TEMPLATE_NOT_A_REAL_MANUAL.pdf",
+    "version": "TO_COMPLETE",
+    "page": 1,
+    "equipment_family": "TEMPLATE-FAMILY",
+    "modality": "text",
+    "figure_id": null,
+    "allowed_groups": [
+      "TEMPLATE-GROUP"
+    ],
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "negative_rationale": "SYNTHETIC rationale to replace after human review.",
+  "annotator": "TO_COMPLETE",
+  "reviewer": "OTHER_REVIEWER",
+  "verified": false,
+  "synthetic": true,
+  "source_permission": "TO_DOCUMENT_BEFORE_USE"
+}

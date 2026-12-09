@@ -1,0 +1,30 @@
+{
+  "checked_on": "2026-11-19",
+  "method": "Official Hugging Face API metadata only; no model weights requested",
+  "models": [
+    {
+      "model_id": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+      "source": "https://huggingface.co/api/models/sentence-transformers/clip-ViT-B-32-multilingual-v1?blobs=true",
+      "revision": "58edf8cada9e398793dca955574a48cbb7f18be2",
+      "safetensors": {
+        "model.safetensors": 538947416,
+        "2_Dense/model.safetensors": 1572984
+      },
+      "selected_repository_bytes": 543485296
+    },
+    {
+      "model_id": "sentence-transformers/clip-ViT-B-32",
+      "source": "https://huggingface.co/api/models/sentence-transformers/clip-ViT-B-32?blobs=true",
+      "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f",
+      "safetensors": {
+        "0_CLIPModel/model.safetensors": 605157884
+      },
+      "selected_repository_bytes": 606651129
+    }
+  ],
+  "selection_excludes": ["onnx/", "openvino/", "*.bin", "*.h5", "*.msgpack", ".gitattributes"],
+  "selected_total_bytes": 1150136425,
+  "project_clip_caches_present": false,
+  "downloaded_bytes": 0,
+  "model_runs": 0
+}

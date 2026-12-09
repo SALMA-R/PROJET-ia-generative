@@ -1,0 +1,20 @@
+{
+  "profile": "light",
+  "memory_free_gib": 0.7698402404785156,
+  "http": {
+    "api": {
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"services\":{\"ollama\":\"ok\",\"e5_small\":\"cached\",\"auth\":\"configured\",\"qdrant\":\"ok\"},\"profile\":\"light\",\"embedding_model\":\"intfloat/multilingual-e5-small\",\"collection\":\"maintidoc_text_dev_e5_small_v1\"}"
+    },
+    "streamlit": {
+      "status": 200,
+      "body": "ok"
+    },
+    "ollama_loaded": {
+      "status": 200,
+      "body": "{\"models\":[]}"
+    }
+  },
+  "light_points": 3,
+  "academic_points": 0
+}

@@ -1,0 +1,4 @@
+-r phase1.txt
+pillow==13.0.0
+# API de suivi MLflow sans serveur complet ni dépendances d'entraînement.
+mlflow-skinny==3.18.0

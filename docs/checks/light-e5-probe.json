@@ -1,0 +1,9 @@
+{
+  "profile": "light",
+  "before_free_gib": 3.155323028564453,
+  "status": "passed",
+  "dimension": 384,
+  "norm_squared": 1.0000000930740356,
+  "seconds": 69.83662969999932,
+  "after_free_gib": 2.964824676513672
+}

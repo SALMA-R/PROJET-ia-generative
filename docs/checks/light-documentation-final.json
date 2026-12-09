@@ -1,0 +1,60 @@
+{
+  "time_utc": "2026-11-19T14:27:50.484422+00:00",
+  "scope": "Static code, files and documentation only; no AI model inference",
+  "python_syntax": {
+    "files": 52,
+    "errors": []
+  },
+  "markdown_links": {
+    "missing": []
+  },
+  "deliverables": {
+    "docs/phases/L1.1_CADRAGE_ARCHITECTURE.md": {
+      "exists": true,
+      "bytes": 2800
+    },
+    "docs/phases/L1.2_INGESTION.md": {
+      "exists": true,
+      "bytes": 2701
+    },
+    "docs/phases/L1.3_INDEX_QDRANT.md": {
+      "exists": true,
+      "bytes": 2503
+    },
+    "docs/phases/L1.4_API_RAG.md": {
+      "exists": true,
+      "bytes": 3751
+    },
+    "docs/phases/L1.5_INTERFACE.md": {
+      "exists": true,
+      "bytes": 1308
+    },
+    "docs/phases/L1.6_TESTS.md": {
+      "exists": true,
+      "bytes": 5475
+    }
+  },
+  "proof_files": {
+    "docs/checks/light-e5-probe.json": true,
+    "docs/checks/light-ingestion-real.json": true,
+    "docs/checks/light-first-rag-real.json": true,
+    "docs/checks/smoke-v1-real.json": true,
+    "docs/checks/smoke-v1-real-2026-11-17.json": true,
+    "docs/checks/light-resume-2026-11-19.json": true,
+    "artifacts/light-smoke-retry.log": true
+  },
+  "configuration_syntax": "valid JSON and TOML",
+  "ruff": {
+    "exit_code": 0,
+    "stdout": "All checks passed!",
+    "stderr": ""
+  },
+  "format": {
+    "exit_code": 0,
+    "stdout": "53 files already formatted",
+    "stderr": ""
+  },
+  "no_full_pytest_rerun": true,
+  "reason": "User chose to finalize from existing proofs; low available memory",
+  "powershell_profile_script_parse_errors": 0
+}

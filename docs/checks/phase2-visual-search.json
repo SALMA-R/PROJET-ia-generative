@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-19",
+  "scope": "visual_search_module_without_real_clip",
+  "checks": {
+    "simulated_search_tests": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_cache_hashes_and_inventory (test_visual_search.OfflineEncoderTests.test_cache_hashes_and_inventory) ... ok\ntest_disabled_encoder_never_starts_worker (test_visual_search.OfflineEncoderTests.test_disabled_encoder_never_starts_worker) ... ok\ntest_enabled_but_missing_cache_no_worker (test_visual_search.OfflineEncoderTests.test_enabled_but_missing_cache_no_worker) ... ok\ntest_collection_idempotence_metadata_and_acl (test_visual_search.SearchTests.test_collection_idempotence_metadata_and_acl) ... ok\ntest_conflicting_evidence_refused (test_visual_search.SearchTests.test_conflicting_evidence_refused) ... ok\ntest_empty_index_no_model_and_cleanup_on_error (test_visual_search.SearchTests.test_empty_index_no_model_and_cleanup_on_error) ... ok\ntest_forbidden_ingestion_before_mutation_and_preview_rejected (test_visual_search.SearchTests.test_forbidden_ingestion_before_mutation_and_preview_rejected) ... ok\ntest_index_verified_run_with_fake_encoder (test_visual_search.SearchTests.test_index_verified_run_with_fake_encoder) ... ok\ntest_multimodal_pipeline_simulated (test_visual_search.SearchTests.test_multimodal_pipeline_simulated) ... ok\ntest_named_vector_parameters_refused (test_visual_search.SearchTests.test_named_vector_parameters_refused) ... ok\ntest_only_forbidden_points_no_model (test_visual_search.SearchTests.test_only_forbidden_points_no_model) ... ok\ntest_payload_acl_recheck (test_visual_search.SearchTests.test_payload_acl_recheck) ... ok\ntest_reranking_only_authorized_text_slots (test_visual_search.SearchTests.test_reranking_only_authorized_text_slots) ... ok\ntest_rrf_exact_weights_duplicates_acl_and_ties (test_visual_search.SearchTests.test_rrf_exact_weights_duplicates_acl_and_ties) ... ok\ntest_server_filter_excludes_forbidden_top_hit (test_visual_search.SearchTests.test_server_filter_excludes_forbidden_top_hit) ... ok\ntest_vectors_invalid (test_visual_search.SearchTests.test_vectors_invalid) ... ok\ntest_wrong_space_dimension_and_v1_untouched (test_visual_search.SearchTests.test_wrong_space_dimension_and_v1_untouched) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.166s\n\nOK\n"
+    },
+    "visual_extraction_regression": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_access_and_no_write_before_authorization (test_extraction.ExtractionTests.test_access_and_no_write_before_authorization) ... ok\ntest_ambiguous_caption_abstains (test_extraction.ExtractionTests.test_ambiguous_caption_abstains) ... ok\ntest_chunk_links_only_from_same_source_and_groups (test_extraction.ExtractionTests.test_chunk_links_only_from_same_source_and_groups) ... ok\ntest_demo_pdfs_contain_no_figures (test_extraction.ExtractionTests.test_demo_pdfs_contain_no_figures) ... ok\ntest_embedded_vector_and_originals (test_extraction.ExtractionTests.test_embedded_vector_and_originals) ... ok\ntest_empty_page_and_previews (test_extraction.ExtractionTests.test_empty_page_and_previews) ... ok\ntest_idempotence_and_tamper (test_extraction.ExtractionTests.test_idempotence_and_tamper) ... ok\ntest_limits_invalid_encrypted_and_memory (test_extraction.ExtractionTests.test_limits_invalid_encrypted_and_memory) ... ok\ntest_rotation_keeps_actual_pixels (test_extraction.ExtractionTests.test_rotation_keeps_actual_pixels) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.631s\n\nOK\n"
+    },
+    "contracts_regression": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_answer_abstention (test_contracts.ContractsTest.test_answer_abstention) ... ok\ntest_asset_provenance_and_photo (test_contracts.ContractsTest.test_asset_provenance_and_photo) ... ok\ntest_citation (test_contracts.ContractsTest.test_citation) ... ok\ntest_grade (test_contracts.ContractsTest.test_grade) ... ok\ntest_leakage_and_duplicates (test_contracts.ContractsTest.test_leakage_and_duplicates) ... ok\ntest_region (test_contracts.ContractsTest.test_region) ... ok\ntest_unknown_field (test_contracts.ContractsTest.test_unknown_field) ... ok\ntest_valid_splits (test_contracts.ContractsTest.test_valid_splits) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\n"
+    },
+    "real_clip_disabled": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_sequential_text_and_image_dimensions (test_clip_real.RealClipTest.test_sequential_text_and_image_dimensions) ... skipped 'CLIP réel non autorisé/activé'\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK (skipped=1)\n"
+    },
+    "simulated_rrf_smoke": {
+      "exit_code": 0,
+      "stdout": "{\n  \"mode\": \"SIMULATED_RRF_ONLY_NO_CLIP\",\n  \"k\": 60,\n  \"results\": [\n    {\n      \"key\": \"b\",\n      \"rrf_score\": 0.03252247488101534,\n      \"ranks\": {\n        \"text\": 2,\n        \"visual\": 1\n      }\n    },\n    {\n      \"key\": \"a\",\n      \"rrf_score\": 0.032266458495966696,\n      \"ranks\": {\n        \"text\": 1,\n        \"visual\": 3\n      }\n    },\n    {\n      \"key\": \"c\",\n      \"rrf_score\": 0.016129032258064516,\n      \"ranks\": {\n        \"visual\": 2\n      }\n    }\n  ],\n  \"duplicate_boost\": false,\n  \"forbidden_result_returned\": false,\n  \"quality_evaluation\": null\n}\n",
+      "stderr": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    "format": {
+      "exit_code": 0,
+      "stdout": "16 files already formatted\n",
+      "stderr": ""
+    },
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  },
+  "successful_unit_tests": 34,
+  "skipped_real_model_tests": 1,
+  "syntax_files": 71,
+  "syntax_errors": 0,
+  "missing_local_links": [],
+  "demo_runs_without_model": [
+    {
+      "document": "DEMO_pompe_P100.pdf",
+      "indexed_visuals": 0,
+      "encoder_enabled": false
+    },
+    {
+      "document": "DEMO_compresseur_C200.pdf",
+      "indexed_visuals": 0,
+      "encoder_enabled": false
+    }
+  ],
+  "live_qdrant_mutations": false,
+  "qdrant_test_backend": ":memory:",
+  "models_loaded": [],
+  "model_downloads": [],
+  "packages_installed": [],
+  "rrf_simulation": {
+    "mode": "SIMULATED_RRF_ONLY_NO_CLIP",
+    "k": 60,
+    "results": [
+      {
+        "key": "b",
+        "rrf_score": 0.03252247488101534,
+        "ranks": {
+          "text": 2,
+          "visual": 1
+        }
+      },
+      {
+        "key": "a",
+        "rrf_score": 0.032266458495966696,
+        "ranks": {
+          "text": 1,
+          "visual": 3
+        }
+      },
+      {
+        "key": "c",
+        "rrf_score": 0.016129032258064516,
+        "ranks": {
+          "visual": 2
+        }
+      }
+    ],
+    "duplicate_boost": false,
+    "forbidden_result_returned": false,
+    "quality_evaluation": null
+  },
+  "quality_metrics": null,
+  "full_v1_test_suite_rerun": false,
+  "v1_generative_smoke_rerun": false,
+  "resources": {
+    "free_ram_before_gib": 3.920764923095703,
+    "free_ram_after_gib": 3.880321502685547
+  },
+  "project_model_directories": [
+    "bge-m3",
+    "multilingual-e5-small"
+  ],
+  "final_documentation_links_valid": true
+}

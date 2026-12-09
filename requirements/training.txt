@@ -1,0 +1,5 @@
+# Optionnel, phase 2 seulement. Environnement séparé conseillé après étude RAM.
+-r phase2.txt
+peft==0.21.3
+datasets==5.2.0
+accelerate==1.16.0

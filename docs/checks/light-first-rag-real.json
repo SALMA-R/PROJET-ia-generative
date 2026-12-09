@@ -1,0 +1,56 @@
+{
+  "question": "Quelle est la pression nominale de la pompe P-100 ?",
+  "profile": "light",
+  "before_free_gib": 3.133922576904297,
+  "hits": [
+    {
+      "score": 0.8805913,
+      "document": "DEMO_pompe_P100.pdf",
+      "page": 1,
+      "passage_id": "0fcba68e-fda2-5101-a9eb-224ede1cfb0a",
+      "text": "MaintiDoc | Corpus de demonstration\n\nDOCUMENT SYNTHETIQUE - AUCUNE VALIDITE INDUSTRIELLE\n\n\nDEMONSTRATION SYNTHETIQUE - NE PAS UTILISER SUR UN EQUIPEMENT REEL\n\nPompe fictive P-100 - Manuel version 1.0\n\nLa pression nominale de la pompe fictive P-100 est de 4 bars.\n\nLa verification du filtre est prevue toutes les 200 heures dans cet exemple.\n\n\n\n\n\nDEMO_pompe_P100.pdf | v1.0 | Page 1/2",
+      "profile": "light",
+      "embedding_model": "intfloat/multilingual-e5-small"
+    },
+    {
+      "score": 0.8320924,
+      "document": "DEMO_pompe_P100.pdf",
+      "page": 2,
+      "passage_id": "df4e0207-e0fb-573f-b473-b43a024b12ed",
+      "text": "MaintiDoc | Corpus de demonstration\n\nDOCUMENT SYNTHETIQUE - AUCUNE VALIDITE INDUSTRIELLE\n\n\nDEMONSTRATION SYNTHETIQUE\n\nPompe fictive P-100 - page 2\n\nEn cas de vibration inhabituelle, arreter la pompe fictive et prevenir le superviseur.\n\n\n\n\n\nDEMO_pompe_P100.pdf | v1.0 | Page 2/2",
+      "profile": "light",
+      "embedding_model": "intfloat/multilingual-e5-small"
+    }
+  ],
+  "indexed_points": 3,
+  "http_status": 200,
+  "answer": {
+    "status": "answered",
+    "answer": "La pression nominale de la pompe fictive P-100 est de 4 bars.\n\n[1] [2]",
+    "sources": [
+      {
+        "number": 1,
+        "document_id": "580a7b0c7eb385322c4710c9480bdb3c8d2e88ae570f05eeb8e4b1922497c3c7",
+        "passage_id": "0fcba68e-fda2-5101-a9eb-224ede1cfb0a",
+        "document": "DEMO_pompe_P100.pdf",
+        "version": "1.0",
+        "page": 1,
+        "quote": "La pression nominale de la pompe fictive P-100 est de 4 bars.",
+        "url": "/documents/580a7b0c7eb385322c4710c9480bdb3c8d2e88ae570f05eeb8e4b1922497c3c7/file#page=1"
+      },
+      {
+        "number": 2,
+        "document_id": "580a7b0c7eb385322c4710c9480bdb3c8d2e88ae570f05eeb8e4b1922497c3c7",
+        "passage_id": "df4e0207-e0fb-573f-b473-b43a024b12ed",
+        "document": "DEMO_pompe_P100.pdf",
+        "version": "1.0",
+        "page": 2,
+        "quote": "En cas de vibration inhabituelle, arreter la pompe fictive et prevenir le superviseur.",
+        "url": "/documents/580a7b0c7eb385322c4710c9480bdb3c8d2e88ae570f05eeb8e4b1922497c3c7/file#page=2"
+      }
+    ],
+    "mode": "generative"
+  },
+  "generation_seconds": 42.725797000000966,
+  "after_free_gib": 3.1132354736328125
+}

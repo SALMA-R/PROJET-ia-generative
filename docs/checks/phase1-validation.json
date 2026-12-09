@@ -1,0 +1,92 @@
+{
+  "ruff": {
+    "exit_code": 0,
+    "stdout": "All checks passed!",
+    "stderr": ""
+  },
+  "format": {
+    "exit_code": 0,
+    "stdout": "43 files already formatted",
+    "stderr": ""
+  },
+  "compile": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found.",
+    "stderr": ""
+  },
+  "pytest": {
+    "exit_code": 0,
+    "stdout": "sss...................................                                   [100%]\n============================== warnings summary ===============================\ntests/security/test_access.py::test_qdrant_acl_sources_and_dedup\n  C:\\Users\\ASUS\\Desktop\\projet ia generative\\src\\maintidoc\\retrieval\\qdrant.py:20: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.\n    self.client.create_payload_index(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_live_services.py:15: Serveur Qdrant non activé\nSKIPPED [1] tests\\integration\\test_live_services.py:29: Poids BGE-M3 non activés\nSKIPPED [1] tests\\integration\\test_live_services.py:40: Inférence Ollama non activée\n35 passed, 3 skipped, 1 warning in 5.36s",
+    "stderr": ""
+  },
+  "configuration": {
+    "exit_code": 0,
+    "stdout": "{\n  \"python\": \"3.13.15\",\n  \"executable\": \"C:\\\\Users\\\\ASUS\\\\Desktop\\\\projet ia generative\\\\.venv\\\\Scripts\\\\python.exe\",\n  \"virtualenv\": true,\n  \"python_supported\": true,\n  \"memory\": {\n    \"total_gib\": 15.29,\n    \"available_gib\": 2.01\n  },\n  \"disk_free_gib\": 373.78,\n  \"professor_pdfs\": [],\n  \"tools\": {\n    \"py\": \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Launcher\\\\py.EXE\",\n    \"pip\": \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\Scripts\\\\pip.EXE\",\n    \"ollama\": \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Programs\\\\Ollama\\\\ollama.EXE\",\n    \"docker\": \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Programs\\\\DockerDesktop\\\\resources\\\\bin\\\\docker.EXE\"\n  },\n  \"configuration\": \"OK (sans affichage de secrets)\",\n  \"configuration_example\": \"OK (valeurs du fichier exemple acceptées)\",\n  \"maintidoc\": \"0.1.0\",\n  \"pip_check\": {\n    \"ok\": true,\n    \"output\": \"No broken requirements found.\"\n  }\n}",
+    "stderr": ""
+  },
+  "compose_config": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "versions": {
+    "maintidoc": "0.1.0",
+    "fastapi": "0.163.1",
+    "uvicorn": "0.54.0",
+    "streamlit": "1.67.0",
+    "PyMuPDF": "1.27.2",
+    "qdrant-client": "1.20.0",
+    "langchain": "1.5.0",
+    "langchain-core": "1.8.1",
+    "langchain-ollama": "1.1.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.23.0",
+    "torch": "2.15.0",
+    "python-multipart": "0.0.34",
+    "reportlab": "5.1.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.5"
+  },
+  "test_summary": {
+    "tests": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "passed": 35
+  },
+  "http_startup": {
+    "api": {
+      "http_status": 200,
+      "body": {
+        "status": "degraded",
+        "services": {
+          "ollama": "unavailable",
+          "bge_m3": "model_missing",
+          "auth": "configured",
+          "qdrant": "unavailable"
+        }
+      }
+    },
+    "streamlit": {
+      "http_status": 200,
+      "body": "Streamlit health OK"
+    }
+  },
+  "missing_documentation_links": [],
+  "models_downloaded": false,
+  "scope": "Phase 1 only; live model inference and remote Qdrant not validated.",
+  "format_fix": {
+    "exit_code": 0,
+    "stdout": "1 file reformatted",
+    "stderr": ""
+  },
+  "ollama_client_construction": {
+    "ok": true,
+    "network_request": false
+  }
+}

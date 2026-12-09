@@ -1,0 +1,8 @@
+{
+  "repo": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "file": "model.safetensors",
+  "bytes": 470641600,
+  "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+  "disk_free_gib": 369.31414794921875
+}

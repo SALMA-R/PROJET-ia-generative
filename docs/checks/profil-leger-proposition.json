@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-11-17T17:45:52.191127+00:00",
+  "embedding": {
+    "repo": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 470641600
+      },
+      {
+        "file": "pytorch_model.bin",
+        "bytes": 470681649
+      }
+    ],
+    "dimensions": 384,
+    "source": "https://huggingface.co/intfloat/multilingual-e5-small"
+  },
+  "llm": {
+    "name": "qwen2.5:1.5b",
+    "published_size_mb": 986,
+    "source": "https://ollama.com/library/qwen2.5:1.5b"
+  },
+  "downloaded": false,
+  "implemented": false,
+  "validated_for_this_machine": false
+}

@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-19",
+  "scope": "phase2_audit_no_models_no_training",
+  "tests": {
+    "passed": 144,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 5,
+    "collected": 149
+  },
+  "test_groups": {
+    "v1": {
+      "passed": 64,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    "phase2": {
+      "passed": 80,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 2
+    }
+  },
+  "checks": {
+    "pytest_all_light": {
+      "exit_code": 0,
+      "stdout": "sss.....s..................................................... [ 41%]\n......................s................................................. [ 89%]\n...............                                                          [100%]\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\integration\\test_live_services.py:16: Serveur Qdrant non activé\nSKIPPED [1] tests\\integration\\test_live_services.py:55: Poids BGE-M3 non activés\nSKIPPED [1] tests\\integration\\test_live_services.py:66: Inférence Ollama non activée\nSKIPPED [1] tests\\phase2_clip_real\\test_clip_real.py:14: CLIP réel non autorisé/activé\nSKIPPED [1] tests\\phase2_vlm_real\\test_vlm_real.py:14: VLM réel non autorisé/activé\n144 passed, 5 skipped, 10 subtests passed in 23.13s\n",
+      "stderr": ""
+    },
+    "ruff": {
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    "format": {
+      "exit_code": 0,
+      "stdout": "94 files already formatted\n",
+      "stderr": ""
+    },
+    "pip_check": {
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    "demo_visual_extraction": {
+      "exit_code": 0,
+      "stdout": "[\n  {\n    \"document\": \"DEMO_pompe_P100.pdf\",\n    \"pages\": 2,\n    \"visual_candidates\": 0,\n    \"page_previews\": 2,\n    \"manifest\": \"data\\\\processed\\\\phase2\\\\42e5a36fee108fbc54003c43d0d368b4a10f5898e3fe01d4540fbbaff8aa3f16\\\\manifest.json\",\n    \"warnings\": [\n      \"Page 1 : aucun objet visuel détecté.\",\n      \"Page 2 : aucun objet visuel détecté.\"\n    ]\n  },\n  {\n    \"document\": \"DEMO_compresseur_C200.pdf\",\n    \"pages\": 1,\n    \"visual_candidates\": 0,\n    \"page_previews\": 1,\n    \"manifest\": \"data\\\\processed\\\\phase2\\\\5d0de2027b815c994db9b13f595f8e148965e20c69850210d86056829e1a8d7b\\\\manifest.json\",\n    \"warnings\": [\n      \"Page 1 : aucun objet visuel détecté.\"\n    ]\n  }\n]\n",
+      "stderr": ""
+    },
+    "reranker_dry_run": {
+      "exit_code": 0,
+      "stdout": "{\n  \"mode\": \"dry_run_no_model_no_training\",\n  \"model\": \"cross-encoder/mmarco-mMiniLMv2-L12-H384-v1\",\n  \"revision\": \"1427fd652930e4ba29e8149678df786c240d8825\",\n  \"options\": {\n    \"cache\": \"models\\\\mmarco-minilm-reranker\",\n    \"epochs\": 3,\n    \"max_length\": 256,\n    \"accumulation_steps\": 8,\n    \"learning_rate\": 2e-05,\n    \"seed\": 42,\n    \"threads\": 2,\n    \"minimum_free_gib\": 6.0,\n    \"timeout_seconds\": 7200,\n    \"mlflow_uri\": \"sqlite:///artifacts/mlflow-reranker.db\"\n  },\n  \"dataset\": null,\n  \"available_ram_gib\": 3.8614044189453125,\n  \"blockers\": [\n    \"[Errno 2] No such file or directory: 'data\\\\\\\\training\\\\\\\\phase2\\\\\\\\versions\\\\\\\\v001\\\\\\\\manifest.json'\",\n    \"Cache reranker local non préparé.\",\n    \"mlflow absent ; aucune installation automatique.\",\n    \"sqlalchemy absent ; aucune installation automatique.\",\n    \"alembic absent ; aucune installation automatique.\",\n    \"Budget RAM non satisfait ou impossible à vérifier.\"\n  ],\n  \"cache_integrity_checked\": false,\n  \"note\": \"Le lancement réel revérifie données, cache, RAM et absence d'autres modèles.\"\n}\n",
+      "stderr": ""
+    }
+  },
+  "protected_v1_files_checked": 30,
+  "protected_v1_files_changed": [],
+  "active_v1": {
+    "profile": "light",
+    "model": "intfloat/multilingual-e5-small",
+    "collection": "maintidoc_text_dev_e5_small_v1"
+  },
+  "syntax_files": 93,
+  "syntax_errors": 0,
+  "phase2_source_inventory": {
+    "src\\maintidoc\\multimodal\\association.py": "7e11e86ddf712b7a5fffd3b4704703668397d3b35413c682eb8d7bec1d160c6b",
+    "src\\maintidoc\\multimodal\\clip_encoder.py": "f52965823b424cfc1299d121188297d56eb6cd4f6f2540852f7b3aca346c3401",
+    "src\\maintidoc\\multimodal\\clip_worker.py": "f246fc492e053f633d1672f0a505c406afe16ffa59bffbbe5a9bd815ea3ff575",
+    "src\\maintidoc\\multimodal\\contracts.py": "e35124a921f7295b8de0e2bba0f990946d7b0db57ace04b4d056699f5e018a26",
+    "src\\maintidoc\\multimodal\\extraction.py": "a0da383b744f9a5de736e1e7dd01e118100b9dd008524b6c6fad014e12959dd6",
+    "src\\maintidoc\\multimodal\\extraction_models.py": "30ef0106ddc61b33cdb5e9b34c40a730b88c831ff1dc41a8bb37d48da638fd8d",
+    "src\\maintidoc\\multimodal\\extract_cli.py": "eac818fec69931b13f3ca594b2557bc926ae5b473eb41bd5aa175099d5a45201",
+    "src\\maintidoc\\multimodal\\fusion.py": "9d84a0b36e05539adcf4cf119f9a4d1d0b7501cf0636fe8427445380d9efcd96",
+    "src\\maintidoc\\multimodal\\image_analysis.py": "78d55167e7904beadf400878dc7e8819f34f473ee0ff0bbad216d792c5cc06db",
+    "src\\maintidoc\\multimodal\\photos.py": "b0d4955633ade18d9e42406da5d0e21887d3c8ef52ddc49e67f9d6154107bda2",
+    "src\\maintidoc\\multimodal\\schemas.py": "568dce9602d50813624ec3ef1c57a4dd325689faf7783965ac4d8f2b0ded9ef7",
+    "src\\maintidoc\\multimodal\\search_models.py": "6c2051cf891d97de0fb7dec447fc08ace681249602ab2d304f657187a62190ac",
+    "src\\maintidoc\\multimodal\\visual_index.py": "8d58252aa9690f60b611f08d730b56bea3de4a5648722fb036cd7a40ce9e6227",
+    "src\\maintidoc\\multimodal\\visual_search.py": "e97745cae397280c3f2584099ee150d426cc07dfdd045080d8b4520d6c1e03ba",
+    "src\\maintidoc\\multimodal\\vlm.py": "9734d098b60a843d15cdc633469028de4acabca3f9b49f1224dfe0f6d4fb8703",
+    "src\\maintidoc\\multimodal\\vlm_models.py": "bbf86e76ebb3794422b199fca0266e2b9f973fc2ab9284a369baa92a3f85b19e",
+    "src\\maintidoc\\multimodal\\vlm_worker.py": "1b7f804cbeb0958bf899c4cf1ff8296333278e9c397753d40741385345ead8ea",
+    "src\\maintidoc\\multimodal\\__init__.py": "1c2ad8c1eae287c8096c6bb07391c11051c13a95993fa7a069451e3702e38304",
+    "src\\maintidoc\\training\\reranker.py": "2dd00d157cdec04bd898696d0b39d119b1cf91a39ff63905dbf68dd8703080ad",
+    "src\\maintidoc\\training\\reranker_worker.py": "a6f9b026b2ca2820360b16d98157be5679c2503f2fb86a6f132fa58b80e0b849",
+    "src\\maintidoc\\training\\schemas.py": "d1c05b821b8b9b842dd9bd9418e940eebb5e74494125ef1b30bcc8935393a4f6",
+    "src\\maintidoc\\training\\tracking.py": "2db784a06c33e4c42c957f5554b36f68fdbafcf275a0826bea1c57200f3b7f12",
+    "src\\maintidoc\\training\\triplets.py": "2d786778e9a3d57c88a101a2d803e487f956917ab893c0de4e65e698493aefe5",
+    "src\\maintidoc\\training\\__init__.py": "f1e5bd7e672fc01d0ee5214411f0ad65aebb0067fe49d21dc0803853fbc23cce",
+    "src\\maintidoc\\evaluation\\ranking.py": "64e74dd869af7801132df3831c09094ad680ff294489c6343abf75ded1c038ba",
+    "src\\maintidoc\\evaluation\\__init__.py": "e8d554963b05d80e7e833d16e6e9bbd30c5c632f7cff63ee3e613e1dd4279eae",
+    "src\\maintidoc\\api\\image_app.py": "34e5b324fc7b27086af364348c11f8f63b7b595c0798c5df831fd4abaad6a546",
+    "src\\maintidoc\\api\\image_routes.py": "e49c73ed2d070b4041ef76d25882ad3ca1529ba0d418e2e01c61e12172919aa5",
+    "src\\maintidoc\\ui\\image_app.py": "e6f6c28dca5dce5f7d963ed4a7ade214ca32cc91f2c4c1339973696fc5f07035",
+    "scripts\\prepare_reranker_data.py": "6ce5528d07cf15a60a4e032a9911c9f3066c561c2273af530114df24bb8dcde3",
+    "scripts\\train_reranker.py": "12551b0096543d6c1d0a0751b0d32de6298ea1bdfa6f444f6cb11c9890bc148a",
+    "scripts\\evaluate_reranker.py": "3ce6c60312caec26ef90852d83562a8da8838dd698cedcc3851593ec452a35d0"
+  },
+  "resources": {
+    "available_ram_before_gib": 3.9219436645507812,
+    "available_ram_after_gib": 3.8795242309570312,
+    "c_free_gib_observed": 365.17
+  },
+  "services_readonly": {
+    "free_ram_gib": 3.9650421142578125,
+    "profile": "light",
+    "services": {
+      "fastapi": {
+        "http_status": 200,
+        "data": {
+          "status": "ok",
+          "services": {
+            "ollama": "ok",
+            "e5_small": "cached",
+            "auth": "configured",
+            "qdrant": "ok"
+          },
+          "profile": "light",
+          "embedding_model": "intfloat/multilingual-e5-small",
+          "collection": "maintidoc_text_dev_e5_small_v1"
+        }
+      },
+      "streamlit": {
+        "http_status": 200
+      },
+      "qdrant": {
+        "http_status": 200,
+        "collections": [
+          "maintidoc_text_dev_e5_small_v1",
+          "maintidoc_text_v1"
+        ]
+      },
+      "ollama_loaded": {
+        "http_status": 200,
+        "models": []
+      },
+      "ollama_models": {
+        "http_status": 200,
+        "models": [
+          "qwen2.5:1.5b",
+          "qwen2.5:3b"
+        ]
+      }
+    }
+  },
+  "downloads": [],
+  "model_inferences": [],
+  "training_runs": [],
+  "services_started": [],
+  "experimental_model_quality_metrics": null,
+  "configured_model_caches": {
+    "models\\clip-multilingual-text": false,
+    "models\\clip-b32-image": false,
+    "models\\qwen2.5-vl-7b": false,
+    "models\\smolvlm-500m": false,
+    "models\\mmarco-minilm-reranker": false
+  }
+}

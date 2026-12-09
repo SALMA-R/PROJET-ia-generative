@@ -1,0 +1,107 @@
+{
+  "memory_free_gib": 2.362499237060547,
+  "cache_status": "weights_missing",
+  "heavy_model_loaded": false,
+  "pdfs": [
+    {
+      "file": "DEMO_pompe_P100.pdf",
+      "pages": 2,
+      "groups": [
+        "pompes"
+      ],
+      "warnings": [],
+      "passages": 2,
+      "pages_retained": [
+        1,
+        2
+      ],
+      "token_counts": [
+        115,
+        91
+      ],
+      "offsets_verified": true
+    },
+    {
+      "file": "DEMO_compresseur_C200.pdf",
+      "pages": 1,
+      "groups": [
+        "compresseurs"
+      ],
+      "warnings": [],
+      "passages": 1,
+      "pages_retained": [
+        1
+      ],
+      "token_counts": [
+        114
+      ],
+      "offsets_verified": true
+    }
+  ],
+  "http": {
+    "/health": {
+      "status": 200,
+      "body": {
+        "status": "degraded",
+        "services": {
+          "ollama": "model_missing",
+          "bge_m3": "weights_missing",
+          "auth": "configured",
+          "qdrant": "ok"
+        }
+      }
+    },
+    "/documents": {
+      "status": 200,
+      "body": []
+    },
+    "/me": {
+      "status": 200,
+      "body": {
+        "name": "technicien_pompes",
+        "groups": [
+          "pompes"
+        ],
+        "can_ingest": false
+      }
+    },
+    "without_token": {
+      "status": 401
+    },
+    "no_authorized_documents": {
+      "status": 200,
+      "body": {
+        "status": "no_source",
+        "answer": "Aucune source autorisée pertinente trouvée.",
+        "sources": [],
+        "mode": "none"
+      }
+    },
+    "ingestion_without_weights": {
+      "status": 503,
+      "body": {
+        "detail": "BGE-M3 : cache local incomplet (poids/tokenizer). Exécuter scripts/download_bge.py --confirm."
+      }
+    },
+    "forbidden_ingestion": {
+      "status": 403
+    },
+    "qdrant": {
+      "status": 200,
+      "body": "{\"title\":\"qdrant - vector search engine\",\"version\":\"1.20.0\",\"commit\":\"222b2e44ab1c3f17e8246396ead6558e45041df7\"}"
+    },
+    "ollama": {
+      "status": 200,
+      "body": "{\"models\":[]}"
+    },
+    "streamlit": {
+      "status": 200,
+      "body": "ok"
+    }
+  },
+  "blocked": [
+    "BGE-M3 weights missing",
+    "Insufficient free RAM for model loading",
+    "Configured Ollama model is not installed"
+  ]
+}
