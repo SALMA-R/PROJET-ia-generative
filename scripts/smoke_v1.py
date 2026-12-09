@@ -15,6 +15,7 @@ from maintidoc.core.settings import Settings
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--api", default="http://127.0.0.1:8000")
+    parser.add_argument("--output", type=Path, default=Path("docs/checks/smoke-v1-real.json"))
     args = parser.parse_args()
     require_model_memory(Settings().model_min_free_gib)
     credentials = json.loads(Path("artifacts/demo-credentials.json").read_text(encoding="utf-8"))
@@ -93,7 +94,8 @@ def main():
             "access_isolation": "passed",
             "document_ids": ids,
         }
-        Path("docs/checks/smoke-v1-real.json").write_text(
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
             json.dumps(evidence_report, ensure_ascii=False, indent=2), encoding="utf-8"
         )
         print(

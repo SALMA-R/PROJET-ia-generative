@@ -30,7 +30,7 @@ def main():
         page_title="MaintiDoc · Maintenance documentaire",
         page_icon="🔧",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="auto",
     )
     st.markdown(inject_css(), unsafe_allow_html=True)
     credentials = {}
@@ -51,6 +51,7 @@ def main():
         )
     identity_slot = st.sidebar.container()
     navigation_slot = st.sidebar.container()
+    context_slot = st.sidebar.container()
     connection_slot = st.sidebar.container()
     connected = bool(st.session_state.get("md_token"))
     if not connected:
@@ -129,11 +130,17 @@ def main():
             "Navigation",
             PAGES,
             key="md_page",
+            index=PAGES.index("Assistant IA"),
             label_visibility="collapsed",
             format_func=lambda name: f"{symbols[PAGES.index(name)]}  {name}",
         )
         st.button("Se déconnecter", on_click=logout, width="stretch")
     try:
+        if page == "Assistant IA":
+            from maintidoc.ui.conversation import sidebar
+
+            with context_slot:
+                sidebar(client)
         RENDERERS[page](client, user)
     except APIError as exc:
         st.error(str(exc))

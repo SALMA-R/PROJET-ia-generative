@@ -1,7 +1,8 @@
 ﻿# Guide utilisateur MaintiDoc
 
 Lancer l'application complète puis ouvrir http://127.0.0.1:8503.
-La navigation latérale présente six pages. Une seule page est calculée à la fois.
+L’Assistant IA est la page principale après connexion. Les six vues restent
+accessibles dans la navigation ; une seule est calculée à la fois.
 
 ## Connexion
 
@@ -9,6 +10,24 @@ Utiliser son jeton personnel. Le lanceur local permet également de choisir un
 compte de démonstration ; cette fonction est désactivée hors activation explicite.
 Ne jamais projeter les fichiers de jetons. Les groupes, la lecture et l'ingestion
 sont vérifiés par FastAPI, pas décidés par l'interface.
+
+## Parcours principal à trois colonnes
+
+1. À gauche, choisir un équipement autorisé et ouvrir une conversation.
+2. Au centre, saisir la question ; joindre une photo seulement si un vrai VLM
+   est disponible. Cocher l'historique MCP si nécessaire.
+3. À droite, sélectionner la demande pour lire ses sources, pages, figures si
+   présentes, observations, incertitudes et contexte MCP. « Consulter la source »
+   récupère le fichier avec vos droits, sans jeton dans un lien public.
+4. Dans « Préparer un ticket dans cette conversation », saisir le contenu exact.
+   Le brouillon est affiché dans le fil et LangGraph attend l'accord. Relire,
+   cocher le consentement explicite puis approuver, ou annuler. Aucun ticket réel
+   industriel n'est créé : seuls les équipements fictifs sont autorisés.
+
+Les conversations de cette session restent accessibles à gauche. Les demandes
+individuelles persistées dans FastAPI peuvent être rouvertes sous « Demandes
+enregistrées sur le serveur ». Le changement de compte efface l'état privé local.
+Cela ne constitue pas encore un stockage serveur complet des conversations.
 
 ## Les six pages
 
@@ -18,7 +37,9 @@ sont vérifiés par FastAPI, pas décidés par l'interface.
 2. **Assistant IA** : saisir une question, éventuellement choisir un équipement
    et demander l'historique MCP. La réponse apparaît dans la conversation avec ses
    citations. Le bouton source récupère l'original autorisé. Une nouvelle
-   conversation efface les échanges affichés, pas les archives serveur.
+   conversation ouvre un fil vide ; les autres fils de session et les parcours
+   serveur autorisés sont conservés. Le ticket peut aussi être préparé et approuvé
+   directement dans le fil.
 3. **Analyse multimodale** : importer JPEG/PNG, vérifier l'aperçu, choisir un
    équipement et poser une question. Le bouton d'analyse est désactivé si le VLM
    n'est pas disponible. Les incertitudes et clarifications ne sont pas masquées.

@@ -6,6 +6,12 @@ Projet intégrateur IA & Data : aider un technicien à retrouver une information
 technique vérifiable, consulter l'historique d'un équipement et préparer une
 demande de maintenance soumise à une approbation humaine explicite.
 
+Reprise du **9 décembre 2026** : version complète `882f045` récupérée, environnement
+isolé restauré et Assistant principal à trois colonnes. Voir le
+[rapport de récupération et de refonte](docs/RECUPERATION_VERSION_COMPLETE.md) et
+[l'audit officiel des 25 livrables](docs/AUDIT_CONFORMITE_PROFESSEUR.md).
+Aucun push de cette refonte sans accord.
+
 ## Problématique et objectifs
 
 Les manuels sont dispersés, les références difficiles à retrouver et les décisions
@@ -25,7 +31,7 @@ workflow métier en conservant les droits d'accès et les pages sources.
 | PDF : extraction, métadonnées, consultation privée | Implémenté et testé ; préparation possible sans modèle |
 | RAG textuel E5-small / Ollama / Qdrant | Profil léger réel ; modèle et services nécessaires |
 | Citations et groupes d'accès | Contrôlés côté serveur, tests automatisés |
-| Interface française | Six pages, calcul de la seule page active, historique de conversation |
+| Interface française | Assistant principal à trois colonnes, six vues conservées, sources et approbation dans la conversation |
 | LangGraph et MCP | Workflow réel, historique fictif, interruption, approbation et idempotence |
 | CLIP, RRF, VLM, reranker | Intégrés ; qualité avec modèles multimodaux réels non validée |
 | Fine-tuning | Pipeline et métriques développés ; annotations et entraînement restants |
@@ -99,7 +105,7 @@ Sur une nouvelle machine seulement : Python 3.13 et un environnement virtuel.
 # Uniquement si .venv n'existe pas :
 py -3.13 -m venv .venv
 # Installation des bibliothèques, aucun poids de modèle :
-& .\.venv\Scripts\python.exe -m pip install -c requirements\constraints-all.txt -r requirements\application.txt -r requirements\dev.txt -r requirements\demo.txt -e .
+& .\.venv\Scripts\python.exe -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -c requirements\constraints-all.txt -r requirements\application.txt -r requirements\dev.txt -r requirements\demo.txt -e .
 & .\.venv\Scripts\python.exe -m pip check
 ```
 
@@ -114,6 +120,8 @@ Les jetons privés sont conservés sous `artifacts/`, hors Git.
 ## Lancement de la démonstration
 
 ```powershell
+# Active le profil léger sans écraser les autres paramètres privés :
+& .\.venv\Scripts\python.exe -m maintidoc.core.profile light
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start_application.ps1 -LocalQdrant
 ```
 
@@ -149,7 +157,7 @@ ollama serve
 ```
 
 ```powershell
-& .\.venv\Scripts\python.exe scripts\smoke_v1.py --api http://127.0.0.1:8003
+& .\.venv\Scripts\python.exe scripts\smoke_v1.py --api http://127.0.0.1:8003 --output artifacts\smoke-v1-verification.json
 ```
 
 Le scénario ingère les deux PDF, vérifie la génération française, les citations,
@@ -171,14 +179,17 @@ Les dépendances de génération sont dans `requirements/demo.txt` (ReportLab).
 & .\.venv\Scripts\python.exe scripts\audit_publication.py
 ```
 
-Dernière référence validée : **202 réussites, 0 échec, 7 ignorés et 10 sous-tests réussis**.
-Ces résultats ont été reproduits après nettoyage le 3 décembre 2026 ; le scénario
-RAG léger a aussi réussi avec les modèles locaux, sans téléchargement.
-Le scénario RAG réel et le formulaire génératif Streamlit ont réussi le 2 décembre.
-Les preuves détaillées sont consignées dans le
-[rapport final](docs/RAPPORT_FINAL_MAINTIDOC.md). Un test ignoré n'est pas une réussite.
-Les tests UI utilisent AppTest ; une validation navigateur distincte est signalée
-uniquement lorsqu'elle a réellement été effectuée.
+Dernière vérification du 9 décembre 2026 dans le `.venv` MaintiDoc :
+**217 réussites, 0 échec, 7 ignorés et 10 sous-tests réussis**. La référence récupérée
+202/7 a d'abord été reproduite avant refonte. Après les derniers ajustements visuels,
+27 tests UI ont de nouveau réussi. Les skips ne sont pas des réussites.
+
+Le RAG léger réel a réussi séparément : E5-small, Qdrant local, Qwen2.5:1.5b,
+citation exacte page 1, refus intergroupes et information absente. Dans Brave,
+les six vues et le parcours conversation → réponse/citation/historique MCP →
+brouillon → accord explicite → ticket fictif ont été vérifiés. Les tests AppTest
+utilisent des réponses HTTP simulées ; les modèles CLIP/VLM et le fine-tuning
+restent non validés. Voir les [preuves et limites](docs/RECUPERATION_VERSION_COMPLETE.md).
 
 La [correction UI/UX](docs/RAPPORT_CORRECTION_INTERFACE.md) documente la revue
 réelle dans Edge, les captures masquées et les contrôles responsive des six pages.
@@ -187,6 +198,7 @@ réelle dans Edge, les captures masquées et les contrôles responsive des six p
 
 ![Tableau de bord MaintiDoc — données synthétiques](docs/screenshots/uiux/page-0.png)
 
+Cette capture historique précède la refonte conversationnelle du 9 décembre.
 Les champs de jeton sont masqués dans les captures. Le
 [rapport des tests](docs/RAPPORT_TESTS.md) distingue les simulations des essais réels.
 
@@ -199,8 +211,8 @@ Les champs de jeton sont masqués dans les captures. Le
 - Aucun fine-tuning achevé ni comparaison expérimentale de rerankers revendiquée.
 - Les 150 fiches d'évaluation sont des gabarits **synthétiques et non relus**.
 - Telegram, PostgreSQL, MinIO et Docker nécessitent des essais réels séparés.
-- Les consignes PDF originales du professeur restent nécessaires pour certifier
-  définitivement les intitulés des livrables.
+- Les deux PDF officiels ont été lus intégralement ; la matrice des 25 livrables
+  distingue les preuves réelles, les simulations et les exigences encore ouvertes.
 
 ## Guides
 

@@ -20,6 +20,27 @@ Pour la génération, Ollama doit répondre et les poids E5-small/Qwen2.5:1.5b d
 Docker pour ce parcours : il utilise le moteur Qdrant local réel et un stockage
 séparé. Conserver une marge mémoire ; les modèles sont chargés successivement.
 
+## Scénario principal dans une conversation — vérifié le 9 décembre
+
+L'Assistant IA s'ouvre par défaut. À gauche, choisir DEMO-P100. Au centre,
+poser « Quelle est la pression nominale de la pompe P-100 ? » et demander aussi
+l'historique MCP. Le parcours réel a produit une réponse de 4 bars citant le manuel
+pompe page 1, avec l'historique fictif retourné par MCP à droite. Vérifier la réponse
+du jour et ouvrir le PDF ; cette réussite ne garantit pas toute autre question.
+
+Dans le même fil, ouvrir « Préparer un ticket dans cette conversation », saisir
+un titre et une description clairement fictifs, puis préparer. Montrer la pause
+LangGraph et le bouton désactivé avant accord ; relire le contenu exact, cocher
+l'approbation et créer, ou annuler. La création par MCP et son idempotence ont été
+testées. La préparation actuelle est saisie/revue, pas une rédaction IA autonome.
+
+La photographie peut être jointe dans ce même assistant **quand un vrai VLM est
+configuré**. Actuellement VLM/CLIP sont désactivés : expliquer ce blocage et ne
+présenter ni la mire de test ni un résultat simulé comme une analyse réelle.
+La démonstration académique complète avec photo, figure, bot et fine-tuning mesuré
+reste à réaliser. Voir [le bilan de reprise](RECUPERATION_VERSION_COMPLETE.md).
+Les pages ci-dessous restent utiles comme vues complémentaires.
+
 ## Parcours à présenter
 
 1. **Tableau de bord** — expliquer les compteurs réellement retournés, le périmètre

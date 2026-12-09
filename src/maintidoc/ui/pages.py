@@ -131,71 +131,9 @@ def dashboard(client, user):
 
 
 def assistant(client, user):
-    page_header(
-        "Assistant IA", "Des réponses fondées sur vos documents, avec leurs références exactes."
-    )
-    left, right = st.columns([4, 1])
-    with right:
-        if st.button("Nouvelle conversation", width="stretch"):
-            st.session_state.md_private_chat = []
-            st.session_state.pop("md_sources", None)
-    with left:
-        st.caption("Le modèle et l'index doivent être disponibles. Aucun résultat n'est simulé.")
-    suggestions = [
-        "Quelle est la pression nominale de la pompe P-100 ?",
-        "À quelle fréquence faut-il contrôler le filtre ?",
-    ]
-    with st.expander("Exemples de questions pour les manuels synthétiques"):
-        for i, question in enumerate(suggestions):
-            st.button(
-                question,
-                key=f"suggest-{i}",
-                on_click=lambda q=question: st.session_state.update(md_private_question=q),
-                width="stretch",
-            )
-    chat = st.session_state.setdefault("md_private_chat", [])
-    for i, exchange in enumerate(chat):
-        with st.chat_message("user"):
-            st.write(exchange["question"])
-        with st.chat_message("assistant"):
-            render_answer(client, exchange["answer"], f"chat-{i}")
-    ids = equipment_ids(client)
-    with st.form("question"):
-        question = st.text_area(
-            "Votre question",
-            key="md_private_question",
-            placeholder="Posez une question précise sur vos documents…",
-            max_chars=2000,
-        )
-        col1, col2 = st.columns(2)
-        history = col1.checkbox("Consulter aussi l'historique MCP", key="md_private_history_flag")
-        eid = col2.selectbox("Équipement concerné", ["Aucun"] + ids, key="md_private_history_eid")
-        submitted = st.form_submit_button("Envoyer la question", type="primary")
-    if submitted:
-        if len(question.strip()) < 3:
-            st.warning("Saisissez une question d'au moins trois caractères.")
-        elif history and eid == "Aucun":
-            st.warning("Sélectionnez l'équipement dont vous souhaitez consulter l'historique.")
-        else:
-            try:
-                with st.spinner("Recherche des sources et préparation de la réponse…"):
-                    run = client.post(
-                        "/agent/runs",
-                        json={
-                            "question": question,
-                            "include_history": history,
-                            "equipment_id": eid if eid != "Aucun" else None,
-                        },
-                    )
-                chat.append({"question": question, "answer": run["answer"]})
-                del chat[:-12]
-                st.rerun()
-            except APIError as exc:
-                st.error(str(exc))
-                st.info(
-                    "Votre question n'a pas reçu de réponse. Vérifiez "
-                    "Qdrant, Ollama et la mémoire disponible dans Paramètres."
-                )
+    from maintidoc.ui.conversation import assistant as conversation
+
+    conversation(client, user)
 
 
 def multimodal(client, user):

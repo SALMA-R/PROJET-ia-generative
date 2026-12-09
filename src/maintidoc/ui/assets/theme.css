@@ -88,4 +88,35 @@ section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] {padding-block:
 [class*="st-key-quick-"] button p {min-height:0!important;}
 section[data-testid="stSidebar"] {height:100dvh;overflow-y:auto!important;overflow-x:clip!important;}
 section[data-testid="stSidebar"] > div:first-child, section[data-testid="stSidebar"] [data-testid="stSidebarContent"],section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {height:auto!important;max-height:none!important;overflow:visible!important;flex-shrink:0;}
+
+/* Conversation principale : navigation native à gauche, dialogue et preuves. */
+.block-container {max-width:1650px;}
+.st-key-evidence-panel {background:#fff;border:1px solid #dfe7ee;border-radius:14px;}
+.st-key-evidence-panel h3 {font-size:1.1rem!important;}
+.st-key-evidence-panel [data-testid="stExpander"] {min-width:0;}
+.st-key-conversation-layout [data-testid="stColumn"] {min-width:0;}
+[data-testid="stChatMessage"] {min-width:0;}
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] {overflow-wrap:anywhere;}
+section[data-testid="stSidebar"] [data-testid="stButton"] button {width:100%;text-align:left;}
+section[data-testid="stSidebar"] [data-testid="stButton"] {min-width:0;}
+@media (max-width:1150px) {
+ .st-key-conversation-layout [data-testid="stHorizontalBlock"] {flex-wrap:wrap;}
+ .st-key-conversation-layout [data-testid="stColumn"] {flex:1 1 100%!important;width:100%!important;}
+}
+@media (max-width:800px) {
+ .block-container {padding-inline:.85rem;}
+ [data-testid="stForm"] {padding:14px!important;}
+ h1 {font-size:1.6rem!important;}
+}
+/* Contraste des sélecteurs React Aria dans la navigation sombre. */
+section[data-testid="stSidebar"] [data-testid="stSelectbox"] [role="combobox"],
+section[data-testid="stSidebar"] [data-testid="stSelectbox"] [role="combobox"] * {
+ color:#102A43!important;-webkit-text-fill-color:#102A43!important;
+}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"] {
+ background:#f4f7fb;color:#102A43;border-color:#dce6ee;
+}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"]:hover {
+ background:#dbeaf1;color:#102A43;
+}
 </style>

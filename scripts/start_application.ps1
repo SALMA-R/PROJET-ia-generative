@@ -1,5 +1,10 @@
 ﻿param([switch]$NoUi, [switch]$LocalQdrant)
 $ErrorActionPreference = 'Stop'
+# Encodage explicite des sous-processus Python sous Windows PowerShell 5.
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$OutputEncoding = [Console]::OutputEncoding
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
 $python = Join-Path $projectRoot '.venv\Scripts\python.exe'

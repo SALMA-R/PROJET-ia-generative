@@ -106,7 +106,7 @@ class AgentWorkflow:
         def verify(s):
             answer = s["answer"].get("analysis", s["answer"])
             if answer.get("status") == "answered" and not (
-                answer.get("sources") or answer.get("analysis", {}).get("citations")
+                answer.get("sources") or answer.get("citations")
             ):
                 return {
                     "answer": {

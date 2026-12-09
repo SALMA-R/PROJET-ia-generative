@@ -7,6 +7,8 @@ Les fichiers historiques restent disponibles ; leur date indique leur périmètr
 
 | Besoin | Document de référence |
 | --- | --- |
+| Reprise du 9 décembre et interface conversationnelle | [RECUPERATION_VERSION_COMPLETE.md](RECUPERATION_VERSION_COMPLETE.md) |
+| Conformité officielle des 25 livrables | [AUDIT_CONFORMITE_PROFESSEUR.md](AUDIT_CONFORMITE_PROFESSEUR.md) |
 | Architecture et profils | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Installation et lancement | [INSTALLATION_WINDOWS.md](INSTALLATION_WINDOWS.md) |
 | Utilisation des six pages | [GUIDE_UTILISATEUR.md](GUIDE_UTILISATEUR.md) |

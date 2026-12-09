@@ -1,5 +1,12 @@
 # Phase 2 — RAG multimodal et fine-tuning : plan et suivi
 
+**9 décembre 2026 — Références officielles disponibles :** les deux PDF ont été lus
+intégralement. La numérotation L2 historique ci-dessous était provisoire : utiliser
+[l’audit officiel actualisé](AUDIT_CONFORMITE_PROFESSEUR.md) pour L2.1 VLM, L2.2 RAG
+multimodal, L2.3 dataset, L2.4 modèle adapté, L2.5 comparaison, L2.6 application.
+Les modules sont récupérés de `882f045` ; CLIP/VLM réels et fine-tuning restent
+non validés. Ce plan historique et ses preuves sont conservés.
+
 **23 novembre 2026 :** V2 préservée dans l’application complète et le graphe. Suite globale : 181 réussites, 7 ignorés. Aucun modèle acquis ni entraînement lancé ; voir [les livrables](LIVRABLES_COMPLETS.md).
 
 **Reprise du 21 novembre pour finalisation :**

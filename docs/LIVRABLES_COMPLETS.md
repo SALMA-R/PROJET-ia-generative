@@ -1,5 +1,11 @@
 # Traçabilité L1.1 à L4.7
 
+> **Mise à jour du 9 décembre 2026 : ce tableau est une archive provisoire.**
+> Les PDF officiels sont désormais disponibles et ont été lus intégralement.
+> Les intitulés historiques L2/L3/L4 ci-dessous ne sont pas la numérotation officielle.
+> La référence actuelle est [l'audit des 25 livrables](AUDIT_CONFORMITE_PROFESSEUR.md#5-matrice-des-25-livrables-officiels),
+> établi sur la version complète récupérée et les validations du 9 décembre.
+
 État au 23 novembre 2026. **Les PDF du professeur ne sont pas présents.** Les
 intitulés L3/L4 ci-dessous sont une correspondance de travail avec la demande de
 l'étudiante, pas une transcription certifiée de la feuille du professeur Youssfi.
