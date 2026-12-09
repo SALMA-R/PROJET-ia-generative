@@ -1,0 +1,91 @@
+<style>
+
+.stApp {background:#F4F6FA;color:#102A43;font-family:Inter,Segoe UI,Arial,sans-serif;}
+.block-container {max-width:1300px;padding-top:2.4rem;padding-bottom:3rem;}
+h1,h2,h3 {color:#102a43;letter-spacing:-.025em;}
+h1 {font-size:2.15rem!important;font-weight:750!important;line-height:1.2!important;}
+h2 {font-size:1.28rem!important;margin-top:1.25rem!important;}
+h3 {font-size:1.1rem!important;}
+section[data-testid="stSidebar"] {background:#102a43;border-right:1px solid #203c53;}
+section[data-testid="stSidebar"] p,section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {color:#d4e2ed!important;}
+section[data-testid="stSidebar"] [data-testid="stExpander"] {background:#18364e;border-color:#345267;}
+section[data-testid="stSidebar"] input {color:#102A43!important;}
+section[data-testid="stSidebar"] [data-baseweb="select"] div {color:#102A43;}
+.md-brand {display:flex;align-items:center;gap:12px;margin:6px 0 28px;}
+.md-brand strong {display:block;font-size:1.4rem;color:white;letter-spacing:-.04em;}
+.md-brand small {display:block;font-size:.75rem;color:#9cb7cb;margin-top:3px;}
+.md-monogram {display:flex;align-items:center;justify-content:center;width:46px;height:46px;
+ background:#147D92;color:white;border-radius:13px;font-size:.9rem;font-weight:800;flex-shrink:0;}
+[data-testid="stMetric"] {background:white;border:1px solid #e2e8ef;border-radius:14px;
+ padding:18px 20px;box-shadow:0 2px 8px #102a4305;min-height:108px;}
+[data-testid="stMetricValue"] {color:#102a43;font-size:1.9rem;}
+[data-testid="stMetricLabel"] {color:#526879;font-size:.85rem;}
+[data-testid="stVerticalBlockBorderWrapper"]>div {border-radius:13px!important;}
+div[data-testid="stForm"],div[data-testid="stExpander"] {background:white;border-color:#dfe7ee;}
+div[data-testid="stForm"] {border-radius:14px;padding:22px;}
+.stButton button,.stDownloadButton button,.stFormSubmitButton button {border-radius:8px;
+ font-weight:600;white-space:normal;min-height:40px;}
+button[kind="primary"] {background:#147D92;border-color:#147D92;}
+button[kind="primary"]:hover {background:#106b76;border-color:#106b76;}
+[data-testid="stChatMessage"] {background:white;border:1px solid #e2e8ef;border-radius:14px;}
+[data-testid="stAlert"] {border-radius:10px;font-size:.92rem;}
+[data-testid="stCaptionContainer"] {color:#587084;}
+[data-testid="stMarkdownContainer"] p {overflow-wrap:anywhere;line-height:1.6;}
+textarea,input {font-family:inherit!important;}
+@media(max-width:800px) {
+ .block-container {padding:1.2rem .9rem 2rem;}
+ h1 {font-size:1.65rem!important;}
+ [data-testid="stMetric"] {padding:12px;min-height:88px;}
+ [data-testid="stHorizontalBlock"] {flex-wrap:wrap;}
+ [data-testid="stColumn"] {min-width:min(100%,220px);}
+}
+
+/* Correctifs UI/UX : navigation prioritaire et défilement natif conservé. */
+section[data-testid="stSidebar"] {color:#fff;}
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {min-height:0;}
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding-top:1rem;padding-bottom:2rem;}
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.65rem;}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {padding:7px 9px;border-radius:8px;min-height:38px;}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {background:#147D92;border-left:3px solid #9bd8e2;}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {background:#24465f;}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:focus-within {outline:2px solid #9bd8e2;outline-offset:1px;}
+section[data-testid="stSidebar"] [data-testid="stExpander"] details {background:#18364e;border-radius:10px;}
+section[data-testid="stSidebar"] [data-testid="stExpander"] summary {color:white!important;}
+section[data-testid="stSidebar"] [data-testid="stExpander"] summary p {color:white!important;}
+section[data-testid="stSidebar"] button p {color:#102A43!important;}
+section[data-testid="stSidebar"] button[kind="primary"] p {color:white!important;}
+.md-brand {margin:0 0 12px;}
+.stApp {background:#F4F6FA;color:#102A43;}
+.stApp [data-testid="stCaptionContainer"],[data-testid="stMetricLabel"] {color:#526579!important;}
+.stApp [data-testid="stCaptionContainer"] {opacity:1!important;}
+[data-testid="stCaptionContainer"] p {color:#526579!important;}
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {color:#c0d1df!important;}
+[data-testid="stMetric"] {min-height:124px;box-sizing:border-box;}
+[class*="st-key-quick-"] {background:#fff;border-radius:12px;}
+[class*="st-key-quick-"] [data-testid="stMarkdownContainer"] p {min-height:3.2em;}
+[class*="st-key-quick-"] button {width:100%;}
+[data-testid="stExpander"] summary p {color:#102A43;}
+[data-testid="stImage"] img {max-width:100%;max-height:540px;object-fit:contain;}
+[data-testid="stChatMessage"] pre {white-space:pre-wrap;overflow-wrap:anywhere;}
+[data-testid="stDataFrame"] {max-width:100%;overflow-x:auto;}
+.stApp [data-testid="stDeployButton"] {display:none;}
+@media(max-width:800px) {
+ [class*="st-key-quick-"] [data-testid="stMarkdownContainer"] p {min-height:0;}
+ section[data-testid="stSidebar"] {max-width:calc(100vw - 40px);}
+ [data-testid="stMetric"] {min-height:104px;}
+}
+
+.md-status {display:inline-flex;gap:.4rem;padding:6px 10px;border-radius:20px;font-size:.85rem;font-weight:600;}
+.md-status-success {color:#15803D;background:#eef9f0;}
+.md-status-error {color:#B91C1C;background:#fff1f1;}
+.md-status-warning {color:#B45309;background:#fff7e7;}
+.md-status-neutral {color:#526579;background:#eef2f6;}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;}
+.stApp [data-testid*="Deploy"] {display:none;}
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] {padding-block:.35rem;min-height:2rem;}
+.st-key-identity-card {min-height:124px;background:white;}
+[class*="st-key-quick-"] button p {min-height:0!important;}
+section[data-testid="stSidebar"] {height:100dvh;overflow-y:auto!important;overflow-x:clip!important;}
+section[data-testid="stSidebar"] > div:first-child, section[data-testid="stSidebar"] [data-testid="stSidebarContent"],section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {height:auto!important;max-height:none!important;overflow:visible!important;flex-shrink:0;}
+</style>

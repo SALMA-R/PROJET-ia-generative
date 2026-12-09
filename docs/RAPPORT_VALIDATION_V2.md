@@ -1,5 +1,7 @@
 # MaintiDoc — Rapport de validation de la phase 2
 
+Complément du 23 novembre : V2 préservée, raccordée au graphe et incluse dans la suite réussie (181 réussites, 7 ignorés). Aucun modèle acquis ni exécuté. Les réserves restent inchangées ; voir [le bilan global](LIVRABLES_COMPLETS.md).
+
 ## Complément du 21 novembre — finalisation logicielle
 
 Après l'audit ci-dessous, le raccordement web CLIP/RRF/reranker/contexte VLM et

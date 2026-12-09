@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     embedding_dimension: int = Field(default=1024, ge=1)
     embedding_revision: str = "5617a9f61b028005a4858fdac845db406aefb181"
     qdrant_url: str = "http://127.0.0.1:6333"
+    qdrant_local_path: Path | None = None
     qdrant_collection: str = "maintidoc_text_v1"
     postgres_dsn: SecretStr = SecretStr("")
     minio_endpoint: str = "127.0.0.1:9000"

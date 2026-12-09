@@ -21,6 +21,18 @@ def extract_pdf(content: bytes, settings: Settings) -> tuple[list[PageText], lis
                 raise MaintiDocError("Nombre de pages nul ou supérieur à la limite.")
             for number, page in enumerate(pdf, 1):
                 text = page.get_text("text", sort=True).strip()
+                try:
+                    discovered = page.find_tables()
+                    tables = list(getattr(discovered, "tables", []) or [])
+                    rendered = []
+                    for table in tables:
+                        markdown = (table.to_markdown() or "").strip()
+                        if markdown:
+                            rendered.append(markdown)
+                    if rendered:
+                        text = "\n\n".join([part for part in [text, *rendered] if part]).strip()
+                except (AttributeError, RuntimeError, ValueError):
+                    pass
                 extraction = "text"
                 if not text and settings.ocr_enabled:
                     try:

@@ -1,0 +1,3089 @@
+{
+  "files": [
+    {
+      "path": "artifacts/cleanup-before.json",
+      "bytes": 7284550,
+      "archive": "artifacts/cleanup-inventory-20261202.zip",
+      "reason": "inventaire intermediaire conserve sans perte"
+    },
+    {
+      "path": "artifacts/cleanup-classification.json",
+      "bytes": 16452610,
+      "archive": "artifacts/cleanup-inventory-20261202.zip",
+      "reason": "inventaire intermediaire conserve sans perte"
+    },
+    {
+      "path": "artifacts/cleanup-delete-plan.json",
+      "bytes": 28476,
+      "archive": "artifacts/cleanup-inventory-20261202.zip",
+      "reason": "inventaire intermediaire conserve sans perte"
+    },
+    {
+      "path": "artifacts/cleanup-links-before.json",
+      "bytes": 2,
+      "archive": "artifacts/cleanup-inventory-20261202.zip",
+      "reason": "inventaire intermediaire conserve sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_api_graph_mcp_approval_en0/e2e.db",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_api_graph_mcp_approval_en0/users.json",
+      "bytes": 294,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_authentication_required0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_chunk_overlap_and_metadat0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_citation_matches_original0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_clarification_skips_model0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_client_cannot_supply_grou0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_complete_cache_with_low_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_empty_collection_skips_mo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_fabricated_citations_reje0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_fabricated_citations_reje1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_fabricated_citations_reje2/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_fabricated_quote_rejected0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_hybrid_select_prefers_lex0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_ingestion_acl_test_pompes0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_ingestion_acl_test_pompes1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_ingestion_acl_test_reader0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_invalid_metadata_and_pdf0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_light_tokenizer_uses_corr0/tokenizer.json",
+      "bytes": 349,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_missing_bge_never_downloa0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_no_evidence_and_no_free_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_partial_cache_is_not_read0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_partial_cache_is_not_read0/data/cache/config.json",
+      "bytes": 2,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_qdrant_acl_sources_and_de0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_qdrant_acl_sources_and_de0/data/raw/uploads/0211a41c7ac687b3072ce1e9709979785414eab15926608359d9fccac111a593.pdf",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_recover_after_ticket_comm0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_revoked_groups_cannot_rea0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_source_path_traversal_rej0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_tampered_source_refused0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_tampered_source_refused0/data/raw/uploads/7687e99499fef298840fd8292172d2cc8b705bb3ad092a19438ba7e0cf4b36b1.pdf",
+      "bytes": 8,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_unavailable_index_is_repo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-baseline/test_worker_stops_its_process_0/artifacts/memory-models.jsonl",
+      "bytes": 78,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_api_graph_mcp_approval_en0/e2e.db",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_api_graph_mcp_approval_en0/users.json",
+      "bytes": 294,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_authentication_required0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_chunk_overlap_and_metadat0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_citation_matches_original0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_clarification_skips_model0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_client_cannot_supply_grou0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_complete_cache_with_low_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_empty_collection_skips_mo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_fabricated_citations_reje0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_fabricated_citations_reje1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_fabricated_citations_reje2/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_fabricated_quote_rejected0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_hybrid_select_prefers_lex0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_ingestion_acl_test_pompes0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_ingestion_acl_test_pompes1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_ingestion_acl_test_reader0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_invalid_metadata_and_pdf0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_light_tokenizer_uses_corr0/tokenizer.json",
+      "bytes": 349,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_missing_bge_never_downloa0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_no_evidence_and_no_free_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_partial_cache_is_not_read0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_partial_cache_is_not_read0/data/cache/config.json",
+      "bytes": 2,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_persistent_local_qdrant_a0/text/.lock",
+      "bytes": 13,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_persistent_local_qdrant_a0/text/meta.json",
+      "bytes": 582,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_persistent_local_qdrant_a0/text/collection/actual_test/storage.sqlite",
+      "bytes": 12288,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_persistent_local_qdrant_a0/visual/.lock",
+      "bytes": 13,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_persistent_local_qdrant_a0/visual/meta.json",
+      "bytes": 34,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_prepare_pdf_offline_and_a0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_prepare_pdf_offline_and_a0/objects/dc192e0cb3a4d537cfebac04d9c67c9aee8e4c742c2fbbeb5dae92ae691638c1",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_qdrant_acl_sources_and_de0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_qdrant_acl_sources_and_de0/data/raw/uploads/9db708615cb6ec3d372b0e06b82ca5e730ed40d9bb519e4c376da4ad9ab8e21f.pdf",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_recover_after_ticket_comm0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_revoked_groups_cannot_rea0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_source_path_traversal_rej0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_tampered_source_refused0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_tampered_source_refused0/data/raw/uploads/411d937bd09c049ac5d5f60024851eb0e11982513135dd41d2dbd406df5bcfcb.pdf",
+      "bytes": 8,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_unavailable_index_is_repo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-commit-ready/test_worker_stops_its_process_0/artifacts/memory-models.jsonl",
+      "bytes": 78,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_api_graph_mcp_approval_en0/e2e.db",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_api_graph_mcp_approval_en0/users.json",
+      "bytes": 294,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_authentication_required0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_chunk_overlap_and_metadat0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_citation_matches_original0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_clarification_skips_model0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_client_cannot_supply_grou0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_complete_cache_with_low_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_empty_collection_skips_mo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_fabricated_citations_reje0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_fabricated_citations_reje1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_fabricated_citations_reje2/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_fabricated_quote_rejected0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_hybrid_select_prefers_lex0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_ingestion_acl_test_pompes0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_ingestion_acl_test_pompes1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_ingestion_acl_test_reader0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_invalid_metadata_and_pdf0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_light_tokenizer_uses_corr0/tokenizer.json",
+      "bytes": 349,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_missing_bge_never_downloa0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_no_evidence_and_no_free_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_partial_cache_is_not_read0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_partial_cache_is_not_read0/data/cache/config.json",
+      "bytes": 2,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_prepare_pdf_offline_and_a0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_prepare_pdf_offline_and_a0/objects/d58c0de3a053c306c46d606c662873fdadf54f4ae0ca70e4c79dc56a04bb9540",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_qdrant_acl_sources_and_de0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_qdrant_acl_sources_and_de0/data/raw/uploads/b3910697fcba2874624b8706b0693da28fbb239ce536d501b831005aed8f922f.pdf",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_recover_after_ticket_comm0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_revoked_groups_cannot_rea0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_source_path_traversal_rej0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_tampered_source_refused0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_tampered_source_refused0/data/raw/uploads/bed580724ebf2d93861ab1c0a91806610dde6efeaca85e5b1c581f35b3664c45.pdf",
+      "bytes": 8,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_unavailable_index_is_repo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-final/test_worker_stops_its_process_0/artifacts/memory-models.jsonl",
+      "bytes": 77,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-local-qdrant/test_persistent_local_qdrant_a0/text/.lock",
+      "bytes": 13,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-local-qdrant/test_persistent_local_qdrant_a0/text/meta.json",
+      "bytes": 582,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-local-qdrant/test_persistent_local_qdrant_a0/text/collection/actual_test/storage.sqlite",
+      "bytes": 12288,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-local-qdrant/test_persistent_local_qdrant_a0/visual/.lock",
+      "bytes": 13,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-local-qdrant/test_persistent_local_qdrant_a0/visual/meta.json",
+      "bytes": 34,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-local-qdrant/test_prepare_pdf_offline_and_a0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-local-qdrant/test_prepare_pdf_offline_and_a0/objects/3766a434098e6711a2bb55d4108c5b0ec573115f877dc8cb40c82408e680f2ca",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_api_graph_mcp_approval_en0/e2e.db",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_api_graph_mcp_approval_en0/users.json",
+      "bytes": 294,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_authentication_required0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_chunk_overlap_and_metadat0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_citation_matches_original0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_clarification_skips_model0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_client_cannot_supply_grou0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_complete_cache_with_low_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_empty_collection_skips_mo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_fabricated_citations_reje0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_fabricated_citations_reje1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_fabricated_citations_reje2/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_fabricated_quote_rejected0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_hybrid_select_prefers_lex0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_ingestion_acl_test_pompes0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_ingestion_acl_test_pompes1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_ingestion_acl_test_reader0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_invalid_metadata_and_pdf0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_light_tokenizer_uses_corr0/tokenizer.json",
+      "bytes": 349,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_missing_bge_never_downloa0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_no_evidence_and_no_free_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_partial_cache_is_not_read0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_partial_cache_is_not_read0/data/cache/config.json",
+      "bytes": 2,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_persistent_local_qdrant_a0/text/.lock",
+      "bytes": 13,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_persistent_local_qdrant_a0/text/meta.json",
+      "bytes": 582,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_persistent_local_qdrant_a0/text/collection/actual_test/storage.sqlite",
+      "bytes": 12288,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_persistent_local_qdrant_a0/visual/.lock",
+      "bytes": 13,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_persistent_local_qdrant_a0/visual/meta.json",
+      "bytes": 34,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_prepare_pdf_offline_and_a0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_prepare_pdf_offline_and_a0/objects/1595354e93d086e9485093633bf03f8661aeac8a42ae10c72d938f61fad0671e",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_qdrant_acl_sources_and_de0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_qdrant_acl_sources_and_de0/data/raw/uploads/7e30164b579f5efe5695c17d1bf10bb0b65ee71568cfaf8a98cedf3fd9a0e2f2.pdf",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_recover_after_ticket_comm0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_revoked_groups_cannot_rea0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_source_path_traversal_rej0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_tampered_source_refused0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_tampered_source_refused0/data/raw/uploads/2a133ecb780762624311240d0ae3dcc3d1afcace751e1b2d2e89eee33dda7bba.pdf",
+      "bytes": 8,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_unavailable_index_is_repo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-release/test_worker_stops_its_process_0/artifacts/memory-models.jsonl",
+      "bytes": 77,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-ui/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-ui/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-ui/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-ui/test_prepare_pdf_offline_and_a0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/audit-20261202-ui/test_prepare_pdf_offline_and_a0/objects/5553db99b35f91846829a70a6656031ae644f86ff1b35599953633f787358a90",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_api_graph_mcp_approval_en0/e2e.db",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_api_graph_mcp_approval_en0/users.json",
+      "bytes": 294,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_authentication_required0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_chunk_overlap_and_metadat0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_citation_matches_original0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_clarification_skips_model0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_client_cannot_supply_grou0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_complete_cache_with_low_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_empty_collection_skips_mo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_fabricated_citations_reje0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_fabricated_citations_reje1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_fabricated_citations_reje2/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_fabricated_quote_rejected0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_ingestion_acl_test_pompes0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_ingestion_acl_test_pompes1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_ingestion_acl_test_reader0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_invalid_metadata_and_pdf0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_light_tokenizer_uses_corr0/tokenizer.json",
+      "bytes": 349,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_missing_bge_never_downloa0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_no_evidence_and_no_free_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_partial_cache_is_not_read0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_partial_cache_is_not_read0/data/cache/config.json",
+      "bytes": 2,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_qdrant_acl_sources_and_de0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_qdrant_acl_sources_and_de0/data/raw/uploads/e1a41380338a00e9b26983fa3baa6a55f7b334ce41ab3075d413285d48b1425c.pdf",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_recover_after_ticket_comm0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_revoked_groups_cannot_rea0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_source_path_traversal_rej0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_tampered_source_refused0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_tampered_source_refused0/data/raw/uploads/1384aac02a78a679e78049f523d89a0db5f0e0a477eb03f86db04dee5352231f.pdf",
+      "bytes": 8,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_unavailable_index_is_repo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-20261123/test_worker_stops_its_process_0/artifacts/memory-models.jsonl",
+      "bytes": 78,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_api_graph_mcp_approval_en0/e2e.db",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_api_graph_mcp_approval_en0/users.json",
+      "bytes": 294,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_authentication_required0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_chunk_overlap_and_metadat0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_citation_matches_original0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_clarification_skips_model0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_client_cannot_supply_grou0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_complete_cache_with_low_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_empty_collection_skips_mo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_fabricated_citations_reje0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_fabricated_citations_reje1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_fabricated_citations_reje2/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_fabricated_quote_rejected0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_ingestion_acl_test_pompes0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_ingestion_acl_test_pompes1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_ingestion_acl_test_reader0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_invalid_metadata_and_pdf0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_light_tokenizer_uses_corr0/tokenizer.json",
+      "bytes": 349,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_missing_bge_never_downloa0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_no_evidence_and_no_free_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_partial_cache_is_not_read0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_partial_cache_is_not_read0/data/cache/config.json",
+      "bytes": 2,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_qdrant_acl_sources_and_de0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_qdrant_acl_sources_and_de0/data/raw/uploads/be28f1c23a7242cf8f3ddd414dac9d6650c09b56814fec0ff50be53b3769173a.pdf",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_recover_after_ticket_comm0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_revoked_groups_cannot_rea0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_source_path_traversal_rej0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_tampered_source_refused0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_tampered_source_refused0/data/raw/uploads/5761eef9a18e519433c4c398ccabfdb8bfd93e0e20e0c3b4e2e9538a70ffd306.pdf",
+      "bytes": 8,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_unavailable_index_is_repo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-full-final-20261123/test_worker_stops_its_process_0/artifacts/memory-models.jsonl",
+      "bytes": 78,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-mcp-fixed/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-mcp-fixed/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_api_graph_mcp_approval_en0/e2e.db",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_api_graph_mcp_approval_en0/users.json",
+      "bytes": 294,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_authentication_required0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_chunk_overlap_and_metadat0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_citation_matches_original0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_clarification_skips_model0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_client_cannot_supply_grou0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_complete_cache_with_low_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_empty_collection_skips_mo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_fabricated_citations_reje0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_fabricated_citations_reje1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_fabricated_citations_reje2/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_fabricated_quote_rejected0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_ingestion_acl_test_pompes0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_ingestion_acl_test_pompes1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_ingestion_acl_test_reader0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_invalid_metadata_and_pdf0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_light_tokenizer_uses_corr0/tokenizer.json",
+      "bytes": 349,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_missing_bge_never_downloa0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_no_evidence_and_no_free_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_partial_cache_is_not_read0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_partial_cache_is_not_read0/data/cache/config.json",
+      "bytes": 2,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_qdrant_acl_sources_and_de0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_qdrant_acl_sources_and_de0/data/raw/uploads/65e6c6677af8423ee32f29a6055f3a3d902435d5f10b158a571fe8b2ea70dac9.pdf",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_recover_after_ticket_comm0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_revoked_groups_cannot_rea0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_source_path_traversal_rej0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_tampered_source_refused0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_tampered_source_refused0/data/raw/uploads/de854603adc2fef3fbe64e4472fb018b0da16b6c6a61d39d54a6bdb91e8461e5.pdf",
+      "bytes": 8,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_unavailable_index_is_repo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-release-20261123/test_worker_stops_its_process_0/artifacts/memory-models.jsonl",
+      "bytes": 78,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-corrected/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-initial/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_api_graph_mcp_approval_en0/e2e.db",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_api_graph_mcp_approval_en0/users.json",
+      "bytes": 294,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-ready/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_api_graph_mcp_approval_en0/e2e.db",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_api_graph_mcp_approval_en0/users.json",
+      "bytes": 294,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/test-v3-v4-web/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_api_graph_mcp_approval_en0/e2e.db",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_api_graph_mcp_approval_en0/users.json",
+      "bytes": 294,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_api_unauthenticated_and_h0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_approval_restart_idempote0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_authentication_required0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_cancel_and_digest_guard0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_catalog_acl_and_object_in0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_catalog_acl_and_object_in0/objects/06cda9e75e781cb6e989779d270fa47db55f3abbdbdcdbeaff5510d6a630c01c",
+      "bytes": 7,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_chunk_overlap_and_metadat0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_citation_matches_original0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_clarification_skips_model0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_client_cannot_supply_grou0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_complete_cache_with_low_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_concurrent_creation_one_t0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_create_refuses_attacks_ca0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_create_refuses_attacks_di0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_create_refuses_attacks_di1/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_create_refuses_attacks_di2/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_create_refuses_attacks_ex0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_create_refuses_attacks_mi0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_create_refuses_attacks_re0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_create_refuses_attacks_wr0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_cross_user_read_refused0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_empty_collection_skips_mo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_fabricated_citations_reje0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_fabricated_citations_reje1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_fabricated_citations_reje2/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_fabricated_quote_rejected0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_hybrid_select_prefers_lex0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_ingestion_acl_test_pompes0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_ingestion_acl_test_pompes1/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_ingestion_acl_test_reader0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_injected_question_never_c0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_invalid_metadata_and_pdf0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_light_tokenizer_uses_corr0/tokenizer.json",
+      "bytes": 349,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_missing_bge_never_downloa0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_no_evidence_and_no_free_m0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_partial_cache_is_not_read0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_partial_cache_is_not_read0/data/cache/config.json",
+      "bytes": 2,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_persistent_local_qdrant_a0/text/.lock",
+      "bytes": 13,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_persistent_local_qdrant_a0/text/meta.json",
+      "bytes": 582,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_persistent_local_qdrant_a0/text/collection/actual_test/storage.sqlite",
+      "bytes": 12288,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_persistent_local_qdrant_a0/visual/.lock",
+      "bytes": 13,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_persistent_local_qdrant_a0/visual/meta.json",
+      "bytes": 34,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_prepare_pdf_offline_and_a0/db.sqlite",
+      "bytes": 61440,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_prepare_pdf_offline_and_a0/objects/4940a11f92a2b57262662771daf74baf2a864d91216e9c483df28cee53fce6a8",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_qdrant_acl_sources_and_de0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_qdrant_acl_sources_and_de0/data/raw/uploads/d5c2f71096cb0c63274909760d9aa7b3aecb694591e4a4ea2f0bd8f0bb5ce004.pdf",
+      "bytes": 1292,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_real_stdio_mcp0/mcp.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_real_stdio_mcp0/users.json",
+      "bytes": 284,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_recover_after_ticket_comm0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_revoked_groups_cannot_rea0/maintenance.db",
+      "bytes": 53248,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_source_path_traversal_rej0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_tampered_source_refused0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_tampered_source_refused0/data/raw/uploads/bb1bb85277fccf5158fd2aedbb2a84b54c9fb34f5711a339cc89922b823430ce.pdf",
+      "bytes": 8,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_unavailable_index_is_repo0/users.json",
+      "bytes": 511,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    },
+    {
+      "path": "artifacts/uiux-final-tests/test_worker_stops_its_process_0/artifacts/memory-models.jsonl",
+      "bytes": 78,
+      "archive": "artifacts/cleanup-test-fixtures-20261203.zip",
+      "reason": "fixture temporaire pytest conservee sans perte"
+    }
+  ],
+  "working_files_regrouped": 514
+}

@@ -1,0 +1,163 @@
+{
+  "profiles": [
+    "application.txt",
+    "base.txt",
+    "demo.txt",
+    "dev.txt",
+    "phase1.txt",
+    "phase2.txt",
+    "phase3.txt",
+    "phase4.txt",
+    "reranker.txt",
+    "ui-visual.txt"
+  ],
+  "checks": [
+    {
+      "package": "fastapi",
+      "installed": "0.163.1",
+      "matches": true
+    },
+    {
+      "package": "uvicorn",
+      "installed": "0.54.0",
+      "matches": true
+    },
+    {
+      "package": "streamlit",
+      "installed": "1.67.0",
+      "matches": true
+    },
+    {
+      "package": "PyMuPDF",
+      "installed": "1.27.2",
+      "matches": true
+    },
+    {
+      "package": "qdrant-client",
+      "installed": "1.20.0",
+      "matches": true
+    },
+    {
+      "package": "langchain",
+      "installed": "1.5.0",
+      "matches": true
+    },
+    {
+      "package": "langchain-text-splitters",
+      "installed": "1.1.3",
+      "matches": true
+    },
+    {
+      "package": "langchain-huggingface",
+      "installed": "1.2.3",
+      "matches": true
+    },
+    {
+      "package": "langchain-qdrant",
+      "installed": "1.1.0",
+      "matches": true
+    },
+    {
+      "package": "langchain-ollama",
+      "installed": "1.1.0",
+      "matches": true
+    },
+    {
+      "package": "sentence-transformers",
+      "installed": "6.3.0",
+      "matches": true
+    },
+    {
+      "package": "transformers",
+      "installed": "5.23.0",
+      "matches": true
+    },
+    {
+      "package": "torch",
+      "installed": "2.15.0",
+      "matches": true
+    },
+    {
+      "package": "python-multipart",
+      "installed": "0.0.34",
+      "matches": true
+    },
+    {
+      "package": "pillow",
+      "installed": "13.0.0",
+      "matches": true
+    },
+    {
+      "package": "mlflow-skinny",
+      "installed": "3.18.0",
+      "matches": true
+    },
+    {
+      "package": "SQLAlchemy",
+      "installed": "2.1.9",
+      "matches": true
+    },
+    {
+      "package": "alembic",
+      "installed": "1.20.1",
+      "matches": true
+    },
+    {
+      "package": "langgraph",
+      "installed": "1.2.22",
+      "matches": true
+    },
+    {
+      "package": "mcp",
+      "installed": "2.3.0",
+      "matches": true
+    },
+    {
+      "package": "SQLAlchemy",
+      "installed": "2.1.9",
+      "matches": true
+    },
+    {
+      "package": "psycopg",
+      "installed": "3.3.9",
+      "matches": true
+    },
+    {
+      "package": "minio",
+      "installed": "7.2.20",
+      "matches": true
+    },
+    {
+      "package": "pytest",
+      "installed": "9.2.0",
+      "matches": true
+    },
+    {
+      "package": "ruff",
+      "installed": "0.17.5",
+      "matches": true
+    },
+    {
+      "package": "playwright",
+      "installed": "1.65.3",
+      "matches": true
+    },
+    {
+      "package": "reportlab",
+      "installed": "5.1.0",
+      "matches": true
+    },
+    {
+      "package": "pydantic-settings",
+      "installed": "2.16.3",
+      "matches": true
+    },
+    {
+      "package": "httpx",
+      "installed": "0.28.1",
+      "matches": true
+    }
+  ],
+  "all_installed_versions_match": true,
+  "installed_or_removed_packages": false
+}

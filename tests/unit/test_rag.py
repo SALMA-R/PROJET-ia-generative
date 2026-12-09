@@ -3,7 +3,7 @@ import json
 import pytest
 
 from maintidoc.core.errors import Unavailable
-from maintidoc.generation.rag import grounded_answer
+from maintidoc.generation.rag import grounded_answer, hybrid_select, lexical_overlap
 from maintidoc.ingestion.chunking import chunk_pages
 from maintidoc.ingestion.models import PageText, SearchHit
 from maintidoc.retrieval.embeddings import BGEEmbeddings
@@ -81,3 +81,19 @@ def test_missing_bge_never_downloads(services):
     services.settings.embedding_cache = services.settings.data_dir / "absent"
     with pytest.raises(Unavailable, match="cache"):
         BGEEmbeddings(services.settings).encode(["question"])
+
+
+def test_hybrid_select_prefers_lexical_overlap(hit, metadata, services):
+    other = chunk_pages(
+        [PageText(page=2, text="Texte sans rapport avec la question posée.")],
+        metadata,
+        "c" * 64,
+        "d" * 64,
+        services.embeddings.tokenizer,
+    )[0]
+    weak = SearchHit(chunk=other, score=0.99)
+    strong = SearchHit(chunk=hit.chunk, score=0.51)
+    selected = hybrid_select("pression nominale pompe", [weak, strong], 1)
+    assert selected[0].chunk.passage_id == hit.chunk.passage_id
+    assert lexical_overlap("pression nominale pompe", hit.chunk.text) > 0
+    assert hybrid_select("pression", [], 4) == []

@@ -1,5 +1,6 @@
 """Scénario réel HTTP après préparation des services et poids, sans simulation."""
 
+import argparse
 import json
 import time
 from pathlib import Path
@@ -12,17 +13,20 @@ from maintidoc.core.settings import Settings
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--api", default="http://127.0.0.1:8000")
+    args = parser.parse_args()
     require_model_memory(Settings().model_min_free_gib)
     credentials = json.loads(Path("artifacts/demo-credentials.json").read_text(encoding="utf-8"))
     manifest = json.loads(Path("data/raw/demo/manifest.json").read_text(encoding="utf-8"))
-    with httpx.Client(base_url="http://127.0.0.1:8000", timeout=600, trust_env=False) as client:
+    with httpx.Client(base_url=args.api, timeout=600, trust_env=False) as client:
         for attempt in range(30):
             try:
                 health = client.get("/health")
                 break
             except httpx.ConnectError:
                 if attempt == 29:
-                    raise SystemExit("FastAPI indisponible sur 127.0.0.1:8000.") from None
+                    raise SystemExit("FastAPI indisponible à l'adresse demandée.") from None
                 time.sleep(0.5)
         health.raise_for_status()
         if health.json()["status"] != "ok":

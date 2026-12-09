@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-03",
+  "scope": "inventaire du workspace apres preparation des preuves et de l index, avant commit final ; liens de repertoires non suivis",
+  "before": {
+    "files_all": 56897,
+    "files_excluding_git_metadata": 56419,
+    "logical_bytes_all": 4621993362,
+    "logical_bytes_excluding_git_metadata": 4619051811,
+    "by_root": {
+      ".dockerignore": 1,
+      ".env": 1,
+      ".env.example": 1,
+      ".gitignore": 1,
+      "pyproject.toml": 1,
+      "README.md": 1,
+      ".git": 444,
+      ".github": 1,
+      ".pytest_cache": 5,
+      ".ruff_cache": 28,
+      ".streamlit": 1,
+      ".venv": 55114,
+      ".vscode": 1,
+      "artifacts": 705,
+      "configs": 6,
+      "data": 34,
+      "docs": 134,
+      "evaluation": 2,
+      "infra": 4,
+      "logs": 52,
+      "models": 66,
+      "notebooks": 2,
+      "PROJET ia generative": 35,
+      "requirements": 15,
+      "scripts": 23,
+      "src": 155,
+      "tests": 64
+    }
+  },
+  "after": {
+    "files_all": 56299,
+    "files_excluding_git_metadata": 55786,
+    "logical_bytes_all": 4609630754,
+    "logical_bytes_excluding_git_metadata": 4606622795,
+    "by_root": {
+      ".dockerignore": 1,
+      ".env": 1,
+      ".env.example": 1,
+      ".gitignore": 1,
+      "pyproject.toml": 1,
+      "README.md": 1,
+      ".git": 479,
+      ".github": 1,
+      ".streamlit": 1,
+      ".venv": 55114,
+      ".vscode": 1,
+      "artifacts": 180,
+      "configs": 6,
+      "data": 34,
+      "docs": 150,
+      "evaluation": 2,
+      "infra": 4,
+      "logs": 59,
+      "models": 66,
+      "notebooks": 2,
+      "PROJET ia generative": 35,
+      "requirements": 16,
+      "scripts": 23,
+      "src": 86,
+      "tests": 34
+    }
+  },
+  "protected_paths": {
+    ".venv/": {
+      "before": 55114,
+      "after": 55114,
+      "missing": []
+    },
+    "models/": {
+      "before": 66,
+      "after": 66,
+      "missing": []
+    },
+    "data/raw/demo/": {
+      "before": 3,
+      "after": 3,
+      "missing": []
+    },
+    "PROJET ia generative/": {
+      "before": 35,
+      "after": 35,
+      "missing": []
+    }
+  },
+  "inventory_errors": [],
+  "permanent_deleted_files": 159,
+  "permanent_deleted_logical_bytes": 2053842,
+  "working_files_losslessly_archived": 514,
+  "notes": [
+    "La taille logique inclut les fichiers de preuve et archives crees pendant le nettoyage.",
+    "La variation de taille logique ne constitue pas une mesure de liberation physique NTFS.",
+    "Les metadonnees Git evolueront lors du commit."
+  ]
+}

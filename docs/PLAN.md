@@ -1,4 +1,6 @@
-# Plan pédagogique — MaintiDoc
+﻿# Plan pédagogique — MaintiDoc
+
+**État courant au 23 novembre 2026 :** phases 3 et 4 développées. Voir [les livrables](LIVRABLES_COMPLETS.md), [V3](RAPPORT_VALIDATION_V3.md) et [V4](RAPPORT_VALIDATION_V4.md). Suite globale : 181 réussites, 7 ignorés. Les descriptions ci-dessous conservent l’historique.
 
 **Mise à jour V1 :** phase 1 implémentée ; les six livrables sont sous `docs/phases/`.
 La démonstration légère a réussi le 17 novembre ; les réserves restent détaillées

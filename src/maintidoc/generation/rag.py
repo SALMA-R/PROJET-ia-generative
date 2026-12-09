@@ -106,6 +106,45 @@ def grounded_answer(
     return Answer(status="answered", mode="extractive", answer=answer, sources=sources)
 
 
+def lexical_overlap(question: str, text: str) -> float:
+    query_terms = {token.lower() for token in re.findall(r"\w{3,}", question, flags=re.UNICODE)}
+    if not query_terms:
+        return 0.0
+    document_terms = {token.lower() for token in re.findall(r"\w{3,}", text, flags=re.UNICODE)}
+    return len(query_terms & document_terms) / len(query_terms)
+
+
+def hybrid_select(question: str, hits: list[SearchHit], limit: int) -> list[SearchHit]:
+    """Fusion dense + lexicale (RRF) sans modèle supplémentaire."""
+    if not hits or limit < 1:
+        return []
+    lexical = sorted(
+        hits,
+        key=lambda hit: (
+            -lexical_overlap(question, hit.chunk.text),
+            -hit.score,
+            hit.chunk.passage_id,
+        ),
+    )
+    fused: dict[str, float] = {}
+    by_id: dict[str, SearchHit] = {}
+    constant = 60
+    for rank, hit in enumerate(hits, 1):
+        by_id[hit.chunk.passage_id] = hit
+        fused[hit.chunk.passage_id] = fused.get(hit.chunk.passage_id, 0.0) + 1 / (constant + rank)
+    for rank, hit in enumerate(lexical, 1):
+        fused[hit.chunk.passage_id] = fused.get(hit.chunk.passage_id, 0.0) + 1 / (constant + rank)
+    return sorted(
+        by_id.values(),
+        key=lambda hit: (
+            -fused[hit.chunk.passage_id],
+            -lexical_overlap(question, hit.chunk.text),
+            -hit.score,
+            hit.chunk.passage_id,
+        ),
+    )[:limit]
+
+
 class RAGChain:
     def __init__(self, index, embeddings, generator, settings):
         self.index, self.embeddings = index, embeddings
@@ -121,11 +160,16 @@ class RAGChain:
                     vector = self.embeddings.encode_query(request["question"])
                 else:
                     vector = self.embeddings.encode([request["question"]])[0]
-                hits = self.index.search(
-                    vector,
-                    request["groups"],
-                    self.settings.retrieval_k,
-                    self.settings.retrieval_min_score,
+                limit = self.settings.retrieval_k
+                hits = hybrid_select(
+                    request["question"],
+                    self.index.search(
+                        vector,
+                        request["groups"],
+                        min(limit * 2, 8),
+                        self.settings.retrieval_min_score,
+                    ),
+                    limit,
                 )
         finally:
             # Le LLM est chargé après déchargement de BGE-M3.

@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-23",
+  "scope": "application_software_real_mcp_no_ai_models",
+  "pytest": {
+    "main_passed": 181,
+    "main_skipped": 7,
+    "failed": 0,
+    "errors": 0,
+    "subtests_passed": 10,
+    "xml_suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "7",
+        "tests": "198",
+        "time": "56.492",
+        "timestamp": "2026-11-23T21:21:01.631494+00:00",
+        "hostname": "DESKTOP-MJBHUJM"
+      }
+    ],
+    "junit": "artifacts/tests-release-20261123.xml",
+    "log": "artifacts/tests-release-20261123.log"
+  },
+  "ruff": {
+    "check_exit": 0,
+    "format_check_exit": 0
+  },
+  "pip_check_exit": 0,
+  "compose_config_exit": 0,
+  "python_ast": {
+    "files": 116,
+    "errors": []
+  },
+  "protected_v1": {
+    "checked": 30,
+    "changed": []
+  },
+  "packages": {
+    "previous_version_changes": {},
+    "added": {
+      "argon2-cffi": "25.1.0",
+      "argon2-cffi-bindings": "26.2.0",
+      "mcp": "2.3.0",
+      "mcp-types": "2.3.0",
+      "minio": "7.2.20",
+      "pip": "26.2.1",
+      "psycopg": "3.3.9",
+      "psycopg-binary": "3.3.9",
+      "pycryptodome": "4.5.0",
+      "pyjwt": "2.15.1",
+      "pywin32": "312",
+      "sse-starlette": "3.7.0"
+    }
+  },
+  "known_private_token_scan": {
+    "public_files_checked": 236,
+    "leaking_files": [],
+    "scope": "known_local_demo_tokens_only_not_a_general_secret_audit"
+  },
+  "markdown_missing_links": [],
+  "smoke_agent_live": {
+    "history": "passed",
+    "workflow": "cancelled",
+    "ai_inference": "not_executed"
+  },
+  "models_downloaded": false,
+  "training_executed": false,
+  "docker_started": false,
+  "real_ai_quality_evaluation": "not_executed",
+  "external_telegram": "not_configured",
+  "services_proof": "application-services-final-20261123.json",
+  "powershell_parse_errors": 0,
+  "ci_execution": "not_run",
+  "last_fix": "draft_status_synchronised_with_sql_and_full_suite_retested",
+  "final_http": {
+    "api": 200,
+    "streamlit": 200,
+    "streamlit_root": 200
+  }
+}

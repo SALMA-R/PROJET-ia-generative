@@ -1,0 +1,31 @@
+{
+  "ram_free_gib": 2.3657150268554688,
+  "minimum_model_gib": 2.2,
+  "rag_inference_allowed_now": true,
+  "no_models_loaded_by_check": true,
+  "maintenance": {
+    "http": 200,
+    "mode": "local"
+  },
+  "infrastructure": {
+    "http": 200,
+    "states": {
+      "qdrant": "ok",
+      "ollama": "ok",
+      "database": "ok"
+    }
+  },
+  "documents": {
+    "http": 200,
+    "authorized_documents": 1
+  },
+  "history": {
+    "http": 200,
+    "synthetic": true
+  },
+  "tickets": {
+    "http": 200,
+    "count": 3
+  },
+  "ollama_loaded_models": 0
+}

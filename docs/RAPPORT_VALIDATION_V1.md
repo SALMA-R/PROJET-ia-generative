@@ -1,5 +1,7 @@
 # MaintiDoc — Rapport de validation V1
 
+Complément du 23 novembre : V1 incluse dans la régression réussie (181 réussites, 7 ignorés). Aucune inférence relancée. Ingestion et smoke acceptent --api, sans changer leur adresse par défaut. Les preuves réelles datées ci-dessous restent la référence.
+
 Mise à jour : **19 novembre 2026**. Périmètre : phase 1 uniquement.
 
 ## Décision de clôture avec les preuves acquises

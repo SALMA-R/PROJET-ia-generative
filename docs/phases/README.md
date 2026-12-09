@@ -1,4 +1,4 @@
-# Suivi pédagogique
+﻿# Suivi pédagogique
 
 Les quatre phases et leurs critères sont définis dans `../PLAN.md`.
 Les six livrables L1.1 à L1.6 documentent la phase 1 implémentée. `DEMO_V1.md`

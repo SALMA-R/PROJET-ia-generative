@@ -1,0 +1,615 @@
+{
+  "browser": "Microsoft Edge headless",
+  "completed": true,
+  "checks": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "css_zoom": 1,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "css_zoom": 1,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "css_zoom": 1.25,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "css_zoom": 1.25,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "css_zoom": 1.5,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "css_zoom": 1.5,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "css_zoom": 1,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "css_zoom": 1,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "css_zoom": 1.25,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "css_zoom": 1.25,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "css_zoom": 1.5,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "css_zoom": 1.5,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "css_zoom": 1,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "css_zoom": 1,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "css_zoom": 1.25,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "css_zoom": 1.25,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "css_zoom": 1.5,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "css_zoom": 1.5,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "css_zoom": 1,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "css_zoom": 1,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "css_zoom": 1.25,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "css_zoom": 1.25,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "css_zoom": 1.5,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "css_zoom": 1.5,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "css_zoom": 1,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "css_zoom": 1,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "css_zoom": 1.25,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "css_zoom": 1.25,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "css_zoom": 1.5,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "css_zoom": 1.5,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "css_zoom": 1,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "css_zoom": 1,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "css_zoom": 1.25,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "css_zoom": 1.25,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "css_zoom": 1.5,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "css_zoom": 1.5,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "css_zoom": 1,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "css_zoom": 1,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "css_zoom": 1.25,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "css_zoom": 1.25,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "css_zoom": 1.5,
+      "connection_open": false,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "css_zoom": 1.5,
+      "connection_open": true,
+      "navigation_reachable": true,
+      "horizontal_overflow": false
+    }
+  ],
+  "page_checks": [
+    {
+      "page": "Tableau de bord",
+      "width": 1920,
+      "height": 1080,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Tableau de bord",
+      "width": 1536,
+      "height": 864,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Tableau de bord",
+      "width": 1366,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Tableau de bord",
+      "width": 1280,
+      "height": 720,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Tableau de bord",
+      "width": 1024,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Tableau de bord",
+      "width": 768,
+      "height": 900,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Tableau de bord",
+      "width": 390,
+      "height": 844,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Assistant IA",
+      "width": 1920,
+      "height": 1080,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Assistant IA",
+      "width": 1536,
+      "height": 864,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Assistant IA",
+      "width": 1366,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Assistant IA",
+      "width": 1280,
+      "height": 720,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Assistant IA",
+      "width": 1024,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Assistant IA",
+      "width": 768,
+      "height": 900,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Assistant IA",
+      "width": 390,
+      "height": 844,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Analyse multimodale",
+      "width": 1920,
+      "height": 1080,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Analyse multimodale",
+      "width": 1536,
+      "height": 864,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Analyse multimodale",
+      "width": 1366,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Analyse multimodale",
+      "width": 1280,
+      "height": 720,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Analyse multimodale",
+      "width": 1024,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Analyse multimodale",
+      "width": 768,
+      "height": 900,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Analyse multimodale",
+      "width": 390,
+      "height": 844,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Gestion documentaire",
+      "width": 1920,
+      "height": 1080,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Gestion documentaire",
+      "width": 1536,
+      "height": 864,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Gestion documentaire",
+      "width": 1366,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Gestion documentaire",
+      "width": 1280,
+      "height": 720,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Gestion documentaire",
+      "width": 1024,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Gestion documentaire",
+      "width": 768,
+      "height": 900,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Gestion documentaire",
+      "width": 390,
+      "height": 844,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Maintenance et tickets",
+      "width": 1920,
+      "height": 1080,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Maintenance et tickets",
+      "width": 1536,
+      "height": 864,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Maintenance et tickets",
+      "width": 1366,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Maintenance et tickets",
+      "width": 1280,
+      "height": 720,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Maintenance et tickets",
+      "width": 1024,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Maintenance et tickets",
+      "width": 768,
+      "height": 900,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Maintenance et tickets",
+      "width": 390,
+      "height": 844,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Paramètres",
+      "width": 1920,
+      "height": 1080,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Paramètres",
+      "width": 1536,
+      "height": 864,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Paramètres",
+      "width": 1366,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Paramètres",
+      "width": 1280,
+      "height": 720,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Paramètres",
+      "width": 1024,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Paramètres",
+      "width": 768,
+      "height": 900,
+      "horizontal_overflow": false
+    },
+    {
+      "page": "Paramètres",
+      "width": 390,
+      "height": 844,
+      "horizontal_overflow": false
+    }
+  ],
+  "screenshots": [
+    "page-0.png",
+    "page-1.png",
+    "page-2.png",
+    "page-3.png",
+    "page-4.png",
+    "page-5.png"
+  ],
+  "quick_buttons_y": [
+    624.734375,
+    624.734375,
+    624.734375
+  ],
+  "accounts": [
+    "technicien_pompes",
+    "responsable_compresseurs"
+  ],
+  "logout": true,
+  "zoom_scope": "Zoom simulé par viewport CSS effectif ; commande de zoom native non testée"
+}

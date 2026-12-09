@@ -9,7 +9,6 @@ from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import ValidationError
-from qdrant_client import QdrantClient
 
 from maintidoc.api.schemas import Answer, DocumentInfo, Health, IngestResponse, Question
 from maintidoc.core.errors import MaintiDocError, NotFound, Unavailable
@@ -18,6 +17,7 @@ from maintidoc.generation.ollama import OllamaEvidence, ollama_status
 from maintidoc.generation.rag import RAGChain
 from maintidoc.ingestion.models import DocumentMetadata
 from maintidoc.ingestion.service import ingest
+from maintidoc.retrieval.client import create_qdrant_client
 from maintidoc.retrieval.e5 import create_embeddings
 from maintidoc.retrieval.qdrant import TextIndex
 from maintidoc.security.auth import Principal, authenticate, require_ingestion
@@ -29,7 +29,7 @@ class Services:
     def __init__(self, settings: Settings):
         self.settings = settings
         self.index = TextIndex(
-            QdrantClient(url=settings.qdrant_url, timeout=10, check_compatibility=False),
+            create_qdrant_client(settings),
             settings.qdrant_collection,
             settings.embedding_dimension,
         )

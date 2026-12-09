@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-03",
+  "framework": "Streamlit AppTest",
+  "browser_visual_inspection": false,
+  "pages": [
+    {
+      "page": "Tableau de bord",
+      "rendered": true,
+      "http": "real_local_api"
+    },
+    {
+      "page": "Assistant IA",
+      "rendered": true,
+      "http": "real_local_api"
+    },
+    {
+      "page": "Analyse multimodale",
+      "rendered": true,
+      "http": "real_local_api"
+    },
+    {
+      "page": "Gestion documentaire",
+      "rendered": true,
+      "http": "real_local_api"
+    },
+    {
+      "page": "Maintenance et tickets",
+      "rendered": true,
+      "http": "real_local_api"
+    },
+    {
+      "page": "Paramètres",
+      "rendered": true,
+      "http": "real_local_api"
+    }
+  ],
+  "source_pdf": "passed",
+  "identity_isolation": "passed",
+  "new_ai_inference": false,
+  "process_returncode": 0
+}

@@ -1,0 +1,98 @@
+# Profils opt-in : aucun téléchargement/démarrage implicite pendant le développement.
+name: maintidoc-complete
+services:
+  postgres:
+    image: postgres:17.7-alpine
+    profiles: [data, app]
+    environment:
+      POSTGRES_DB: maintidoc
+      POSTGRES_USER: maintidoc
+      POSTGRES_PASSWORD: ${MAINTIDOC_DB_PASSWORD:?Définir MAINTIDOC_DB_PASSWORD}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    mem_limit: 512m
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U maintidoc -d maintidoc"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  minio:
+    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    profiles: [data, app]
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: ${MAINTIDOC_MINIO_USER:?Définir MAINTIDOC_MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MAINTIDOC_MINIO_PASSWORD:?Définir MAINTIDOC_MINIO_PASSWORD}
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes: ["objects:/data"]
+    mem_limit: 512m
+  qdrant:
+    image: qdrant/qdrant:v1.20.0@sha256:9bfc89f9914fc14876a88c05270685921a55b8877b254a98bcc1cc2f0a424cd2
+    profiles: [data, app]
+    ports: ["127.0.0.1:6333:6333"]
+    volumes: ["vectors:/qdrant/storage"]
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    mem_limit: 768m
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+    image: maintidoc-local:0.4.0
+    profiles: [app]
+    environment:
+      MAINTIDOC_PROFILE: light
+      MAINTIDOC_APP_DATABASE_URL: postgresql+psycopg://maintidoc:${MAINTIDOC_DB_PASSWORD}@postgres/maintidoc
+      MAINTIDOC_APP_OBJECT_BACKEND: minio
+      MAINTIDOC_APP_MINIO_ENDPOINT: minio:9000
+      MAINTIDOC_APP_MINIO_ACCESS_KEY: ${MAINTIDOC_MINIO_USER}
+      MAINTIDOC_APP_MINIO_SECRET_KEY: ${MAINTIDOC_MINIO_PASSWORD}
+      MAINTIDOC_QDRANT_URL: http://qdrant:6333
+      MAINTIDOC_OLLAMA_BASE_URL: http://host.docker.internal:11434
+      MAINTIDOC_VLM_ENABLED: "false"
+      MAINTIDOC_MM_CLIP_ENABLED: "false"
+      MAINTIDOC_MM_RERANKER_ENABLED: "false"
+    ports: ["127.0.0.1:8003:8003"]
+    volumes:
+      - ../../configs/demo-users.json:/app/configs/demo-users.json:ro
+      - ../../models:/app/models:ro
+      - application:/app/data
+      - experiments:/app/artifacts
+    depends_on:
+      postgres: {condition: service_healthy}
+      minio: {condition: service_started}
+      qdrant: {condition: service_started}
+    mem_limit: 4g
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/maintenance/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  ui:
+    image: maintidoc-local:0.4.0
+    profiles: [app]
+    command: python -m streamlit run src/maintidoc/ui/full_app.py --server.address 0.0.0.0 --server.port 8503 --server.headless true --browser.gatherUsageStats false
+    environment:
+      MAINTIDOC_APP_API_URL: http://api:8003
+    ports: ["127.0.0.1:8503:8503"]
+    depends_on:
+      api: {condition: service_healthy}
+    mem_limit: 512m
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8503/_stcore/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    profiles: [tracking]
+    command: python -m mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////app/artifacts/mlflow.db --default-artifact-root /app/artifacts/mlflow
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: ["experiments:/app/artifacts"]
+    mem_limit: 512m
+volumes:
+  postgres:
+  objects:
+  vectors:
+  application:
+  experiments:

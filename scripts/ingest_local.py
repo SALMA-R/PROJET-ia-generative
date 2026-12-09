@@ -15,6 +15,7 @@ def main():
     parser.add_argument("--family", required=True)
     parser.add_argument("--version", default="1.0")
     parser.add_argument("--synthetic", action="store_true")
+    parser.add_argument("--api", default="http://127.0.0.1:8000")
     args = parser.parse_args()
     path = args.pdf.resolve()
     if not path.is_relative_to(Path("data/raw").resolve()):
@@ -29,7 +30,7 @@ def main():
     token = getpass.getpass("Jeton d'ingestion : ")
     with path.open("rb") as handle, httpx.Client(timeout=300, trust_env=False) as client:
         response = client.post(
-            "http://127.0.0.1:8000/documents/ingest",
+            args.api.rstrip("/") + "/documents/ingest",
             headers={"Authorization": f"Bearer {token}"},
             data={"metadata": json.dumps(metadata)},
             files={"file": (path.name, handle, "application/pdf")},

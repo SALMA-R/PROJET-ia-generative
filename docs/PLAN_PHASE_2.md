@@ -1,5 +1,7 @@
 # Phase 2 — RAG multimodal et fine-tuning : plan et suivi
 
+**23 novembre 2026 :** V2 préservée dans l’application complète et le graphe. Suite globale : 181 réussites, 7 ignorés. Aucun modèle acquis ni entraînement lancé ; voir [les livrables](LIVRABLES_COMPLETS.md).
+
 **Reprise du 21 novembre pour finalisation :**
 [raccordement web et suivi MLflow](FINALISATION_PHASE_2.md) réalisés ;
 149 tests réussis, 5 ignorés, aucune régression V1 détectée. Le parcours complet

@@ -1,1 +1,1 @@
-"""Espace reserve : ui, a implementer dans sa phase pedagogique."""
+"""Interface utilisateur Streamlit de MaintiDoc."""
