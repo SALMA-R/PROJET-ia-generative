@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from hashlib import sha256
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Literal
 
 import httpx
 from pydantic import Field
@@ -23,6 +24,7 @@ _MODEL_LOCK = threading.Lock()
 
 class ClipOptions(Contract):
     enabled: bool = False
+    device: Literal["cpu", "cuda"] = "cpu"
     text_cache: Path = Path("models/clip-multilingual-text")
     image_cache: Path = Path("models/clip-b32-image")
     text_revision: str | None = Field(
@@ -118,14 +120,15 @@ class LocalClipEncoder:
         revision = space.text_revision if modality == "text" else space.image_revision
         with _MODEL_LOCK:
             verify_cache(directory, model, revision)
-            try:
-                with httpx.Client(timeout=3, trust_env=False) as client:
-                    response = client.get(self.options.ollama_url + "/api/ps")
-                    response.raise_for_status()
-                    if response.json().get("models"):
-                        raise Unavailable("Décharger Ollama avant un encodage CLIP.")
-            except (httpx.HTTPError, ValueError) as exc:
-                raise Unavailable("Impossible de vérifier le déchargement Ollama.") from exc
+            if self.options.device == "cpu":
+                try:
+                    with httpx.Client(timeout=3, trust_env=False) as client:
+                        response = client.get(self.options.ollama_url + "/api/ps")
+                        response.raise_for_status()
+                        if response.json().get("models"):
+                            raise Unavailable("Décharger Ollama avant un encodage CLIP.")
+                except (httpx.HTTPError, ValueError) as exc:
+                    raise Unavailable("Impossible de vérifier le déchargement Ollama.") from exc
             settings = SimpleNamespace(
                 model_min_free_gib=self.options.minimum_free_gib,
                 memory_stop_gib=self.options.reserve_gib,
@@ -138,6 +141,7 @@ class LocalClipEncoder:
                     "maintidoc.multimodal.clip_worker",
                     {
                         "modality": modality,
+                        "device": self.options.device,
                         "cache": str(directory.resolve()),
                         "input": item,
                         "threads": self.options.threads,

@@ -148,3 +148,6 @@ websockets==17.4
 xxhash==4.1.0
 zipp==4.1.2
 zstandard==0.25.0
+
+# SDK Telegram compatible HTTPX 0.28.x
+python-telegram-bot==22.8

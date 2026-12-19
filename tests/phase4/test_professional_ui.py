@@ -68,12 +68,17 @@ def web(monkeypatch):
     app = AppTest.from_file(
         str(Path("src/maintidoc/ui/full_app.py").resolve()), default_timeout=20
     ).run()
-    app.text_input[1].set_value("test-only").run()
+    next(w for w in app.text_input if w.label == "Jeton personnel").set_value("test-only")
+    next(b for b in app.button if b.label == "Se connecter").click().run()
     return app, calls
 
 
 def navigate(app, page):
-    next(w for w in app.radio if w.label == "Navigation").set_value(page).run()
+    if page == "Analyse multimodale":
+        next(b for b in app.button if b.key == "nav-Paramètres").click().run()
+        next(b for b in app.button if b.label == "Ouvrir l’analyse détaillée").click().run()
+    else:
+        next(b for b in app.button if b.key == "nav-" + page).click().run()
     assert not app.exception
 
 
@@ -112,8 +117,7 @@ def test_ticket_requires_explicit_confirmation(web):
 def test_question_service_failure_never_adds_fake_answer(web):
     app, _ = web
     navigate(app, "Assistant IA")
-    next(w for w in app.text_area if w.label == "Votre question").set_value("Quelle pression ?")
-    next(b for b in app.button if b.label == "Envoyer la question").click().run()
+    app.chat_input[0].set_value("Quelle pression ?").run()
     assert not app.exception
     assert app.error
     assert app.session_state["md_private_chat"] == []
@@ -139,6 +143,8 @@ def test_identity_switch_clears_unsubmitted_ticket_fields(web):
     next(w for w in app.text_input if w.label == "Jeton personnel").set_value(
         "another-test-only"
     ).run()
+    next(b for b in app.button if b.label == "Se connecter").click().run()
+    navigate(app, "Maintenance et tickets")
     assert next(w for w in app.text_input if w.label == "Titre du ticket").value == ""
     assert next(w for w in app.text_area if w.label.startswith("Description exacte")).value == ""
 

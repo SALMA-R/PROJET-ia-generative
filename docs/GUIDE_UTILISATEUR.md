@@ -1,67 +1,97 @@
-﻿# Guide utilisateur MaintiDoc
+# Guide utilisateur MaintiDoc
 
-Lancer l'application complète puis ouvrir http://127.0.0.1:8503.
-L’Assistant IA est la page principale après connexion. Les six vues restent
-accessibles dans la navigation ; une seule est calculée à la fois.
+## Démarrer et se connecter
 
-## Connexion
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start_application.ps1 -LocalQdrant
+```
 
-Utiliser son jeton personnel. Le lanceur local permet également de choisir un
-compte de démonstration ; cette fonction est désactivée hors activation explicite.
-Ne jamais projeter les fichiers de jetons. Les groupes, la lecture et l'ingestion
-sont vérifiés par FastAPI, pas décidés par l'interface.
+Ouvrir **http://127.0.0.1:8503**. Choisir un compte de démonstration ou saisir son
+jeton personnel, puis cliquer sur **Se connecter**. FastAPI vérifie l’identité et
+les groupes avant d’afficher la navigation. Le jeton est masqué ; ne pas le révéler
+pendant une présentation. L’adresse API est sous Configuration avancée.
 
-## Parcours principal à trois colonnes
+Le lanceur réutilise les services vérifiés et démarre Ollama s’il est installé et
+arrêté. Il ne télécharge aucun modèle. Le profil léger et le moteur Qdrant local
+sont conservés ; une requête IA peut être refusée si la RAM libre est insuffisante.
 
-1. À gauche, choisir un équipement autorisé et ouvrir une conversation.
-2. Au centre, saisir la question ; joindre une photo seulement si un vrai VLM
-   est disponible. Cocher l'historique MCP si nécessaire.
-3. À droite, sélectionner la demande pour lire ses sources, pages, figures si
-   présentes, observations, incertitudes et contexte MCP. « Consulter la source »
-   récupère le fichier avec vos droits, sans jeton dans un lien public.
-4. Dans « Préparer un ticket dans cette conversation », saisir le contenu exact.
-   Le brouillon est affiché dans le fil et LangGraph attend l'accord. Relire,
-   cocher le consentement explicite puis approuver, ou annuler. Aucun ticket réel
-   industriel n'est créé : seuls les équipements fictifs sont autorisés.
+## Une seule conversation
 
-Les conversations de cette session restent accessibles à gauche. Les demandes
-individuelles persistées dans FastAPI peuvent être rouvertes sous « Demandes
-enregistrées sur le serveur ». Le changement de compte efface l'état privé local.
-Cela ne constitue pas encore un stockage serveur complet des conversations.
+L’Assistant IA est la page principale. À gauche, choisir éventuellement un
+équipement autorisé ; une référence non ambiguë peut aussi être reconnue dans
+la question. Les exemples sont adaptés aux équipements du compte.
 
-## Les six pages
+Au centre, écrire naturellement, par exemple :
 
-1. **Tableau de bord** : compteurs réels et disponibilité des services. Un nombre
-   partiel de documents est signalé si le catalogue et l'index ne peuvent pas tous
-   être consultés. Les raccourcis ouvrent les pages correspondantes.
-2. **Assistant IA** : saisir une question, éventuellement choisir un équipement
-   et demander l'historique MCP. La réponse apparaît dans la conversation avec ses
-   citations. Le bouton source récupère l'original autorisé. Une nouvelle
-   conversation ouvre un fil vide ; les autres fils de session et les parcours
-   serveur autorisés sont conservés. Le ticket peut aussi être préparé et approuvé
-   directement dans le fil.
-3. **Analyse multimodale** : importer JPEG/PNG, vérifier l'aperçu, choisir un
-   équipement et poser une question. Le bouton d'analyse est désactivé si le VLM
-   n'est pas disponible. Les incertitudes et clarifications ne sont pas masquées.
-4. **Gestion documentaire** : rechercher un PDF, filtrer par famille, lire sa
-   version et consulter sa source. Les comptes d'ingestion peuvent préparer un
-   PDF sans modèle ou demander son indexation réelle. « Préparé » ne signifie pas
-   « indexé ». L'extraction des figures est une option distincte.
-5. **Maintenance et tickets** : sélectionner un équipement fictif, consulter son
-   historique et ses tickets via MCP, préparer un brouillon. Relire son contenu et
-   son empreinte, cocher l'approbation explicite puis cliquer sur la création.
-   Annuler interdit la création avec ce brouillon. Les demandes modifiées
-   nécessitent un nouveau brouillon ; la même décision validée reste idempotente.
-6. **Paramètres** : profil, mémoire disponible, services, noms de modèles et droits.
-   Le bouton MCP effectue une lecture réelle autorisée. Aucun secret n'est affiché.
+> Quelle est la pression nominale de la pompe P-100 ? Consulte les dernières
+> interventions et prépare un ticket de contrôle.
 
-## Session et sécurité
+Le routage serveur distingue la sous-question documentaire, l’historique, les
+tickets ouverts et la demande de brouillon. Il utilise des règles françaises
+bornées, pas un plan universel de LLM. Aucune case technique MCP à cocher.
 
-Le changement d'identité ou de groupes efface les conversations, sources,
-photographies, brouillons et champs privés de la session UI. Le serveur recontrôle
-les autorisations à chaque opération. Les tickets agissent uniquement sur les
-équipements fictifs enregistrés ; aucune intervention industrielle.
+Le bouton **+** de la saisie permet de joindre une photo JPEG/PNG de 8 Mo au
+maximum. La vignette et son bouton de suppression sont disponibles avant envoi.
+Les dimensions sont également bornées à 12 mégapixels par le module photo. Un
+VLM réel configuré est nécessaire : le profil actuel ne simule aucune analyse.
+Une question textuelle reste possible ; les services sont vérifiés à l’envoi.
 
-Si un service est indisponible, suivre le message et consulter les paramètres.
-Ne pas multiplier les clics pendant une génération sur CPU. Les gardes mémoire
-peuvent refuser un chargement : libérer des ressources avant de réessayer.
+À droite, ouvrir **Sources et contexte** pour consulter les pages, extraits,
+figures si présentes, observations réellement produites, incertitudes et
+historique MCP. Le panneau s’empile et peut être replié sur petit écran.
+**Consulter la source** récupère le document avec les droits du compte ; l’aperçu
+montre la page demandée et le téléchargement conserve l’original.
+
+Une réponse sans preuve déclenche une clarification ou une abstention. Les scores
+vectoriels ne sont pas des probabilités de diagnostic. Les équipements et tickets
+de cette démonstration sont fictifs ; aucune machine n’est pilotée.
+
+## Brouillon et décision humaine
+
+Une demande explicite de ticket peut composer un brouillon à partir de la réponse
+documentaire validée et du contexte MCP disponible. Ce résumé ne pose pas de
+nouveau diagnostic. Si les preuves manquent ou si la demande est conditionnelle
+(« si nécessaire »), une clarification peut être demandée.
+
+Le contenu exact apparaît dans la conversation. Le workflow reste interrompu :
+relire, cocher l’approbation explicite et cliquer sur **Approuver et créer le ticket**,
+ou cliquer sur **Annuler le brouillon**. Une modification impose un autre brouillon.
+L’empreinte, l’identité, les droits, l’expiration et l’idempotence sont vérifiés côté
+serveur. L’identifiant affiché après création est retourné par MCP.
+
+La page Maintenance permet aussi de saisir un brouillon manuellement. Aucun jeton
+d’approbation serveur ne doit être copié, affiché ou envoyé dans une question.
+
+## Navigation
+
+- **Assistant IA** : conversation, photo, sources et décisions dans le même parcours.
+- **Tableau de bord** : documents et équipements autorisés, tickets et états réels.
+- **Bibliothèque documentaire** : recherche, familles, versions, métadonnées,
+  aperçus et sources privées. L’importation n’est proposée qu’aux comptes autorisés.
+  Préparer un PDF ne signifie pas l’indexer ; les figures sont un traitement distinct.
+- **Maintenance et tickets** : équipement fictif, historique/tickets MCP et décisions.
+- **Évaluation et performances** : tests logiciels mesurés ; métriques IA absentes
+  affichées « Non évalué », pas zéro ni résultat simulé.
+- **Paramètres** : ressources, services, modèles et droits ; Actualiser les statuts
+  refait les contrôles. Le bouton MCP réalise une lecture autorisée. L’analyse
+  multimodale détaillée reste accessible dans la section avancée, en complément
+  de l’assistant principal.
+
+## Sessions et indisponibilités
+
+La barre latérale défile jusqu’aux conversations, au profil et à la déconnexion.
+Changer de compte efface les données privées et demande une nouvelle connexion.
+Nouvelle conversation et changement de fil réinitialisent aussi la pièce jointe
+et la saisie non envoyées. Les conversations de session sont en mémoire Streamlit ;
+les parcours individuels enregistrés sur le serveur restent accessibles uniquement
+à leur propriétaire. Il ne s’agit pas encore d’un stockage serveur multiconversation
+complet. Une perte de session n’efface pas les parcours métier persistés.
+
+Le budget automatique est limité à 60 secondes, 3 appels MCP et 6 appels de modèle,
+hors attente humaine. Une erreur de mémoire ou de délai n’est jamais remplacée par
+une fausse réponse. Consulter Paramètres, libérer les applications inutilisées après
+sauvegarde, puis réessayer. Le logiciel ne ferme pas les autres applications.
+
+Certains libellés des contrôles natifs Streamlit, notamment Upload, restent en
+anglais : aucun masquage CSS ne remplace leur vraie fonction. Les textes métier,
+erreurs et aides MaintiDoc sont en français.

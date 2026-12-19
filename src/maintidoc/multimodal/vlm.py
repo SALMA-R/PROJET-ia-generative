@@ -41,6 +41,7 @@ class VLMOptions(BaseSettings):
         extra="ignore",
     )
     enabled: bool = False
+    device: Literal["cpu", "cuda"] = "cpu"
     profile: Literal["academic", "light"] = "academic"
     threads: int = Field(default=2, ge=1, le=4)
     max_new_tokens: int = Field(default=512, ge=64, le=512)
@@ -81,6 +82,8 @@ class LocalVisionLanguageModel:
         self.options = options or VLMOptions()
         self.model_id, self.revision, cache, self.minimum_free_gib = TARGETS[self.options.profile]
         self.cache = Path(cache)
+        if self.options.device == "cuda":
+            self.minimum_free_gib = 8.0 if self.options.profile == "academic" else 6.0
 
     @property
     def execution_mode(self):
@@ -91,6 +94,9 @@ class LocalVisionLanguageModel:
             raise Unavailable("Analyse VLM désactivée ; aucun modèle téléchargé ou chargé.")
         require_model_memory(self.minimum_free_gib)
         verify_vlm_cache(self.cache, self.model_id, self.revision)
+        if self.options.device == "cuda":
+            # Environnement GPU isolé : RAM ici, VRAM vérifiée dans le worker avant les poids.
+            return
         try:
             with httpx.Client(timeout=3, trust_env=False) as client:
                 response = client.get(self.options.ollama_url + "/api/ps")
@@ -108,6 +114,7 @@ class LocalVisionLanguageModel:
                 {
                     "cache": str(self.cache.resolve()),
                     "profile": self.options.profile,
+                    "device": self.options.device,
                     "input": request.model_dump(),
                     "proposal": proposal.model_dump() if proposal else None,
                     "output_schema": (VLMVerdict if proposal else VLMProposal).model_json_schema(),

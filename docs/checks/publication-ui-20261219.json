@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-19",
+  "browser": "Microsoft Edge headless, 1440 x 1000",
+  "authentication": "real_local_fastapi_demo_account",
+  "ai_inference": false,
+  "ticket_creation": false,
+  "pages": [
+    {
+      "page": "Connexion",
+      "capture": "connexion.png"
+    },
+    {
+      "page": "Assistant IA",
+      "capture": "assistant-ia.png"
+    },
+    {
+      "page": "Tableau de bord",
+      "capture": "tableau-de-bord.png"
+    },
+    {
+      "page": "Bibliothèque documentaire",
+      "capture": "bibliotheque-documentaire.png"
+    },
+    {
+      "page": "Maintenance et tickets",
+      "capture": "maintenance-et-tickets.png"
+    },
+    {
+      "page": "Évaluation et performances",
+      "capture": "evaluation-et-performances.png"
+    },
+    {
+      "page": "Paramètres",
+      "capture": "parametres.png"
+    }
+  ],
+  "mcp_history_read": true,
+  "logout_verified": true,
+  "completed": true
+}

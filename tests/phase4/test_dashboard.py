@@ -34,10 +34,11 @@ def test_dashboard_render_and_ticket_form(monkeypatch):
         default_timeout=20,
     ).run()
     assert not app.exception
-    app.text_input[1].set_value("test-only").run()
+    next(w for w in app.text_input if w.label == "Jeton personnel").set_value("test-only")
+    next(b for b in app.button if b.label == "Se connecter").click().run()
     assert not app.exception
-    navigation = next(w for w in app.radio if w.label == "Navigation")
-    assert len(navigation.options) == 6
-    navigation.set_value("Maintenance et tickets").run()
+    navigation = [b for b in app.button if str(b.key).startswith("nav-")]
+    assert len(navigation) == 6
+    next(b for b in navigation if b.key == "nav-Maintenance et tickets").click().run()
     assert not app.exception
     assert any("Préparer le brouillon" in button.label for button in app.button)

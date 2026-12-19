@@ -29,6 +29,15 @@ def main():
     from PIL import Image
     from transformers import AutoModelForImageTextToText, AutoProcessor
 
+    from maintidoc.core.hardware import worker_device
+
+    device = worker_device(
+        torch,
+        request.get("device", "cpu"),
+        minimum_vram_gib=20 if request["profile"] == "academic" else 3,
+    )
+    dtype = torch.float32 if device == "cpu" else torch.float16
+
     def image_from(data):
         with Image.open(io.BytesIO(base64.b64decode(data, validate=True))) as source:
             if source.format != "PNG" or source.width * source.height > 1_000_000:
@@ -51,9 +60,9 @@ def main():
             local_files_only=True,
             trust_remote_code=False,
             use_safetensors=True,
-            torch_dtype=torch.float32,
+            torch_dtype=dtype,
         )
-        .to("cpu")
+        .to(device)
         .eval()
     )
     data = dict(request["input"])
@@ -79,6 +88,10 @@ def main():
         messages = [{"role": "user", "content": [{"type": "text", "text": instructions}, *content]}]
     prompt = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = processor(text=prompt, images=images, return_tensors="pt")
+    inputs = {
+        key: value.to(device=device, dtype=dtype if value.is_floating_point() else None)
+        for key, value in inputs.items()
+    }
     if inputs["input_ids"].shape[-1] > request["max_input_tokens"]:
         raise ValueError("Contexte trop long ; aucune troncature silencieuse.")
     with torch.inference_mode():

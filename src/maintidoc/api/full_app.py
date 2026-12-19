@@ -19,6 +19,7 @@ from maintidoc.core.application import ApplicationOptions
 from maintidoc.core.errors import MaintiDocError
 from maintidoc.core.resources import available_memory_gib
 from maintidoc.core.settings import Settings
+from maintidoc.evaluation.summary import evaluation_summary
 from maintidoc.ingestion.chunking import document_id
 from maintidoc.ingestion.models import DocumentMetadata
 from maintidoc.ingestion.pdf import extract_pdf
@@ -159,6 +160,76 @@ def create_app(store=None, workflow=None, auth_dependency=identity, mount_docume
                 except httpx.HTTPError:
                     states[name] = "unavailable"
         return states
+
+    @application.get("/evaluation/summary")
+    def evaluation(user: user_dep):
+        return evaluation_summary()
+
+    @application.get("/catalog/documents/{document_id}/passages")
+    def indexed_passages(document_id: str, user: user_dep):
+        """Passages pour annotation locale : même ACL que le PDF, aucun vecteur exposé."""
+        catalog.get(document_id, user[0])
+        services = get_services()
+        with services.lock:
+            services.index.ensure()
+            chunks = services.index.passages(document_id, user[0].groups)
+        return {
+            "document_id": document_id,
+            "collection": services.settings.qdrant_collection,
+            "passages": [chunk.model_dump(mode="json") for chunk in chunks],
+            "count": len(chunks),
+        }
+
+    @application.get("/catalog/documents/{document_id}/details")
+    def document_details(document_id: str, user: user_dep):
+        import pymupdf
+
+        item = catalog.get(document_id, user[0])
+        content = objects.get(item["object_key"])
+        with pymupdf.open(stream=content, filetype="pdf") as pdf:
+            pages = len(pdf)
+        from hashlib import sha256
+
+        from maintidoc.multimodal.extraction_models import ExtractionManifest
+        from maintidoc.multimodal.runtime import MultimodalOptions
+
+        figures = []
+        digest = sha256(content).hexdigest()
+        for path in (Settings().data_dir / "processed/phase2").glob("*/manifest.json"):
+            try:
+                if path.stat().st_size > 2_000_000:
+                    continue
+                manifest = ExtractionManifest.model_validate_json(path.read_text("utf-8"))
+                if manifest.run_id != path.parent.name or manifest.source_pdf_sha256 != digest:
+                    continue
+                for figure in manifest.assets:
+                    asset = figure.asset
+                    if (
+                        figure.method == "page_preview"
+                        or not set(asset.metadata.allowed_groups).intersection(user[0].groups)
+                        or not 1 <= asset.page <= pages
+                    ):
+                        continue
+                    figures.append(
+                        {
+                            "figure_id": figure.figure_id,
+                            "page": asset.page,
+                            "document": asset.metadata.name,
+                            "source_url": f"/multimodal/figures/{manifest.run_id}/{asset.asset_id}",
+                        }
+                    )
+            except (OSError, ValueError, TypeError):
+                continue
+        return {
+            "document_id": document_id,
+            "pages": pages,
+            "text_index": item.get("index_status", "unknown"),
+            "visual_index": "unknown" if MultimodalOptions().clip_enabled else "disabled",
+            "figures": figures,
+            "figure_count": len(figures),
+            "note": "Les originaux et figures sont consultés avec vos droits. "
+            "L’extraction ne prouve pas l’indexation visuelle.",
+        }
 
     @application.get("/system/resources")
     def resources(user: user_dep):

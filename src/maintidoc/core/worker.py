@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from maintidoc.core.errors import Unavailable
+from maintidoc.core.execution import bounded_timeout, reserve_call
 from maintidoc.core.resources import available_memory_gib, require_model_memory
 
 
@@ -28,6 +29,8 @@ def stop_worker(process):
 
 
 def run_worker(module: str, request: dict, settings, label: str, timeout: int):
+    reserve_call("model")
+    timeout = bounded_timeout(timeout)
     require_model_memory(settings.model_min_free_gib)
     env = dict(
         os.environ,

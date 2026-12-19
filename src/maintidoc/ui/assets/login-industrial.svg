@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350" viewBox="0 0 600 350" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Maintenance et documentation connectées</title>
+<desc id="desc">Illustration décorative originale : groupe de pompage industriel, tuyauterie et document technique. Aucune mesure ou observation réelle.</desc>
+<defs>
+ <linearGradient id="steel" x1="160" y1="140" x2="370" y2="270" gradientUnits="userSpaceOnUse"><stop stop-color="#E2E8F0"/><stop offset="1" stop-color="#64748B"/></linearGradient>
+ <linearGradient id="motor" x1="275" y1="115" x2="410" y2="245" gradientUnits="userSpaceOnUse"><stop stop-color="#60A5FA"/><stop offset="1" stop-color="#1E40AF"/></linearGradient>
+ <linearGradient id="platform" x1="100" y1="250" x2="470" y2="310" gradientUnits="userSpaceOnUse"><stop stop-color="#334B70"/><stop offset="1" stop-color="#182944"/></linearGradient>
+ <linearGradient id="paper" x1="440" y1="40" x2="555" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#F1F5F9"/><stop offset="1" stop-color="#BFDBFE"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#2563EB" stop-opacity=".35"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<ellipse cx="300" cy="200" rx="280" ry="160" fill="url(#glow)"/>
+<g stroke="#94B8EF" stroke-opacity=".1"><path d="M24 230 283 78l288 166M48 253 306 101M87 277 344 125M128 300 382 148M166 324 423 170M77 200l282 164M118 177l282 164M158 153l282 164M198 130l282 164M239 107l282 164"/></g>
+<ellipse cx="305" cy="290" rx="186" ry="24" fill="#020617" opacity=".55" filter="url(#shadow)"/>
+<path d="m80 247 220-94 229 111-213 66z" fill="url(#platform)" stroke="#526D96" stroke-width="1.5"/>
+<path d="m80 247 236 66 213-49v15l-213 65-236-82z" fill="#12223D"/>
+<path d="m80 247 236 66 213-49" stroke="#6C96CE" stroke-opacity=".6"/>
+<g stroke-linejoin="round">
+ <path d="m173 242 55-23 51 24-55 24z" fill="#526680" stroke="#92A4BC"/>
+ <path d="m173 242 51 25v12l-51-25zm51 25 55-24v12l-55 24z" fill="#304865" stroke="#6D829E"/>
+ <path d="m309 257 45-21 63 28-45 24z" fill="#4B6386" stroke="#8BA6CD"/>
+ <path d="m309 257 63 31v12l-63-30zm63 31 45-24v12l-45 24z" fill="#283E5E" stroke="#6D829E"/>
+</g>
+<path d="M97 173v55l54 24 47-22" stroke="#4C6B90" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M93 168v54l57 23 47-22" stroke="#BECEDF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 173v47l61 23" stroke="#F1F5F9" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="95" cy="167" rx="21" ry="10" fill="#D9E4F0" stroke="#7B91AC" stroke-width="3"/>
+<ellipse cx="95" cy="167" rx="13" ry="5" fill="#223B59"/>
+<path d="m166 223 18-9 11 5-18 9z" fill="#94AAC5"/>
+<path d="m166 223 11 5v27l-11-5zm11 5 18-9v27l-18 9z" fill="#6E85A3"/>
+<path d="M176 216v-22" stroke="#9DB5D4" stroke-width="5"/>
+<path d="m158 193 18-8 18 8-18 8z" fill="#3B82F6" stroke="#93C5FD" stroke-width="2"/>
+<path d="M176 185v16m-18-8h36" stroke="#BFDBFE" stroke-width="1.5"/>
+<path d="m202 159 50-23 48 26v69l-49 27-49-27z" fill="url(#steel)" stroke="#A9BDD6" stroke-width="2"/>
+<path d="m202 159 49 27 49-24-48-26z" fill="#E3EDF8"/>
+<path d="m251 186 49-24v69l-49 27z" fill="#8CA4BF"/>
+<ellipse cx="227" cy="205" rx="23" ry="30" transform="rotate(-20 227 205)" fill="#667F9F" stroke="#D1DDEB" stroke-width="5"/>
+<ellipse cx="227" cy="205" rx="12" ry="17" transform="rotate(-20 227 205)" fill="#233F62" stroke="#93C5FD" stroke-width="2"/>
+<path d="m251 203 37 17" stroke="#CBD8E7" stroke-width="18"/>
+<path d="m254 198 38 18" stroke="#F8FAFC" stroke-opacity=".5" stroke-width="3"/>
+<path d="m284 158 59-29 75 37v83l-61 29-73-37z" fill="url(#motor)" stroke="#8EB7F2" stroke-width="2"/>
+<path d="m284 158 72 37 62-29-75-37z" fill="#83B4F9"/>
+<path d="m356 195 62-29v83l-61 29z" fill="#254D97"/>
+<g stroke="#A8CCFF" stroke-width="3" stroke-linecap="round"><path d="m296 177 49 25m-49-14 49 25m-49-14 49 25m-49-14 49 25m-49-14 49 25"/></g>
+<ellipse cx="389" cy="222" rx="21" ry="29" transform="rotate(24 389 222)" fill="#17366C" stroke="#7BA7E5" stroke-width="3"/>
+<g stroke="#7BA7E5" stroke-opacity=".7" stroke-width="2"><path d="m378 204 21 36m-26-25 32 15m-28 4 23-24m-15-9 7 42"/></g>
+<path d="m316 140 25-12 29 14-24 13z" fill="#C3DDFE" stroke="#6B94CF"/>
+<path d="m316 140 30 15v15l-30-15zm30 15 24-13v15l-24 13z" fill="#4D82CE"/>
+<path d="M235 147v-30l-61-29" stroke="#5C789B" stroke-width="25" stroke-linejoin="round"/>
+<path d="M231 148v-28l-58-27" stroke="#CAD6E5" stroke-width="17" stroke-linejoin="round"/>
+<path d="m171 83-18 8v26l18-8z" fill="#647E9F" stroke="#9EB8D8" stroke-width="2"/>
+<ellipse cx="171" cy="97" rx="11" ry="17" transform="rotate(23 171 97)" fill="#243F61" stroke="#D5E1EF" stroke-width="3"/>
+<g transform="translate(431 39)">
+ <rect x="7" y="9" width="112" height="139" rx="13" fill="#020617" opacity=".2"/>
+ <rect width="112" height="139" rx="13" fill="url(#paper)"/>
+ <rect x="16" y="17" width="27" height="29" rx="6" fill="#DBEAFE" stroke="#6092D8"/>
+ <path d="M24 25h10m-10 7h10m-10 7h6" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+ <path d="M55 25h39M55 35h27M18 63h76M18 73h58M18 83h70" stroke="#748CA9" stroke-width="4" stroke-linecap="round"/>
+ <rect x="17" y="101" width="78" height="22" rx="6" fill="#2563EB" fill-opacity=".13"/>
+ <path d="m27 112 5 4 8-9m9 5h34" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M427 109h-31v-19h-39" stroke="#60A5FA" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<circle cx="350" cy="90" r="8" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
+<circle cx="350" cy="90" r="3" fill="#DBEAFE"/>
+<path d="M124 279h-46v-20M463 295h45v-24" stroke="#4776B6" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="78" cy="256" r="3" fill="#93C5FD"/><circle cx="508" cy="268" r="3" fill="#93C5FD"/>
+</svg>

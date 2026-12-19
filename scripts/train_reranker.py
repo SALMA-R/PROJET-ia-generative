@@ -14,13 +14,14 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cache", type=Path, default=TrainingOptions().cache)
     parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
     try:
         result = train(
             args.dataset,
             args.output,
-            TrainingOptions(cache=args.cache, epochs=args.epochs),
+            TrainingOptions(cache=args.cache, epochs=args.epochs, device=args.device),
             execute=args.execute,
         )
     except (OSError, ValueError, MaintiDocError) as exc:

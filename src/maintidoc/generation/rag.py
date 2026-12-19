@@ -11,6 +11,43 @@ from maintidoc.api.schemas import Answer, Source
 from maintidoc.ingestion.models import SearchHit
 
 
+def restore_exact_quote(proposed: str, text: str) -> str:
+    """Retrouve le texte original si seuls les espaces de mise en page diffèrent.
+
+    Aucun changement de mot, nombre, ponctuation ou casse n'est accepté.
+    La citation renvoyée reste une sous-chaîne exacte du passage récupéré.
+    """
+    if not isinstance(proposed, str) or not 20 <= len(proposed) <= 1200:
+        raise ValueError("Citation de taille ou type invalide")
+    if proposed in text:
+        return proposed
+    tokens = proposed.split()
+    if not tokens:
+        raise ValueError("Citation vide")
+    pattern = r"\s+".join(re.escape(token) for token in tokens)
+    match = re.search(pattern, text)
+    if match is None or len(match.group()) > 1200:
+        raise ValueError("Citation absente du passage")
+    return match.group()
+
+
+QUANTITY = re.compile(
+    r"(?<![\w-])(\d+(?:[.,]\d+)?)\s*"
+    r"(°\s*[cf]|degr[ée]s?\s*(?:celsius|fahrenheit)|bars?|pascals?|kpa|mpa|"
+    r"heures?|secondes?|minutes?|mm|cm|kg|hz|kw|volts?|amp[èe]res?|%)"
+    r"(?![a-z])",
+    re.IGNORECASE,
+)
+
+
+def quantities(text: str) -> set[tuple[str, str]]:
+    """Associe une valeur à son unité ; P-100 ne prouve jamais 100 °C."""
+    return {
+        (number.replace(",", "."), re.sub(r"\s+", "", unit.casefold()).rstrip("s"))
+        for number, unit in QUANTITY.findall(text)
+    }
+
+
 def grounded_answer(
     raw: str, hits: list[SearchHit], verifier: Callable[[str, list[str]], bool | dict] | None = None
 ) -> Answer:
@@ -24,7 +61,7 @@ def grounded_answer(
         seen = set()
         for item in evidence:
             chunk = by_id[item["passage_id"]]
-            quote = item["quote"]
+            quote = restore_exact_quote(item["quote"], chunk.text)
             if (
                 not isinstance(quote, str)
                 or not 20 <= len(quote) <= 1200
@@ -62,6 +99,7 @@ def grounded_answer(
             or not 5 <= len(generated) <= 2000
             or re.search(r"\[\d+\]", generated)
             or not numbers.issubset(proven_numbers)
+            or not quantities(generated).issubset(quantities(" ".join(quotes)))
             or verifier is None
         ):
             return Answer(
@@ -87,7 +125,9 @@ def grounded_answer(
             retained_numbers = set(
                 re.findall(r"\d+(?:[.,]\d+)?", " ".join(s.quote for s in sources))
             )
-            if not numbers.issubset(retained_numbers):
+            if not numbers.issubset(retained_numbers) or not quantities(generated).issubset(
+                quantities(" ".join(s.quote for s in sources))
+            ):
                 return Answer(
                     status="unverified", answer="Une valeur de la réponse n'est pas étayée."
                 )
@@ -145,6 +185,64 @@ def hybrid_select(question: str, hits: list[SearchHit], limit: int) -> list[Sear
     )[:limit]
 
 
+FRENCH_QUERY_STOP = {
+    "quelle",
+    "quelles",
+    "quel",
+    "quels",
+    "est",
+    "sont",
+    "les",
+    "des",
+    "une",
+    "pour",
+    "dans",
+    "sur",
+    "avec",
+    "que",
+    "qui",
+    "quoi",
+    "comment",
+    "peux",
+    "pouvez",
+    "vous",
+    "moi",
+    "donne",
+    "donner",
+    "indique",
+    "indiquer",
+    "dit",
+    "document",
+    "documentation",
+    "manuel",
+    "demonstration",
+    "démonstration",
+    "synthétique",
+    "synthetique",
+    "fictive",
+    "fictif",
+    "pompe",
+    "pompes",
+    "compresseur",
+    "compresseurs",
+    "equipment",
+    "équipement",
+}
+
+
+def topic_supported(question: str, text: str) -> bool:
+    """Garde d'abstention lexicale, pas un jugement sémantique certifié.
+
+    Les noms d'équipements et mots de liaison seuls ne prouvent pas le sujet.
+    Les synonymes sans terme commun peuvent provoquer une abstention prudente.
+    """
+    question = re.sub(r"\b(?:demo-)?[pc]-?\d+\b", " ", question, flags=re.I)
+    terms = {t.casefold() for t in re.findall(r"[^\W\d_]{3,}", question)} - FRENCH_QUERY_STOP
+    return not terms or bool(
+        terms.intersection(t.casefold() for t in re.findall(r"[^\W\d_]{3,}", text))
+    )
+
+
 class RAGChain:
     def __init__(self, index, embeddings, generator, settings):
         self.index, self.embeddings = index, embeddings
@@ -177,7 +275,9 @@ class RAGChain:
         return {**request, "hits": hits}
 
     def answer(self, request: dict) -> Answer:
-        hits = request["hits"]
+        hits = [
+            hit for hit in request["hits"] if topic_supported(request["question"], hit.chunk.text)
+        ]
         if not hits:
             return Answer(status="no_source", answer="Aucune source autorisée pertinente trouvée.")
         passages = json.dumps(

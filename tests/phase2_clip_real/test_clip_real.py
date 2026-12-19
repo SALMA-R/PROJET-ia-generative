@@ -14,7 +14,9 @@ class RealClipTest(unittest.TestCase):
     def test_sequential_text_and_image_dimensions(self):
         import pymupdf
 
-        encoder = LocalClipEncoder(ClipOptions(enabled=True))
+        encoder = LocalClipEncoder(
+            ClipOptions(enabled=True, device=os.getenv("MAINTIDOC_TEST_DEVICE", "cpu"))
+        )
         text = encoder.encode_text(["Une mire rouge et bleue"])[0]
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "prepared.png"

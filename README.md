@@ -1,175 +1,232 @@
-﻿# MaintiDoc
+# MaintiDoc — Assistant documentaire multimodal et agentique pour la maintenance
 
-**Assistant documentaire multimodal et agentique pour la maintenance**
+**Projet intégrateur IA & Data · Salma Riad · 5IAD, EMSI**
 
-Projet intégrateur IA & Data : aider un technicien à retrouver une information
-technique vérifiable, consulter l'historique d'un équipement et préparer une
-demande de maintenance soumise à une approbation humaine explicite.
+MaintiDoc aide les techniciens à retrouver une information technique, vérifier ses sources et préparer une demande de maintenance soumise à une validation humaine explicite.
 
-Reprise du **9 décembre 2026** : version complète `882f045` récupérée, environnement
-isolé restauré et Assistant principal à trois colonnes. Voir le
-[rapport de récupération et de refonte](docs/RECUPERATION_VERSION_COMPLETE.md) et
-[l'audit officiel des 25 livrables](docs/AUDIT_CONFORMITE_PROFESSEUR.md).
-Aucun push de cette refonte sans accord.
+[Guide utilisateur](docs/GUIDE_UTILISATEUR.md) · [Architecture](docs/ARCHITECTURE.md) · [Documentation](docs/README.md) · [Tests automatisés](https://github.com/SALMA-R/PROJET-ia-generative/actions)
+
+## Présentation du projet
+
+L’application réunit une bibliothèque documentaire, un assistant conversationnel et un espace de suivi de maintenance. Les réponses documentaires s’appuient sur les PDF autorisés ; les citations permettent de retrouver le document et la page d’origine. Un workflow LangGraph coordonne la recherche et les outils MCP, puis suspend la création d’un ticket jusqu’à l’accord de l’utilisateur.
+
+La démonstration locale utilise des équipements **entièrement fictifs**, `DEMO-P100` et `DEMO-C200`. Elle ne pilote aucun système industriel réel. Le parcours textuel léger a été exécuté avec E5-small, Qdrant local et Qwen2.5:1.5b. Les composants multimodaux et d’adaptation du reranker sont développés, mais leur qualité avec de vrais modèles et des photographies industrielles reste à valider.
 
 ## Problématique et objectifs
 
-Les manuels sont dispersés, les références difficiles à retrouver et les décisions
-de maintenance doivent rester traçables. MaintiDoc relie documents, recherche et
-workflow métier en conservant les droits d'accès et les pages sources.
+Les manuels dispersés, les historiques isolés et les réponses sans références compliquent la préparation des interventions. MaintiDoc vise à :
 
-- Interroger les PDF autorisés en français et consulter les citations.
-- Préparer les photographies et la recherche multimodale, sans masquer les limites des modèles.
-- Consulter les historiques et tickets via un véritable serveur MCP.
-- Interrompre le workflow LangGraph avant toute création de ticket.
-- Proposer une démonstration locale adaptée à un PC Windows de 16 Go.
+- centraliser la consultation des documents techniques en conservant versions, pages et droits d’accès ;
+- répondre en français avec des sources vérifiables et s’abstenir lorsque les preuves manquent ;
+- relier une demande à l’historique et aux tickets d’un équipement autorisé ;
+- préparer un brouillon traçable, puis demander un accord explicite avant toute création ;
+- intégrer progressivement photographies, recherche visuelle et évaluation des modèles ;
+- permettre une démonstration locale adaptée aux ressources d’un PC Windows de 16 Go.
 
-## Fonctionnalités et statut
+## Aperçu de l’application
 
-| Fonction | État |
+Captures réelles prises le **19 décembre 2026** sur l’application locale, dans Microsoft Edge, sans modification du design. La connexion est capturée avec un champ de jeton vide ; les champs sensibles des vues authentifiées et les tableaux d’activité sont masqués. Les vues authentifiées utilisent un compte de démonstration ; les chiffres décrivent l’état local au moment de la capture et ne constituent pas des mesures de qualité des modèles.
+
+### Connexion
+
+Une page dédiée vérifie l’identité auprès de FastAPI avant d’ouvrir l’espace de travail.
+
+![Page de connexion MaintiDoc, sans jeton renseigné](docs/screenshots/publication/connexion.png)
+
+### Assistant IA
+
+L’espace conversationnel regroupe la question, l’ajout d’une photographie, les sources et le contexte de maintenance. L’analyse photographique est explicitement désactivée dans le profil de démonstration utilisé ici.
+
+![Assistant IA MaintiDoc](docs/screenshots/publication/assistant-ia.png)
+
+### Tableau de bord
+
+Le tableau de bord présente les documents accessibles, les équipements fictifs, les tickets et la disponibilité des services.
+
+![Tableau de bord MaintiDoc](docs/screenshots/publication/tableau-de-bord.png)
+
+### Bibliothèque documentaire
+
+La bibliothèque propose la recherche, la consultation privée et l’importation selon les autorisations du compte connecté.
+
+![Bibliothèque documentaire MaintiDoc](docs/screenshots/publication/bibliotheque-documentaire.png)
+
+### Maintenance et tickets
+
+Le parcours distingue la consultation de l’historique, la préparation du brouillon et l’approbation de sa création.
+
+![Maintenance et tickets MaintiDoc](docs/screenshots/publication/maintenance-et-tickets.png)
+
+### Évaluation et performances
+
+Les résultats logiciels sont séparés des évaluations des modèles. Les métriques du reranker restent affichées « Non évalué » tant qu’aucune expérience conforme n’est disponible.
+
+![Évaluation et performances MaintiDoc](docs/screenshots/publication/evaluation-et-performances.png)
+
+### Paramètres
+
+Cette vue expose l’état des services, le profil actif et les limites des modèles disponibles, sans afficher de secrets.
+
+![Paramètres et état du système MaintiDoc](docs/screenshots/publication/parametres.png)
+
+## Fonctionnalités
+
+| Fonctionnalité | État et périmètre vérifié |
 | --- | --- |
-| PDF : extraction, métadonnées, consultation privée | Implémenté et testé ; préparation possible sans modèle |
-| RAG textuel E5-small / Ollama / Qdrant | Profil léger réel ; modèle et services nécessaires |
-| Citations et groupes d'accès | Contrôlés côté serveur, tests automatisés |
-| Interface française | Assistant principal à trois colonnes, six vues conservées, sources et approbation dans la conversation |
-| LangGraph et MCP | Workflow réel, historique fictif, interruption, approbation et idempotence |
-| CLIP, RRF, VLM, reranker | Intégrés ; qualité avec modèles multimodaux réels non validée |
-| Fine-tuning | Pipeline et métriques développés ; annotations et entraînement restants |
-| Telegram | Commandes développées ; essai réseau conditionné à un vrai jeton |
-| PostgreSQL / MinIO / Docker | Adaptateurs et configuration disponibles ; déploiement complet non validé |
+| Authentification et droits par groupe | Contrôlés côté FastAPI ; connexion, séparation des groupes et déconnexion testées |
+| Ingestion et consultation des PDF | Extraction, découpage, métadonnées, stockage privé et consultation développés et testés |
+| RAG textuel et citations | Parcours réel sur la démonstration légère E5-small / Qdrant local / Ollama ; abstention et refus intergroupes vérifiés |
+| Corpus pédagogique | 40 PDF synthétiques, 79 pages et 144 passages indexés selon le rapport de corpus ; aucune expertise industrielle revendiquée |
+| Interface française | Connexion et six vues de navigation vérifiées dans un navigateur réel |
+| Historique et tickets via MCP | Serveur et client SDK réels en STDIO ; données de maintenance fictives |
+| Workflow agentique | LangGraph, budgets, brouillons sourcés et interruption pour approbation ; contrôles d’identité, de contenu et d’idempotence testés |
+| Photographie, CLIP, VLM, fusion et reranker | Contrats et intégration développés ; essais avec doubles logiciels, qualité des modèles réels non validée |
+| Adaptation du reranker | Préparation, entraînement et comparaison implémentés ; aucun entraînement achevé ni checkpoint adapté validé |
+| Bot Telegram | SDK et commandes développés ; connexion à un vrai bot restant à tester |
+| PostgreSQL, MinIO et Docker Compose | Adaptateurs et configuration disponibles ; déploiement complet restant à valider |
 
-Les équipements `DEMO-P100` et `DEMO-C200` et leurs manuels sont **synthétiques**.
-Aucune action n'est reliée à un équipement industriel réel. Les simulations des
-tests ne sont jamais présentées comme une validation des modèles.
+Les preuves et leurs limites sont détaillées dans le [rapport de correction globale](docs/RAPPORT_CORRECTION_GLOBALE.md), le [rapport du corpus](docs/RAPPORT_CORPUS_DOCUMENTAIRE.md) et l’[audit académique](docs/AUDIT_CONFORMITE_PROFESSEUR.md). Les rapports datés conservent les résultats de leur campagne respective.
 
-## Architecture
+## Architecture technique
 
 ```mermaid
 flowchart TD
-    U[Streamlit / Telegram] --> A[FastAPI : identité et droits]
-    A --> G[LangGraph]
-    G --> R[RAG textuel : LangChain]
-    R --> Q[Qdrant serveur ou moteur local]
+    U[Technicien ou responsable] --> UI[Interface Streamlit]
+    UI --> API[FastAPI : identité et droits]
+    TG[Telegram : intégration à valider en réseau] -.-> API
+    API --> G[Workflow LangGraph]
+    G --> R[RAG textuel LangChain]
+    R --> E[E5-small léger ou BGE-M3 académique]
+    E --> Q[Qdrant : index et métadonnées]
     R --> O[Ollama : génération locale]
-    G --> V[CLIP / RRF / reranker / VLM optionnels]
-    G --> M[Client MCP → serveur MCP STDIO]
-    M --> D[(SQLite ou PostgreSQL)]
-    G --> H[Interruption : validation humaine]
-    H --> M
-    A --> F[Catalogue et objets privés / MinIO]
-    T[Adaptation du reranker] --> L[MLflow]
+    API --> C[Catalogue et objets privés]
+    G --> M[Client MCP SDK]
+    M --> S[Serveur MCP STDIO]
+    S --> DB[(SQLite ou adaptateur PostgreSQL)]
+    G --> D[Brouillon sourcé]
+    D --> H{Approbation humaine explicite}
+    H -->|Accord lié au contenu| M
+    H -->|Refus| X[Annulation sans création]
+    G -.-> V[CLIP, VLM, fusion RRF et reranker : validation réelle à compléter]
+    T[Pipeline d’adaptation du reranker] -.-> ML[MLflow : suivi des expériences]
 ```
 
-Le mode Qdrant local est un moteur persistant réel du SDK, avec répertoires texte
-et visuel distincts. Il évite le démarrage de Docker pour la démonstration.
-Le serveur Docker reste le mode par défaut hors option locale ; ses données ne
-sont pas migrées automatiquement.
+Le profil local utilise SQLite, des objets privés sur disque et le moteur persistant du SDK Qdrant. Il ne nécessite pas Docker. Les index textuel et visuel ainsi que les caches des profils restent distincts. Aucun ticket n’est créé à partir de la seule réponse d’un modèle.
 
-## Technologies
+## Technologies utilisées
 
-Python 3.13, FastAPI, Pydantic, Streamlit, PyMuPDF, LangChain, LangGraph, MCP,
-Qdrant, Ollama, Transformers, PyTorch CPU, SQLAlchemy, PostgreSQL, MinIO et MLflow.
-Les versions sont fixées dans `requirements/` ; aucune clé d'API payante requise.
+| Domaine | Technologies |
+| --- | --- |
+| Langage et API | Python 3.13, FastAPI, Pydantic, HTTPX |
+| Interface | Streamlit, CSS et ressources SVG locales |
+| Documents | PyMuPDF ; ReportLab pour les PDF synthétiques |
+| Recherche et génération | LangChain, Qdrant, Transformers, PyTorch CPU, Ollama |
+| Modèles du profil léger | multilingual-e5-small, Qwen2.5:1.5b |
+| Orchestration et outils | LangGraph, SDK MCP, SDK Telegram |
+| Données et infrastructure | SQLAlchemy, SQLite ; adaptateurs PostgreSQL et MinIO ; Docker Compose |
+| Expérimentation et qualité | MLflow, pytest, Ruff, Playwright, GitHub Actions |
 
-BGE-M3 et Qwen2.5-VL-7B-Instruct restent les cibles académiques. Le profil textuel
-léger utilise E5-small et Qwen2.5:1.5b ; les collections et caches sont séparés.
+BGE-M3 et Qwen2.5-VL-7B-Instruct restent des cibles académiques. Leur présence dans la configuration ne signifie pas qu’ils ont été exécutés ou validés. Les dépendances sont fixées dans `requirements/` ; les poids des modèles sont conservés hors Git.
 
-## Structure
+## Structure du projet
 
 ```text
-src/maintidoc/
-  api/            API V1, multimodale et complète
-  ui/             application, six pages, client HTTP et thème local
-  ingestion/      PDF, extraction et découpage
-  retrieval/      embeddings et Qdrant
-  generation/     chaîne RAG et Ollama
-  multimodal/     figures, CLIP, fusion et VLM
-  agents/         workflow LangGraph et validation humaine
-  mcp_server/     client et serveur MCP
-  storage/        catalogue, objets et maintenance
-  training/       données et adaptation du reranker
-scripts/          lancement, démonstration, contrôles
-tests/           tests unitaires, intégration et sécurité
-configs/          exemples publics et prompts versionnés
-infra/docker/     Dockerfiles et Compose
-docs/            guides, rapports et preuves de contrôle
-evaluation/      gabarits synthétiques non relus
+MaintiDoc/
+├── src/maintidoc/
+│   ├── api/              # Routes, contrats et contrôles serveur
+│   ├── ui/               # Connexion, navigation et six vues
+│   ├── ingestion/        # Extraction et découpage des PDF
+│   ├── corpus/           # Corpus pédagogique et préparation
+│   ├── retrieval/        # Embeddings et index Qdrant
+│   ├── generation/       # RAG, preuves et génération Ollama
+│   ├── multimodal/       # Figures, CLIP, VLM, fusion et reranker
+│   ├── agents/           # Planification et workflow LangGraph
+│   ├── mcp_server/       # Client et serveur MCP
+│   ├── storage/          # Catalogue, objets et maintenance
+│   ├── security/         # Identités et autorisations
+│   ├── bots/             # Intégration Telegram
+│   ├── training/         # Données et adaptation du reranker
+│   └── evaluation/       # Métriques et synthèse des validations
+├── configs/              # Exemples et prompts publics
+├── scripts/              # Lancement, corpus, contrôles et captures
+├── tests/                # Tests logiciels, intégration et sécurité
+├── requirements/         # Dépendances et contraintes de versions
+├── infra/docker/         # Dockerfile et configurations Compose
+├── docs/                 # Guides, rapports et captures réelles
+├── evaluation/           # Gabarits de scénarios et résultats logiciels
+└── .github/workflows/    # Intégration continue
 ```
 
-## Prérequis et installation Windows
+Les documents privés, les bases, les identifiants, les poids, les caches et les journaux restent locaux et sont exclus de la publication.
 
-Depuis la racine existante, conserver l'environnement `.venv` s'il est présent.
-Sur une nouvelle machine seulement : Python 3.13 et un environnement virtuel.
+## Installation et configuration
+
+Prérequis pour la démonstration : **Windows, Python 3.13, Git**, de l’espace disque pour les dépendances et une mémoire suffisante. Le lancement vérifie la RAM disponible. Ollama et les caches des modèles sont nécessaires pour la génération réelle ; la navigation documentaire et MCP ne chargent pas automatiquement de modèle.
+
+Sur une nouvelle machine, depuis PowerShell :
 
 ```powershell
-# Uniquement si .venv n'existe pas :
+git clone https://github.com/SALMA-R/PROJET-ia-generative.git MaintiDoc
+Set-Location MaintiDoc
 py -3.13 -m venv .venv
-# Installation des bibliothèques, aucun poids de modèle :
 & .\.venv\Scripts\python.exe -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -c requirements\constraints-all.txt -r requirements\application.txt -r requirements\dev.txt -r requirements\demo.txt -e .
 & .\.venv\Scripts\python.exe -m pip check
 ```
 
-PyTorch représente une dépendance volumineuse. Sur ce PC, il est déjà installé
-avec le support CPU. Ne pas réinstaller inutilement les bibliothèques ni les poids.
-
-Copier `.env.example` vers `.env` seulement si `.env` est absent. Les secrets
-restent vides dans l'exemple. Sur un clone neuf, initialiser les comptes avec
-`scripts/setup_demo.py` ; ce script refuse d'écraser les identifiants existants.
-Les jetons privés sont conservés sous `artifacts/`, hors Git.
-
-## Lancement de la démonstration
+Dans un workspace déjà installé, conserver `.venv` et les caches existants. Initialiser la configuration et les comptes uniquement s’ils sont absents :
 
 ```powershell
-# Active le profil léger sans écraser les autres paramètres privés :
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# Sur une installation neuve uniquement ; refuse tout écrasement :
+& .\.venv\Scripts\python.exe scripts\setup_demo.py
 & .\.venv\Scripts\python.exe -m maintidoc.core.profile light
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start_application.ps1 -LocalQdrant
 ```
 
-- Interface : **http://127.0.0.1:8503**
-- API et Swagger : **http://127.0.0.1:8003/docs**
-- Santé applicative : **http://127.0.0.1:8003/maintenance/health**
-
-Le lanceur contrôle la mémoire, initialise les équipements fictifs et réutilise
-les services actifs. Il active les comptes de démonstration **localement et
-explicitement**, désactive les modèles multimodaux et le démarrage automatique du
-bot. Sans ce lanceur, le chargement assisté des comptes est désactivé par défaut
-(`MAINTIDOC_UI_DEMO_LOGIN=false`). Les droits restent vérifiés par FastAPI.
-
-Pour préparer les deux PDF de démonstration existants sans IA :
+Les jetons locaux sont générés sous `artifacts/` et ne doivent jamais être partagés. `.env.example` contient seulement la configuration publique. Pour préparer les deux manuels de démonstration sur un clone neuf :
 
 ```powershell
+& .\.venv\Scripts\python.exe scripts\create_demo_pdfs.py
 & .\.venv\Scripts\python.exe scripts\prepare_demo_catalog.py
 ```
 
-Sur un clone dépourvu des deux PDF et du manifeste, les générer une fois avec
-`scripts/create_demo_pdfs.py`. Ne pas régénérer les manuels déjà présents.
+Ne pas régénérer inutilement les documents déjà présents. La génération des PDF ne constitue pas leur indexation vectorielle. Voir le [guide Windows](docs/INSTALLATION_WINDOWS.md) pour les modèles et le [guide du corpus](data/corpus/README.md) pour la préparation des 40 documents synthétiques. Aucun poids ni PDF privé n’est distribué dans ce dépôt.
 
-### RAG réel avec les modèles locaux déjà installés
+## Commandes d’exécution
 
-Vérifier la mémoire et la présence du cache E5-small. Si Ollama n'est pas déjà
-actif, le lancer dans un terminal dédié :
+Depuis la racine du projet :
 
 ```powershell
-$env:OLLAMA_NUM_PARALLEL='1'
-$env:OLLAMA_MAX_LOADED_MODELS='1'
-$env:OLLAMA_KEEP_ALIVE='0'
-ollama serve
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start_application.ps1 -LocalQdrant
 ```
+
+| Service | Adresse locale |
+| --- | --- |
+| Application | http://127.0.0.1:8503 |
+| Documentation interactive de l’API | http://127.0.0.1:8003/docs |
+| Santé de la maintenance | http://127.0.0.1:8003/maintenance/health |
+
+Le lanceur réutilise les services actifs compatibles, initialise les équipements fictifs et active explicitement les comptes de démonstration en local. Choisir un compte, puis cliquer sur **Se connecter**. Le bot Telegram et les modèles multimodaux restent désactivés dans ce lancement.
+
+Ollama est démarré s’il est installé. Aucun téléchargement de poids ni inférence n’est déclenché par le lanceur. Pour vérifier le RAG avec les modèles locaux déjà présents et une mémoire suffisante :
 
 ```powershell
 & .\.venv\Scripts\python.exe scripts\smoke_v1.py --api http://127.0.0.1:8003 --output artifacts\smoke-v1-verification.json
 ```
 
-Le scénario ingère les deux PDF, vérifie la génération française, les citations,
-les accès et l'abstention. Les modèles sont chargés successivement et protégés
-par des gardes mémoire. Aucun téléchargement de poids n'est automatique.
+## Résultats réels des tests
 
-## Tests et validation
+La campagne de publication du **19 décembre 2026** est consignée dans le [rapport de publication](docs/RAPPORT_PUBLICATION_20261219.md).
 
-Sur un clone neuf, générer d’abord les deux manuels synthétiques avec
-`& .\.venv\Scripts\python.exe scripts\create_demo_pdfs.py`. Le workflow GitHub Actions
-effectue cette préparation avant pytest ; les PDF générés restent exclus de Git.
-Les dépendances de génération sont dans `requirements/demo.txt` (ReportLab).
+- **pytest : 282 réussites, 0 échec, 7 ignorés et 10 sous-tests réussis**.
+- **Ruff : analyse et formatage conformes**.
+- **Dépendances : aucune incompatibilité signalée par `pip check`**.
+- **Navigateur réel : connexion, six vues, lecture MCP et déconnexion vérifiées**.
+
+Les tests logiciels peuvent employer des modèles simulés. Ils ne prouvent ni la qualité d’un VLM ou de CLIP, ni l’efficacité d’un reranker adapté. Les tests ignorés correspondent notamment aux essais exigeant des modèles, des services ou une activation explicite.
+
+Les validations textuelles réelles antérieures restent documentées : E5-small, Qdrant local, Qwen2.5:1.5b, citations, abstention et séparation des groupes ; le parcours texte/MCP/brouillon a également été exécuté. La campagne de publication vérifie la navigation et MCP, sans relancer d’inférence lourde.
+
+Commandes reproductibles :
 
 ```powershell
 & .\.venv\Scripts\python.exe -m pytest -q
@@ -179,52 +236,29 @@ Les dépendances de génération sont dans `requirements/demo.txt` (ReportLab).
 & .\.venv\Scripts\python.exe scripts\audit_publication.py
 ```
 
-Dernière vérification du 9 décembre 2026 dans le `.venv` MaintiDoc :
-**217 réussites, 0 échec, 7 ignorés et 10 sous-tests réussis**. La référence récupérée
-202/7 a d'abord été reproduite avant refonte. Après les derniers ajustements visuels,
-27 tests UI ont de nouveau réussi. Les skips ne sont pas des réussites.
+Les captures peuvent être reproduites avec `scripts/capture_publication_ui.py` après installation des dépendances de `requirements/ui-visual.txt`, avec Edge installé et les deux services locaux actifs.
 
-Le RAG léger réel a réussi séparément : E5-small, Qdrant local, Qwen2.5:1.5b,
-citation exacte page 1, refus intergroupes et information absente. Dans Brave,
-les six vues et le parcours conversation → réponse/citation/historique MCP →
-brouillon → accord explicite → ticket fictif ont été vérifiés. Les tests AppTest
-utilisent des réponses HTTP simulées ; les modèles CLIP/VLM et le fine-tuning
-restent non validés. Voir les [preuves et limites](docs/RECUPERATION_VERSION_COMPLETE.md).
+## État d’avancement des quatre phases
 
-La [correction UI/UX](docs/RAPPORT_CORRECTION_INTERFACE.md) documente la revue
-réelle dans Edge, les captures masquées et les contrôles responsive des six pages.
+| Phase | Réalisations étayées | Travaux restant à valider |
+| --- | --- | --- |
+| **1 — Socle documentaire et RAG textuel** | Ingestion, métadonnées, index E5/Qdrant local, API, citations, droits et interface ; démonstration textuelle réelle ; corpus synthétique étendu | Expertise et diversification du corpus, OCR sur scans, évaluation représentative et comparaison avec BGE-M3 |
+| **2 — Multimodalité et adaptation** | Extraction des visuels, préparation photo, contrats VLM/CLIP, fusion, reranker, préparation et entraînement développés | Inférence réelle sur photographies autorisées, 800 à 1 500 triplets vérifiés, entraînement, checkpoint et comparaison nDCG@5/MRR@10 |
+| **3 — Agents et outils métier** | Workflow LangGraph, client/serveur MCP réels, historique fictif, brouillon et approbation humaine avec ACL et idempotence | Démonstration multimodale complète, évaluation des brouillons et robustesse sur des situations représentatives |
+| **4 — Intégration, déploiement et évaluation** | Application web intégrée, tests et CI, documentation, adaptateurs et bot développés | Bot Telegram réel, déploiement Docker/PostgreSQL/MinIO, scénarios humains revus et mesures de qualité, latence et ressources |
 
-## Aperçu réel de l’interface
+Aucune phase n’est présentée comme intégralement achevée. La [matrice des 25 livrables](docs/AUDIT_CONFORMITE_PROFESSEUR.md#5-matrice-des-25-livrables-officiels) et le [bilan du corpus](docs/RAPPORT_CORPUS_DOCUMENTAIRE.md) détaillent les preuves datées et les critères encore ouverts.
 
-![Tableau de bord MaintiDoc — données synthétiques](docs/screenshots/uiux/page-0.png)
+## Limites et perspectives
 
-Cette capture historique précède la refonte conversationnelle du 9 décembre.
-Les champs de jeton sont masqués dans les captures. Le
-[rapport des tests](docs/RAPPORT_TESTS.md) distingue les simulations des essais réels.
+Le corpus actuel est pédagogique et synthétique : 40 PDF ne représentent pas 40 manuels constructeur indépendants. Aucun contenu n’est certifié par un expert industriel. Les photographies industrielles autorisées, les scans et un protocole d’annotation humain restent nécessaires.
 
-## Sécurité et limites
+Les modèles visuels réels, l’adaptation du reranker et la comparaison expérimentale ne sont pas validés. Les quelque 150 scénarios fournis sont des gabarits synthétiques à revoir ; ils ne constituent pas une évaluation achevée. Les quelques temps observés sur la démonstration ne permettent pas de revendiquer un p95 ou une performance générale.
 
-- Aucun ticket sans approbation explicite liée au propriétaire et au contenu exact.
-- PDF, figures, photographies et états de workflow soumis aux droits serveur.
-- Secrets, données privées, poids et bases locales exclus de Git et du contexte Docker.
-- Le modèle académique VLM 7B n'est pas validé sur ce PC de 16 Go.
-- Aucun fine-tuning achevé ni comparaison expérimentale de rerankers revendiquée.
-- Les 150 fiches d'évaluation sont des gabarits **synthétiques et non relus**.
-- Telegram, PostgreSQL, MinIO et Docker nécessitent des essais réels séparés.
-- Les deux PDF officiels ont été lus intégralement ; la matrice des 25 livrables
-  distingue les preuves réelles, les simulations et les exigences encore ouvertes.
+Les prochaines étapes portent sur un corpus autorisé et expertisé, une campagne multimodale sur matériel adapté, des partitions d’apprentissage sans fuite, une comparaison reproductible des modèles et la validation du déploiement complet. Voir les [limites et règles de sécurité](docs/LIMITES_SECURITE.md) et le [guide des expérimentations GPU](docs/GPU_ET_EXPERIMENTATIONS.md).
 
-## Guides
+## Auteure
 
-- [Sommaire de la documentation](docs/README.md)
-- [Architecture technique](docs/ARCHITECTURE.md)
-- [Guide utilisateur](docs/GUIDE_UTILISATEUR.md)
-- [Démonstration devant le professeur](docs/GUIDE_DEMONSTRATION_PROFESSEUR.md)
-- [Installation Windows](docs/INSTALLATION_WINDOWS.md)
-- [API complète](docs/API_COMPLETE.md)
-- [Traçabilité des livrables](docs/LIVRABLES_COMPLETS.md)
-- [Limites et sécurité](docs/LIMITES_SECURITE.md)
-- [Publication GitHub](docs/PUBLICATION_GITHUB.md)
+**Salma Riad — 5IAD, EMSI**
 
-Dépôt cible : https://github.com/SALMA-R/PROJET-ia-generative.git. Publication uniquement après
-contrôle de l'index Git, de l'historique et confirmation explicite du push.
+Projet intégrateur en intelligence artificielle générative, multimodale et agentique appliquée à la maintenance.

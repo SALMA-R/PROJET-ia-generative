@@ -13,10 +13,13 @@ def main():
     from PIL import Image, ImageOps
     from sentence_transformers import SentenceTransformer
 
+    from maintidoc.core.hardware import worker_device
+
+    device = worker_device(torch, request.get("device", "cpu"), minimum_vram_gib=3)
     torch.set_num_threads(request["threads"])
     model = SentenceTransformer(
         request["cache"],
-        device="cpu",
+        device=device,
         local_files_only=True,
         trust_remote_code=False,
         model_kwargs={"use_safetensors": True},

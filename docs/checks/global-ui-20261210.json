@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-10",
+  "browser": "Edge installé",
+  "ai_inference": false,
+  "pages": [
+    {
+      "title": "Assistant IA",
+      "resolutions": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1536,
+          "height": 864,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 768,
+          "height": 900,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "no_horizontal_overflow": true
+        }
+      ],
+      "screenshot": "page-0.png"
+    },
+    {
+      "title": "Tableau de bord",
+      "resolutions": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1536,
+          "height": 864,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 768,
+          "height": 900,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "no_horizontal_overflow": true
+        }
+      ],
+      "screenshot": "page-1.png"
+    },
+    {
+      "title": "Bibliothèque documentaire",
+      "resolutions": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1536,
+          "height": 864,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 768,
+          "height": 900,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "no_horizontal_overflow": true
+        }
+      ],
+      "screenshot": "page-2.png"
+    },
+    {
+      "title": "Maintenance et tickets",
+      "resolutions": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1536,
+          "height": 864,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 768,
+          "height": 900,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "no_horizontal_overflow": true
+        }
+      ],
+      "screenshot": "page-3.png"
+    },
+    {
+      "title": "Évaluation et performances",
+      "resolutions": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1536,
+          "height": 864,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 768,
+          "height": 900,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "no_horizontal_overflow": true
+        }
+      ],
+      "screenshot": "page-4.png"
+    },
+    {
+      "title": "Paramètres",
+      "resolutions": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1536,
+          "height": 864,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 768,
+          "height": 900,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "no_horizontal_overflow": true
+        }
+      ],
+      "screenshot": "page-5.png"
+    }
+  ],
+  "accounts": [
+    {
+      "name": "technicien_pompes",
+      "document_acl": true
+    },
+    {
+      "name": "responsable_compresseurs",
+      "document_acl": true
+    }
+  ],
+  "completed": true,
+  "mcp_read_verified": true,
+  "photo_preview_and_removal_without_analysis": true,
+  "sidebar_scroll_reaches_profile": true
+}

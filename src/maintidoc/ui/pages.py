@@ -1,11 +1,11 @@
 """Les six pages de l'interface existante ; une seule page calculée par interaction."""
 
 import json
-from html import escape
 
 import streamlit as st
 
 from maintidoc.ui.client import APIError
+from maintidoc.ui.design import service_card
 from maintidoc.ui.presentation import document_list, label, render_answer, source_button
 
 PAGES = [
@@ -15,6 +15,7 @@ PAGES = [
     "Gestion documentaire",
     "Maintenance et tickets",
     "Paramètres",
+    "Évaluation et performances",
 ]
 
 
@@ -76,9 +77,20 @@ def dashboard(client, user):
         strict=True,
     ):
         with column, st.container(border=True, key=f"quick-{PAGES.index(title)}"):
-            st.markdown(f"**{title}**")
+            st.markdown(
+                "**"
+                + ("Bibliothèque documentaire" if title == "Gestion documentaire" else title)
+                + "**"
+            )
             st.write(description)
-            st.button("Ouvrir", key=f"go-{title}", on_click=go, args=(title,), width="stretch")
+            st.button(
+                "Ouvrir",
+                key=f"go-{title}",
+                on_click=go,
+                args=(title,),
+                width="stretch",
+                icon=":material/arrow_forward:",
+            )
     st.subheader("État des services")
     health = safe_get(client, "/infrastructure/health", {})
     if health.get("qdrant_mode") == "local":
@@ -89,21 +101,10 @@ def dashboard(client, user):
         [None, "database", "qdrant", "ollama"],
         strict=True,
     ):
-        with column, st.container(border=True):
-            st.markdown(f"**{name}**")
+        with column:
             state = "ok" if key is None else health.get(key, "unknown")
-            status_text = label(state)
-            tone = {
-                "ok": "success",
-                "unavailable": "error",
-                "degraded": "warning",
-                "pending": "warning",
-            }.get(state, "neutral")
-            st.markdown(
-                f'<span class="md-status md-status-{tone}">● {escape(status_text)}</span>',
-                unsafe_allow_html=True,
-            )
-    st.subheader("Activité enregistrée")
+            service_card(name, state, "État contrôlé par FastAPI pour cette session.")
+    st.subheader("Activité récente")
     runs = safe_get(client, "/agent/runs", [])
     if runs:
         st.dataframe(
@@ -213,7 +214,7 @@ def multimodal(client, user):
 
 def documents(client, user):
     page_header(
-        "Gestion documentaire",
+        "Bibliothèque documentaire",
         "Des originaux privés, des métadonnées explicites et une indexation traçable.",
     )
     docs, errors = document_list(client)
@@ -248,6 +249,32 @@ def documents(client, user):
             if doc.get("synthetic"):
                 st.info("Manuel synthétique de démonstration.")
             st.write("Groupes autorisés : " + ", ".join(doc.get("allowed_groups", [])))
+            detail_key = "md_private_document_details_" + doc["document_id"]
+            if st.button(
+                "Voir les métadonnées", key="details-" + doc["document_id"], icon=":material/info:"
+            ):
+                try:
+                    st.session_state[detail_key] = client.get(
+                        f"/catalog/documents/{doc['document_id']}/details"
+                    )
+                except APIError as exc:
+                    st.warning(str(exc))
+            detail = st.session_state.get(detail_key, {})
+            st.caption(
+                "Pages : "
+                + str(detail.get("pages", "non renseignées"))
+                + " · Index visuel : "
+                + label(detail.get("visual_index", "unknown"))
+            )
+            for figure in detail.get("figures", []):
+                st.caption(
+                    "Visuel extrait " + figure["figure_id"] + " · page " + str(figure["page"])
+                )
+                source_button(
+                    client,
+                    figure,
+                    "library-" + doc["document_id"] + "-" + figure["figure_id"],
+                )
             source_button(
                 client,
                 {**doc, "document": doc["name"], "page": 1},
@@ -267,7 +294,7 @@ def documents(client, user):
             "Version du document", "1.0", max_chars=40, key="md_private_document_version"
         )
         equipment_family = c2.text_input(
-            "Famille du document", "pompes", max_chars=80, key="md_private_document_family"
+            "Famille du document", user["groups"][0], max_chars=80, key="md_private_document_family"
         )
         groups = st.multiselect(
             "Groupes autorisés à consulter le document", user["groups"], default=user["groups"][:1]
@@ -440,67 +467,155 @@ def maintenance(client, user):
         st.info("Brouillon annulé. Aucun ticket n'a été créé par cette décision.")
 
 
-def settings(client, user):
+def evaluation(client, user):
     page_header(
-        "Paramètres et état du système", "Des informations vérifiées, sans affichage de secrets."
+        "Évaluation et performances", "Des mesures observées, jamais des valeurs de démonstration."
     )
+    data = safe_get(client, "/evaluation/summary", {})
+    tests = data.get("tests", {})
+    cols = st.columns(3)
+    for col, title, key in zip(
+        cols,
+        ["Tests réussis", "Tests échoués", "Tests ignorés"],
+        ["passed", "failed", "skipped"],
+        strict=True,
+    ):
+        col.metric(title, tests.get(key) if tests.get(key) is not None else "Non évalué")
+    st.caption("Tests logiciels · ils ne valident pas la qualité des modèles multimodaux.")
+    st.subheader("Comparaison du reranker")
+    rows = [
+        {
+            "Configuration": row["configuration"],
+            "nDCG@5": row.get("ndcg@5") if row.get("ndcg@5") is not None else "Non évalué",
+            "MRR@10": row.get("mrr@10") if row.get("mrr@10") is not None else "Non évalué",
+        }
+        for row in data.get("configurations", [])
+    ]
+    if rows:
+        st.dataframe(rows, hide_index=True, width="stretch")
+    else:
+        st.info("Non évalué : aucun résultat expérimental réel disponible.")
+    if not data.get("comparison_evaluated"):
+        st.caption("800 à 1 500 triplets vérifiés, entraînement et test tenu à l’écart requis.")
+    st.subheader("Scénarios et qualité")
+    st.write(
+        "Scénarios revus : "
+        + str(data.get("scenario_reviewed", "Non vérifié"))
+        + " / environ 150 attendus."
+    )
+    st.caption("Citations soutenant les affirmations, latence p50/p95, mémoire GPU : Non évalué.")
+    st.info("Les objectifs du professeur ne sont pas des résultats acquis.")
+
+
+def settings(client, user):
+    page_header("Paramètres et état du système", "Des contrôles réels, sans affichage de secrets.")
+    st.button("Actualiser les statuts", icon=":material/refresh:")
     resources = safe_get(client, "/system/resources", {})
-    ram = resources.get("memory_available_gib")
-    c1, c2, c3 = st.columns(3)
-    c1.metric(
-        "RAM disponible", f"{ram:.2f} Gio" if isinstance(ram, (float, int)) else "Non mesurée"
-    )
-    profile = {"light": "Léger", "academic": "Académique"}.get(
-        resources.get("profile"), "Non vérifié"
-    )
-    c2.metric("Profil actif", profile)
-    with c3, st.container(border=True, key="identity-card"):
-        st.caption("Identité")
-        st.write(user["name"])
     health = safe_get(client, "/infrastructure/health", {})
     rag = safe_get(client, "/health", {})
-    st.caption(
-        "Mode Qdrant : " + ("moteur local" if health.get("qdrant_mode") == "local" else "serveur")
-    )
     caps = safe_get(client, "/multimodal/capabilities", {})
+    st.subheader("Profil et ressources")
+    c1, c2, c3 = st.columns(3)
+    ram = resources.get("memory_available_gib")
+    c1.metric(
+        "RAM disponible", f"{ram:.2f} Gio" if isinstance(ram, (int, float)) else "Non mesurée"
+    )
+    c2.metric(
+        "Profil actif",
+        {"light": "Léger", "academic": "Académique"}.get(resources.get("profile"), "Non vérifié"),
+    )
+    c3.metric("Moteur Qdrant", "Local" if health.get("qdrant_mode") == "local" else "Serveur")
+    st.subheader("Services")
+    names = [
+        ("FastAPI", "ok", "Identité vérifiée côté serveur."),
+        (
+            "Base de données",
+            health.get("database", "unknown"),
+            "Métadonnées et équipements fictifs.",
+        ),
+        ("Qdrant", health.get("qdrant", "unknown"), "Collection du profil actif."),
+        (
+            "Ollama",
+            health.get("ollama", "unknown"),
+            "Processus local ; modèles non chargés par ce contrôle.",
+        ),
+    ]
+    for col, (name, state, detail) in zip(st.columns(4), names, strict=True):
+        with col:
+            service_card(name, state, detail)
+    st.subheader("Modèles IA")
     states = rag.get("services", {})
-    rows = [{"Service": "FastAPI", "État": "Disponible"}]
-    rows += [
-        {"Service": name, "État": label(health.get(key, "unknown"))}
-        for name, key in [
-            ("Qdrant", "qdrant"),
-            ("Ollama", "ollama"),
-            ("Base de données", "database"),
-        ]
-    ]
-    rows += [
-        {"Service": "VLM", "État": label(caps.get("execution_mode", "disabled"))},
-        {"Service": "CLIP", "État": "Activé" if caps.get("visual_search_enabled") else "Désactivé"},
-        {
-            "Service": "Embeddings",
-            "État": label(states.get("e5_small", states.get("bge_m3", "unknown"))),
-        },
-    ]
-    st.dataframe(rows, hide_index=True, width="stretch")
-    st.write("Modèle de génération : " + str(resources.get("llm_model", "Non vérifié")))
-    st.write("Encodeur textuel : " + str(rag.get("embedding_model", "Non vérifié")))
-    st.caption("Groupes autorisés : " + ", ".join(user["groups"]))
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        service_card(
+            "Embeddings",
+            states.get("e5_small", states.get("bge_m3", "unknown")),
+            str(rag.get("embedding_model", resources.get("embedding_model", "Non vérifié"))),
+        )
+    with col2:
+        service_card(
+            "VLM",
+            "disabled" if caps.get("execution_mode", "disabled") == "disabled" else "unknown",
+            caps.get("model_id", "Non configuré"),
+        )
+    with col3:
+        service_card(
+            "CLIP multilingue",
+            "unknown" if caps.get("visual_search_enabled") else "disabled",
+            "L’activation ne constitue pas une évaluation du modèle.",
+        )
+    st.caption(caps.get("reason", "Modèles visuels non vérifiés sur ce poste."))
+    st.write("Génération : " + str(resources.get("llm_model", "Non vérifié")))
+    st.subheader("Identité et autorisations")
+    st.write(user["name"])
+    st.caption("Groupes : " + ", ".join(user["groups"]))
     st.caption("Importation PDF : " + ("autorisée" if user.get("can_ingest") else "non autorisée"))
+    st.subheader("Connexion MCP")
     ids = equipment_ids(client)
-    if st.button("Vérifier la connexion MCP", disabled=not ids):
+    if st.button("Vérifier la connexion MCP", disabled=not ids, icon=":material/hub:"):
         try:
             client.get(f"/equipment/{ids[0]}/history")
-            st.success("Serveur MCP vérifié : lecture réelle d'un historique autorisé.")
+            st.session_state.md_private_mcp_verified = True
         except APIError as exc:
+            st.session_state.md_private_mcp_verified = False
             st.error(str(exc))
-    st.caption(
-        "MCP est vérifié à la demande ; sa disponibilité n'est pas déduite de l'état de FastAPI."
-    )
+    verified = st.session_state.get("md_private_mcp_verified")
+    if verified is True:
+        st.success("Lecture réelle d’un historique autorisé réussie lors du dernier contrôle.")
+    else:
+        st.caption("Non vérifié" if verified is None else "Indisponible lors du dernier contrôle")
+    st.subheader("Telegram")
     telegram = safe_get(client, "/telegram/status", {})
-    st.write("Bot Telegram : " + ("Actif" if telegram.get("running") else "Non démarré"))
-    st.caption("Le jeton Telegram et les jetons personnels ne sont jamais affichés sur cette page.")
+    service_card(
+        "Bot Telegram",
+        "ok"
+        if telegram.get("running")
+        else ("disabled" if telegram.get("configured") else "missing"),
+        "Compte BotFather et liaison d’identités privées requis ; aucun jeton n’est affiché.",
+    )
+    with st.expander("Configuration avancée et outils détaillés"):
+        st.caption(
+            "L’adresse de l’API se règle dans Changer de compte. "
+            "Les modèles nécessitent une autorisation d’acquisition et une mémoire suffisante."
+        )
+        st.button(
+            "Ouvrir l’analyse détaillée",
+            on_click=go,
+            args=("Analyse multimodale",),
+            icon=":material/image_search:",
+        )
+        st.caption(
+            "L’analyse photographique est intégrée à l’assistant principal. "
+            "Cette vue détaillée reste disponible pour les diagnostics du module."
+        )
 
 
-RENDERERS = dict(
-    zip(PAGES, [dashboard, assistant, multimodal, documents, maintenance, settings], strict=True)
-)
+RENDERERS = {
+    "Tableau de bord": dashboard,
+    "Assistant IA": assistant,
+    "Analyse multimodale": multimodal,
+    "Gestion documentaire": documents,
+    "Maintenance et tickets": maintenance,
+    "Paramètres": settings,
+    "Évaluation et performances": evaluation,
+}

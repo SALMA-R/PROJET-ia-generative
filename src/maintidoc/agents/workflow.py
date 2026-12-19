@@ -11,7 +11,9 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
+from maintidoc.agents.planning import plan_request, supported_draft
 from maintidoc.core.errors import Forbidden
+from maintidoc.core.execution import CURRENT, execution_scope
 
 
 class TicketContent(BaseModel):
@@ -40,6 +42,11 @@ class State(TypedDict, total=False):
     request: dict
     answer: dict
     history: dict
+    open_tickets: list
+    planning: dict
+    ticket_clarification: str
+    execution: dict
+    operations: list[dict]
     draft: dict
     approval_token: str
     ticket: dict
@@ -60,6 +67,9 @@ class AgentWorkflow:
 
         def node(name, action):
             def run(state):
+                budget = CURRENT.get()
+                if budget:
+                    budget.remaining()
                 return {**action(state), "trace": [*state.get("trace", []), name]}
 
             graph.add_node(name, run)
@@ -75,12 +85,53 @@ class AgentWorkflow:
             req = s["request"]
             if s.get("answer"):
                 return {}  # Reprise durable : ne pas relancer les modèles.
+            if s.get("planning", {}).get("needs_equipment"):
+                return {
+                    "answer": {
+                        "status": "clarification",
+                        "mode": "none",
+                        "sources": [],
+                        "answer": s["planning"]["clarification"],
+                    }
+                }
             if req.get("photo_id"):
                 if self.image_answer is None:
                     raise Forbidden("Analyse photographique non configurée.")
-                return {"answer": self.image_answer(req, user)}
-            if req.get("question", "").strip():
-                return {"answer": self.answer(req["question"], user)}
+                value = self.image_answer(
+                    {
+                        **req,
+                        "question": s.get("planning", {}).get(
+                            "documentary_question", req["question"]
+                        ),
+                    },
+                    user,
+                )
+                return {
+                    "answer": value,
+                    "operations": [
+                        *s.get("operations", []),
+                        {
+                            "component": "vision_language",
+                            "execution_mode": value.get("execution_mode", "unknown"),
+                        },
+                    ],
+                }
+            if req.get("question", "").strip() and s.get("planning", {}).get("documentary"):
+                return {
+                    "answer": self.answer(
+                        s["planning"].get("documentary_question", req["question"]), user
+                    ),
+                    "operations": [*s.get("operations", []), {"component": "text_rag"}],
+                }
+            if s.get("planning", {}).get("history") or s.get("planning", {}).get("open_tickets"):
+                return {
+                    "answer": {
+                        "status": "tool_result",
+                        "mode": "none",
+                        "sources": [],
+                        "answer": "Consultation de maintenance demandée via MCP.",
+                    }
+                }
             return {
                 "answer": {
                     "status": "clarification",
@@ -91,17 +142,18 @@ class AgentWorkflow:
             }
 
         def history(s):
-            req = s["request"]
-            if req.get("include_history") and req.get("equipment_id"):
-                return {
-                    "history": tools.call(
-                        "get_equipment_history",
-                        {
-                            "equipment_id": req["equipment_id"],
-                        },
-                    )
-                }
-            return {}
+            req, plan = s["request"], s.get("planning", {})
+            updates = {}
+            operations = list(s.get("operations", []))
+            if req.get("equipment_id") and not plan.get("needs_equipment"):
+                for requested, key, tool in [
+                    (plan.get("history"), "history", "get_equipment_history"),
+                    (plan.get("open_tickets"), "open_tickets", "get_open_tickets"),
+                ]:
+                    if requested and key not in s:
+                        updates[key] = tools.call(tool, {"equipment_id": req["equipment_id"]})
+                        operations.append({"component": "mcp", "tool": tool})
+            return {**updates, "operations": operations}
 
         def verify(s):
             answer = s["answer"].get("analysis", s["answer"])
@@ -119,23 +171,24 @@ class AgentWorkflow:
             return {}
 
         def analyze(s):
-            req = s["request"]
-            intents = []
+            req, plan = plan_request(s["request"], self.store.list_equipment(user))
+            if req.get("equipment_id"):
+                self.store.history(req["equipment_id"], user)
+            intents = [
+                key
+                for key in ("documentary", "history", "open_tickets", "draft_ticket")
+                if plan.get(key)
+            ]
             if req.get("photo_id"):
-                intents.append("photo")
-            elif req.get("question", "").strip():
-                intents.append("documentary")
-            if req.get("include_history"):
-                intents.append("history")
-            if req.get("ticket"):
-                intents.append("draft_ticket")
-            return {"intent": intents or ["clarification"]}
+                intents.insert(0, "photo")
+            return {"request": req, "planning": plan, "intent": intents or ["clarification"]}
 
         def respond(s):
             return {
                 "response": {
                     "documentary": s["answer"],
                     "history": s.get("history"),
+                    "open_tickets": s.get("open_tickets"),
                     "scope": "synthetic_equipment_only",
                 }
             }
@@ -145,6 +198,21 @@ class AgentWorkflow:
                 return {"draft": self.store.get_draft(s["draft"]["draft_id"], user)}
             if s["request"].get("ticket"):
                 return {"draft": self.store.draft(s["request"]["ticket"], user)}
+            plan = s.get("planning", {})
+            if plan.get("draft_ticket") and not plan.get("needs_equipment"):
+                if plan.get("conditional_ticket"):
+                    return {
+                        "ticket_clarification": "La nécessité d’une intervention n’est pas "
+                        "établie. Confirmez si vous souhaitez préparer un ticket de contrôle."
+                    }
+                proposed = supported_draft(s["request"], s.get("answer", {}), s.get("history"))
+                if proposed:
+                    validated = TicketContent.model_validate(proposed)
+                    return {"draft": self.store.draft(validated.model_dump(), user)}
+                return {
+                    "ticket_clarification": "Les preuves sont insuffisantes pour proposer "
+                    "un contrôle documenté. Précisez le problème ou fournissez un manuel autorisé."
+                }
             return {}
 
         def approval(s):
@@ -201,6 +269,10 @@ class AgentWorkflow:
         return graph.compile(checkpointer=InMemorySaver())
 
     def start(self, request, user, token):
+        with self.lock, execution_scope():
+            return self._start(request, user, token)
+
+    def _start(self, request, user, token):
         with self.lock:
             fid = uuid4().hex
             graph = self.graph(user, self.tools_factory(token))
@@ -227,6 +299,9 @@ class AgentWorkflow:
         clean = {k: v for k, v in result.items() if k not in {"approval_token", "__interrupt__"}}
         if clean.get("draft"):
             clean["draft"] = self.store.get_draft(clean["draft"]["draft_id"], user)
+        budget = CURRENT.get()
+        if budget:
+            clean["execution"] = budget.snapshot()
         clean["authorized_groups"] = sorted(user.groups)
         clean["status"] = (
             "created"
@@ -237,6 +312,12 @@ class AgentWorkflow:
         return {"workflow_id": fid, **clean}
 
     def resume(self, fid, decision, user, token):
+        with self.lock:
+            saved = self.store.load_flow(fid, user)
+            with execution_scope(saved.get("execution")):
+                return self._resume(fid, decision, user, token)
+
+    def _resume(self, fid, decision, user, token):
         with self.lock:
             saved = self.store.load_flow(fid, user)
             if saved["status"] == "created":

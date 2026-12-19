@@ -3,6 +3,18 @@
 Ce sommaire distingue les guides à jour des preuves et de l’historique académique.
 Les fichiers historiques restent disponibles ; leur date indique leur périmètre.
 
+## Nouvelle version publiée en décembre 2026
+
+- [Rapport de préparation et contrôles de publication du 19 décembre](RAPPORT_PUBLICATION_20261219.md).
+- [Présentation illustrée de la version actuelle](../README.md).
+- [Corpus pédagogique : provenance, statistiques et limites](RAPPORT_CORPUS_DOCUMENTAIRE.md).
+
+## Correction globale du 10 décembre
+
+- [Rapport de correction et matrice des 25 livrables](RAPPORT_CORRECTION_GLOBALE.md)
+- [Procédure GPU et expérimentations](GPU_ET_EXPERIMENTATIONS.md)
+- [Configuration Telegram sécurisée](TELEGRAM_CONFIGURATION.md)
+
 ## Documents à lire en priorité
 
 | Besoin | Document de référence |
@@ -11,7 +23,7 @@ Les fichiers historiques restent disponibles ; leur date indique leur périmètr
 | Conformité officielle des 25 livrables | [AUDIT_CONFORMITE_PROFESSEUR.md](AUDIT_CONFORMITE_PROFESSEUR.md) |
 | Architecture et profils | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Installation et lancement | [INSTALLATION_WINDOWS.md](INSTALLATION_WINDOWS.md) |
-| Utilisation des six pages | [GUIDE_UTILISATEUR.md](GUIDE_UTILISATEUR.md) |
+| Utilisation de l’interface | [GUIDE_UTILISATEUR.md](GUIDE_UTILISATEUR.md) |
 | Soutenance | [GUIDE_DEMONSTRATION_PROFESSEUR.md](GUIDE_DEMONSTRATION_PROFESSEUR.md) |
 | Bilan fonctionnel | [RAPPORT_FINAL_MAINTIDOC.md](RAPPORT_FINAL_MAINTIDOC.md) |
 | Tests et distinction simulation/réel | [RAPPORT_TESTS.md](RAPPORT_TESTS.md) |

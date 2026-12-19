@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from maintidoc.core.errors import Unavailable
+from maintidoc.core.execution import bounded_timeout, reserve_call
 from maintidoc.core.resources import available_memory_gib, require_model_memory
 from maintidoc.core.worker import stop_worker
 from maintidoc.retrieval.embeddings import BGEEmbeddings
@@ -29,6 +30,8 @@ class E5Embeddings(BGEEmbeddings):
     def _encode(self, texts):
         if self.cache_status() != "cached":
             raise Unavailable("Cache E5 incomplet ; préparer le profil léger.")
+        reserve_call("model")
+        timeout = bounded_timeout(self.settings.embedding_timeout_seconds)
         require_model_memory(self.settings.model_min_free_gib)
         import httpx
 
@@ -72,7 +75,7 @@ class E5Embeddings(BGEEmbeddings):
                     minimum = min(minimum, free) if minimum is not None else free
                     if free < self.settings.memory_stop_gib:
                         raise Unavailable("Encodage interrompu : réserve mémoire insuffisante.")
-                if time.monotonic() - start > self.settings.embedding_timeout_seconds:
+                if time.monotonic() - start > timeout:
                     raise Unavailable("Encodage E5 interrompu : délai dépassé.")
                 try:
                     output, error = process.communicate(

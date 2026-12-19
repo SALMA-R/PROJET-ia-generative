@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from maintidoc.bots.state import READY
 from maintidoc.core.application import ApplicationOptions
 
 
@@ -37,26 +38,19 @@ class BotDispatcher:
                 "/approve identifiant empreinte ; /cancel identifiant empreinte."
             )
         if command == "/ask":
-            return json.dumps(
-                call("POST", "/agent/runs", json={"question": argument})["answer"],
-                ensure_ascii=False,
-            )
+            return describe_run(call("POST", "/agent/runs", json={"question": argument}))
         if command == "/analyze":
             if photo is None:
                 return "Joindre une photo JPEG/PNG avec la légende /analyze votre question."
             receipt = call(
                 "POST", "/multimodal/photos", files={"file": ("photo.jpg", photo, "image/jpeg")}
             )
-            return json.dumps(
+            return describe_run(
                 call(
                     "POST",
                     "/agent/runs",
-                    json={
-                        "question": argument,
-                        "photo_id": receipt["photo_id"],
-                    },
-                )["answer"],
-                ensure_ascii=False,
+                    json={"question": argument, "photo_id": receipt["photo_id"]},
+                )
             )
         if command in {"/history", "/tickets"}:
             if argument not in {"DEMO-P100", "DEMO-C200"}:
@@ -111,13 +105,32 @@ class BotDispatcher:
         return "Commande inconnue. Utiliser /start."
 
 
+def describe_run(run):
+    answer = json.dumps(run.get("answer", {}), ensure_ascii=False)
+    if run.get("history"):
+        answer += "\nHistorique MCP : " + json.dumps(run["history"], ensure_ascii=False)
+    if run.get("draft"):
+        draft = run["draft"]
+        answer += (
+            "\nBROUILLON — relire le contenu exact avant approbation :\n"
+            + json.dumps(draft, ensure_ascii=False)
+            + f"\n/approve {run['workflow_id']} {draft['digest']}"
+            + f"\n/cancel {run['workflow_id']} {draft['digest']}"
+        )
+    if run.get("ticket_clarification"):
+        answer += "\n" + run["ticket_clarification"]
+    return answer
+
+
 def telegram_status(options=None, running=False):
     options = options or ApplicationOptions()
     configured = bool(options.telegram_token.get_secret_value())
     return {
         "configured": configured,
         "enabled": options.telegram_enable,
-        "running": bool(running and configured and options.telegram_enable),
+        "running": bool(running and configured and options.telegram_enable and READY.is_set()),
+        "network_verified": READY.is_set(),
+        "transport": options.telegram_transport,
         "note": (
             "Bot inactif : aucun jeton configuré. L'API et l'interface restent disponibles."
             if not configured
@@ -133,6 +146,15 @@ def main(stop_event=None):
         raise SystemExit("Jeton Telegram absent : configurer MAINTIDOC_APP_TELEGRAM_TOKEN.")
     if urlsplit(options.api_url).hostname not in {"127.0.0.1", "localhost", "api"}:
         raise SystemExit("API du bot : adresse locale ou service Docker api requise.")
+    if options.telegram_transport == "ptb":
+        from maintidoc.bots.telegram_sdk import run
+
+        try:
+            run(options, stop_event)
+        except Exception:
+            READY.clear()
+            print("Telegram non démarré : vérifier la configuration privée et la connexion réseau.")
+        return
     bindings = json.loads(options.telegram_bindings.read_text(encoding="utf-8"))
     offset_file = Path("data/private/telegram-offset.json")
     offset_file.parent.mkdir(parents=True, exist_ok=True)
@@ -169,6 +191,7 @@ def main(stop_event=None):
                 payload = response.json()
                 if not payload.get("ok"):
                     raise RuntimeError("Telegram refuse la configuration.")
+                READY.set()
                 for update in payload["result"]:
                     message = update.get("message", {})
                     photo = None
@@ -218,6 +241,7 @@ def main(stop_event=None):
                     temporary.write_text(json.dumps(offset))
                     temporary.replace(offset_file)
             except (httpx.HTTPError, RuntimeError):
+                READY.clear()
                 # Ne jamais imprimer une exception HTTP contenant le jeton dans l'URL.
                 print("Telegram indisponible ; nouvelle tentative dans 5 secondes.")
                 time.sleep(5)

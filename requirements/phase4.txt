@@ -1,2 +1,3 @@
 -r phase3.txt
-# Le bot utilise directement HTTPX (base.txt), sans python-telegram-bot.
+# SDK demandé par la feuille de route ; HTTPX de secours conservé.
+python-telegram-bot==22.8

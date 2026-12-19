@@ -1,0 +1,1025 @@
+{
+  "version": "1.0",
+  "synthetic": true,
+  "expert_reviewed": false,
+  "documents": [
+    {
+      "id": "SYN-P100-01",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "fiche",
+      "title": "Fiche des repères de raccordement",
+      "fact": "La bride d'aspiration de la pompe fictive P-100 porte le repère ASP-P100. La bride de refoulement porte le repère REF-P100.",
+      "limitation": "Les repères servent à relier une question à un schéma. Ils ne donnent ni diamètre de bride ni classe de pression.",
+      "table": [
+        [
+          "Repère",
+          "Fonction"
+        ],
+        [
+          "ASP-P100",
+          "Aspiration"
+        ],
+        [
+          "REF-P100",
+          "Refoulement"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-02",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "filtre",
+      "title": "Procédure de suivi du filtre",
+      "fact": "Le contrôle du filtre de la pompe fictive P-100 est prévu toutes les 200 heures dans le manuel de démonstration version 1.0.",
+      "limitation": "Consigner le compteur dans la fiche de suivi. Cette périodicité est fictive et ne doit être appliquée à aucune pompe réelle.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Équipement",
+          "DEMO-P100"
+        ],
+        [
+          "Périodicité fictive",
+          "200 heures"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-03",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "consignation",
+      "title": "Préparation d'une consignation documentaire",
+      "fact": "Le formulaire de consignation fictif de la pompe P-100 est identifié CONS-P100. Il comporte les rubriques énergie, pression résiduelle et validation du responsable.",
+      "limitation": "Aucune séquence de manœuvre n'est prescrite ici. Sur une installation réelle, seule la procédure de sécurité approuvée du site est applicable.",
+      "table": [
+        [
+          "Rubrique",
+          "État attendu du formulaire"
+        ],
+        [
+          "Énergie",
+          "À documenter"
+        ],
+        [
+          "Validation",
+          "À renseigner par une personne habilitée"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-04",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "garniture",
+      "title": "Fiche d'observation de la garniture",
+      "fact": "La zone de garniture de la pompe fictive P-100 est notée GAR-P100 dans le relevé visuel.",
+      "limitation": "Une trace humide est une observation et ne démontre pas à elle seule une défaillance. Noter la localisation sans inventer de cause.",
+      "table": [
+        [
+          "Zone",
+          "Relevé fictif"
+        ],
+        [
+          "GAR-P100",
+          "Trace humide observée"
+        ],
+        [
+          "Cause",
+          "Non déterminée"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-05",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "alignement",
+      "title": "Compte rendu d'alignement fictif",
+      "fact": "Le rapport d'alignement de démonstration de la pompe P-100 porte la référence ALIGN-P100-01.",
+      "limitation": "Les tolérances, les mesures réelles et l'acceptation ne sont pas renseignées. Ce rapport ne permet pas d'autoriser une remise en service.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Référence",
+          "ALIGN-P100-01"
+        ],
+        [
+          "Mesure réelle",
+          "Non renseignée"
+        ],
+        [
+          "Acceptation",
+          "Non prononcée"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-06",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "vibrations",
+      "title": "Procédure documentaire en cas de vibration",
+      "fact": "Le manuel fictif de la pompe P-100 demande d'arrêter la pompe fictive et de prévenir le superviseur en cas de vibration inhabituelle.",
+      "limitation": "Le présent document complète la page 2 du manuel de démonstration. Il ne fixe aucun seuil vibratoire réel ni diagnostic.",
+      "table": [
+        [
+          "Observation",
+          "Suite documentaire"
+        ],
+        [
+          "Vibration inhabituelle",
+          "Consulter le manuel fictif page 2"
+        ],
+        [
+          "Diagnostic",
+          "Non établi"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-07",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "cavitation",
+      "title": "Fiche d'incertitude sur un bruit",
+      "fact": "Le relevé fictif BRUIT-P100-01 décrit un bruit intermittent près de l'aspiration de la pompe P-100.",
+      "limitation": "La cavitation est une hypothèse non confirmée. Il manque les conditions d'aspiration et un relevé instrumenté pour conclure.",
+      "table": [
+        [
+          "Champ",
+          "État"
+        ],
+        [
+          "Bruit",
+          "Intermittent dans le scénario"
+        ],
+        [
+          "Hypothèse de cavitation",
+          "Non confirmée"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-08",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "mesures",
+      "title": "Tableau des points de relevé",
+      "fact": "Le point de mesure documentaire en amont du filtre P-100 est MP-P100-A. Le point situé en aval est MP-P100-B.",
+      "limitation": "Ces identifiants localisent les relevés ; aucune lecture réelle ni pression différentielle admissible n'est fournie.",
+      "table": [
+        [
+          "Point",
+          "Localisation"
+        ],
+        [
+          "MP-P100-A",
+          "Amont du filtre"
+        ],
+        [
+          "MP-P100-B",
+          "Aval du filtre"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-09",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "graissage",
+      "title": "Registre de lubrification à compléter",
+      "fact": "La fiche de lubrification fictive de la pompe P-100 porte le code LUB-P100.",
+      "limitation": "Le type de lubrifiant, la quantité et l'intervalle ne sont pas définis. Demander la notice constructeur autorisée avant toute décision réelle.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Code de fiche",
+          "LUB-P100"
+        ],
+        [
+          "Lubrifiant et quantité",
+          "Non spécifiés"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-10",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "stock",
+      "title": "Fiche de stockage documentaire",
+      "fact": "Le bac documentaire de pièces de démonstration de la pompe P-100 porte le code BAC-P100-A.",
+      "limitation": "Ce code identifie un rangement fictif, pas une pièce de rechange compatible. La compatibilité doit être vérifiée sur une nomenclature autorisée.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Bac fictif",
+          "BAC-P100-A"
+        ],
+        [
+          "Compatibilité industrielle",
+          "Non vérifiée"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-11",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "schema",
+      "title": "Schéma fonctionnel simplifié de pompe",
+      "fact": "Dans le schéma pédagogique P-100, l'écoulement illustré suit le réservoir, le filtre, la pompe puis le refoulement.",
+      "limitation": "Le dessin n'est pas un plan de fabrication ni un schéma de tuyauterie certifié. Les distances et dimensions ne sont pas à l'échelle.",
+      "table": [
+        [
+          "Ordre",
+          "Élément"
+        ],
+        [
+          "1",
+          "Réservoir"
+        ],
+        [
+          "2",
+          "Filtre"
+        ],
+        [
+          "3",
+          "Pompe"
+        ],
+        [
+          "4",
+          "Refoulement"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-12",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "panneau",
+      "title": "Légende de panneau fictif",
+      "fact": "Sur le panneau fictif de la pompe P-100, le voyant orange VO-P100 signifie demande de contrôle documentaire.",
+      "limitation": "Cette convention est créée pour MaintiDoc. Elle ne correspond à aucun constructeur ; une couleur seule ne permet pas d'identifier une alarme réelle.",
+      "table": [
+        [
+          "Repère",
+          "Signification pédagogique"
+        ],
+        [
+          "VO-P100",
+          "Demande de contrôle documentaire"
+        ],
+        [
+          "État réel",
+          "Non observé"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-13",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "historique",
+      "title": "Historique fictif de contrôle du filtre",
+      "fact": "L'événement documentaire F-P100-01 du 2026-10-14 relate un contrôle fictif du filtre de la pompe P-100, sans anomalie consignée.",
+      "limitation": "Cet historique est un document de corpus, distinct de l'historique dynamique MCP. Aucun travail réel n'a été réalisé.",
+      "table": [
+        [
+          "Date fictive",
+          "Événement"
+        ],
+        [
+          "2026-10-14",
+          "F-P100-01 : contrôle du filtre"
+        ],
+        [
+          "2026-10-21",
+          "F-P100-02 : mise à jour du dossier"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-14",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "incident",
+      "title": "Compte rendu fictif d'un bruit",
+      "fact": "Le dossier incident fictif INC-P100-01 décrit un bruit intermittent signalé lors d'une séance pédagogique.",
+      "limitation": "La cause n'a pas été déterminée. Le dossier ne constitue ni une preuve de panne ni une autorisation de réparation.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Dossier",
+          "INC-P100-01"
+        ],
+        [
+          "Cause",
+          "Non déterminée"
+        ],
+        [
+          "Statut documentaire",
+          "À clarifier"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-15",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "controle",
+      "title": "Liste de contrôle de réception du dossier",
+      "fact": "Le contrôle documentaire de la pompe P-100 demande de vérifier la version, les pages citées et les groupes autorisés.",
+      "limitation": "La validation de ce dossier ne vaut pas acceptation technique de la pompe. Les documents inconnus restent non fiables.",
+      "table": [
+        [
+          "Contrôle",
+          "Résultat à consigner"
+        ],
+        [
+          "Version",
+          "Présente ou absente"
+        ],
+        [
+          "Page citée",
+          "Vérifiée ou non"
+        ],
+        [
+          "Droits",
+          "Autorisés ou refusés"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-16",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "photo",
+      "title": "Guide de prise de photographie de pompe",
+      "fact": "Le protocole pédagogique SYN-P100-16 demande une vue globale, une vue lisible du panneau et une vue nette de la plaque signalétique. Aucune photographie industrielle externe n’est intégrée dans ce document.",
+      "limitation": "La figure est un schéma de préparation de la prise de vue, pas une photographie ni une observation d’un matériel. Les deux photos Wikimedia envisagées n’ont pas été téléchargées : HTTP 403.",
+      "table": [
+        [
+          "Vue demandée",
+          "But documentaire"
+        ],
+        [
+          "Vue globale",
+          "Contexte de l’équipement"
+        ],
+        [
+          "Panneau",
+          "Lire les repères"
+        ],
+        [
+          "Plaque signalétique",
+          "Confirmer l’identité"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-17",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "donnees",
+      "title": "Dictionnaire des relevés de pompe",
+      "fact": "Le champ compteur_heures du relevé pédagogique P-100 est exprimé en heures. Le champ observation contient un texte libre.",
+      "limitation": "Un champ vide signifie non renseigné, jamais zéro ni absence de défaut. Les observations restent des données non fiables.",
+      "table": [
+        [
+          "Champ",
+          "Unité ou type"
+        ],
+        [
+          "compteur_heures",
+          "heures"
+        ],
+        [
+          "observation",
+          "texte libre"
+        ],
+        [
+          "validation",
+          "à renseigner"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-18",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "ticket",
+      "title": "Exemple de brouillon documentaire de pompe",
+      "fact": "Le modèle de brouillon documentaire de la pompe P-100 porte la référence TPL-P100 et demande une description factuelle et une source.",
+      "limitation": "Ce PDF ne crée aucun ticket. La création applicative passe par LangGraph et MCP après approbation du contenu exact par l'utilisateur.",
+      "table": [
+        [
+          "Rubrique",
+          "Contenu attendu"
+        ],
+        [
+          "Équipement",
+          "DEMO-P100"
+        ],
+        [
+          "Source",
+          "Document et page"
+        ],
+        [
+          "Décision",
+          "Approbation humaine requise"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-P100-19",
+      "family": "pompes",
+      "equipment": "DEMO-P100",
+      "short": "P100",
+      "topic": "ambiguite",
+      "title": "Cas de clarification sur une plaque illisible",
+      "fact": "Dans le cas pédagogique PLAQUE-P100, la plaque est supposée illisible. La clarification attendue demande une photographie nette de la plaque signalétique.",
+      "limitation": "Aucune photographie de plaque illisible n'est prétendue observée ici. Il s'agit d'un scénario textuel, sans diagnostic ni valeur de confiance.",
+      "table": [
+        [
+          "Élément",
+          "État"
+        ],
+        [
+          "Plaque signalétique",
+          "Supposée illisible"
+        ],
+        [
+          "Référence constructeur",
+          "À demander"
+        ]
+      ],
+      "reference": "DEMO_pompe_P100.pdf"
+    },
+    {
+      "id": "SYN-C200-01",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "fiche",
+      "title": "Fiche des repères de raccordement",
+      "fact": "L'entrée d'air du compresseur fictif C-200 porte le repère ENT-C200. La sortie vers le réseau porte le repère RES-C200.",
+      "limitation": "Ces repères ne spécifient ni raccord, ni débit, ni classe de pression. Le manuel de démonstration reste la référence pour ses valeurs fictives.",
+      "table": [
+        [
+          "Repère",
+          "Fonction"
+        ],
+        [
+          "ENT-C200",
+          "Entrée d'air"
+        ],
+        [
+          "RES-C200",
+          "Sortie vers le réseau"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-02",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "admission",
+      "title": "Procédure documentaire du filtre d'admission",
+      "fact": "La fiche de suivi du filtre d'admission du compresseur fictif C-200 porte le code FIL-C200.",
+      "limitation": "Aucune périodicité constructeur n'est fournie pour C-200. Ne pas transférer à ce compresseur les 200 heures du filtre de la pompe P-100.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Code de fiche",
+          "FIL-C200"
+        ],
+        [
+          "Périodicité C-200",
+          "Non définie"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-03",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "consignation",
+      "title": "Préparation d'une consignation de compresseur",
+      "fact": "Le formulaire de consignation fictif du compresseur C-200 est CONS-C200. Il demande de documenter l'énergie et le stockage d'air sous pression.",
+      "limitation": "Ce support n'est pas une procédure de dépressurisation. Sur une installation réelle, utiliser les procédures approuvées et le personnel habilité.",
+      "table": [
+        [
+          "Rubrique",
+          "Information à documenter"
+        ],
+        [
+          "Énergie",
+          "Source à identifier"
+        ],
+        [
+          "Air stocké",
+          "Présence à vérifier"
+        ],
+        [
+          "Validation",
+          "Personne habilitée"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-04",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "condensats",
+      "title": "Fiche d'observation des condensats",
+      "fact": "Le point documentaire de collecte des condensats du compresseur fictif C-200 est COND-C200.",
+      "limitation": "Aucune instruction de rejet, de purge sous pression ou de traitement des déchets n'est donnée. Les règles du site réel priment.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Point de relevé",
+          "COND-C200"
+        ],
+        [
+          "Volume réel",
+          "Non mesuré"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-05",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "transmission",
+      "title": "Rapport fictif d'inspection de transmission",
+      "fact": "Le rapport de démonstration de la transmission du compresseur C-200 est TRANS-C200-01.",
+      "limitation": "Le type de transmission et les tensions admissibles ne sont pas renseignés. Ne pas supposer la présence d'une courroie depuis un schéma simplifié.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Référence",
+          "TRANS-C200-01"
+        ],
+        [
+          "Transmission réelle",
+          "Non spécifiée"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-06",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "bruit",
+      "title": "Fiche de signalement acoustique",
+      "fact": "Le signalement fictif BRUIT-C200-01 décrit un sifflement intermittent à proximité du compresseur C-200.",
+      "limitation": "Ce signalement ne permet pas de confirmer une fuite. Il manque la localisation et des mesures autorisées avant toute conclusion.",
+      "table": [
+        [
+          "Champ",
+          "État"
+        ],
+        [
+          "Sifflement",
+          "Signalé dans le scénario"
+        ],
+        [
+          "Fuite",
+          "Non confirmée"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-07",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "refroidissement",
+      "title": "Relevé visuel de ventilation",
+      "fact": "Le repère documentaire de la grille de ventilation du compresseur C-200 est VENT-C200.",
+      "limitation": "L'observation d'une grille ne prouve pas que le refroidissement fonctionne. Aucune température maximale admissible n'est définie dans cette fiche.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Repère",
+          "VENT-C200"
+        ],
+        [
+          "Température réelle",
+          "Non mesurée"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-08",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "mesures",
+      "title": "Tableau des points de relevé d'air",
+      "fact": "Le point de relevé pédagogique en sortie de compresseur C-200 est MC-C200-A. Le point du réservoir est MC-C200-B.",
+      "limitation": "Les points ne fournissent pas une lecture ni une limite de sécurité. Les pressions de service réelles exigent une documentation approuvée.",
+      "table": [
+        [
+          "Point",
+          "Localisation"
+        ],
+        [
+          "MC-C200-A",
+          "Sortie du compresseur"
+        ],
+        [
+          "MC-C200-B",
+          "Réservoir pédagogique"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-09",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "lubrification",
+      "title": "Registre de lubrification de compresseur",
+      "fact": "La fiche de lubrification fictive du compresseur C-200 est LUB-C200.",
+      "limitation": "La présence d'huile, son type et sa quantité ne sont pas spécifiés. Ne pas déduire un circuit lubrifié d'une photographie générique.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Fiche",
+          "LUB-C200"
+        ],
+        [
+          "Lubrifiant",
+          "Non spécifié"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-10",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "stock",
+      "title": "Fiche de stockage des pièces de compresseur",
+      "fact": "Le bac documentaire du compresseur C-200 est BAC-C200-B.",
+      "limitation": "Il ne désigne aucune pièce compatible avec un compresseur industriel réel. Toute commande réelle exige une référence constructeur vérifiée.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Bac fictif",
+          "BAC-C200-B"
+        ],
+        [
+          "Pièce industrielle",
+          "Non définie"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-11",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "schema",
+      "title": "Schéma fonctionnel d'air comprimé",
+      "fact": "Dans le schéma pédagogique C-200, le trajet illustré suit le filtre d'admission, le compresseur, le réservoir et le réseau.",
+      "limitation": "Le dessin n'inclut pas les organes de sécurité d'une installation réelle. Il ne peut servir de plan de montage ni de dimensionnement.",
+      "table": [
+        [
+          "Ordre",
+          "Élément"
+        ],
+        [
+          "1",
+          "Filtre d'admission"
+        ],
+        [
+          "2",
+          "Compresseur"
+        ],
+        [
+          "3",
+          "Réservoir"
+        ],
+        [
+          "4",
+          "Réseau"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-12",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "panneau",
+      "title": "Légende de panneau de compresseur fictif",
+      "fact": "Sur le panneau fictif C-200, le voyant orange VO-C200 signifie dossier de contrôle à compléter.",
+      "limitation": "Cette signification diffère volontairement de VO-P100. La couleur orange seule ne permet pas de choisir la bonne notice.",
+      "table": [
+        [
+          "Repère",
+          "Signification pédagogique"
+        ],
+        [
+          "VO-C200",
+          "Dossier de contrôle à compléter"
+        ],
+        [
+          "État observé",
+          "Aucun"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-13",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "historique",
+      "title": "Historique fictif du dossier de compresseur",
+      "fact": "L'événement documentaire F-C200-01 du 2026-10-15 correspond à une revue fictive du dossier du compresseur C-200.",
+      "limitation": "Il s'agit d'un historique documentaire synthétique, pas d'un résultat de l'outil MCP ni d'une intervention réelle.",
+      "table": [
+        [
+          "Date fictive",
+          "Événement"
+        ],
+        [
+          "2026-10-15",
+          "F-C200-01 : revue du dossier"
+        ],
+        [
+          "2026-10-22",
+          "F-C200-02 : classement de la fiche"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-14",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "incident",
+      "title": "Compte rendu fictif de sifflement",
+      "fact": "Le dossier fictif INC-C200-01 rapporte un sifflement intermittent près du compresseur C-200.",
+      "limitation": "Le dossier est à clarifier et ne prouve pas une fuite ou une défaillance. Aucun équipement réel n'est concerné.",
+      "table": [
+        [
+          "Champ",
+          "Valeur"
+        ],
+        [
+          "Dossier",
+          "INC-C200-01"
+        ],
+        [
+          "Cause",
+          "Non déterminée"
+        ],
+        [
+          "Statut",
+          "À clarifier"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-15",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "controle",
+      "title": "Liste de contrôle du dossier d'air comprimé",
+      "fact": "La liste de contrôle documentaire C-200 vérifie la correspondance entre l'identifiant d'équipement, la notice et les droits du lecteur.",
+      "limitation": "Une fiche d'un autre équipement ne constitue pas une preuve pertinente. La présence d'une page ne suffit pas à valider une affirmation.",
+      "table": [
+        [
+          "Contrôle",
+          "Résultat à relever"
+        ],
+        [
+          "Équipement",
+          "Correspondance"
+        ],
+        [
+          "Notice",
+          "Version vérifiée"
+        ],
+        [
+          "Accès",
+          "Groupe autorisé"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-16",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "photo",
+      "title": "Guide de prise de photographie de compresseur",
+      "fact": "Le protocole pédagogique SYN-C200-16 demande une vue globale, une vue lisible du panneau et une vue nette de la plaque signalétique. Aucune photographie industrielle externe n’est intégrée dans ce document.",
+      "limitation": "La figure est un schéma de préparation de la prise de vue, pas une photographie ni une observation d’un matériel. Les deux photos Wikimedia envisagées n’ont pas été téléchargées : HTTP 403.",
+      "table": [
+        [
+          "Vue demandée",
+          "But documentaire"
+        ],
+        [
+          "Vue globale",
+          "Contexte de l’équipement"
+        ],
+        [
+          "Panneau",
+          "Lire les repères"
+        ],
+        [
+          "Plaque signalétique",
+          "Confirmer l’identité"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-17",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "donnees",
+      "title": "Dictionnaire des relevés de compresseur",
+      "fact": "Le champ observation_sonore du relevé C-200 est un texte libre. Le champ point_mesure contient un identifiant de point documentaire.",
+      "limitation": "Une observation sonore ne vaut pas mesure instrumentée. Une valeur non renseignée reste inconnue et ne doit pas être complétée par le modèle.",
+      "table": [
+        [
+          "Champ",
+          "Type"
+        ],
+        [
+          "observation_sonore",
+          "texte libre"
+        ],
+        [
+          "point_mesure",
+          "identifiant"
+        ],
+        [
+          "valeur",
+          "non renseignée"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-18",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "ticket",
+      "title": "Exemple de brouillon documentaire de compresseur",
+      "fact": "Le modèle de brouillon du compresseur C-200 est TPL-C200. Il comporte une observation, une référence documentaire et une demande de revue.",
+      "limitation": "Ce PDF n'est pas un ticket créé. L'application doit afficher le contenu exact et attendre l'approbation humaine avant tout appel de création MCP.",
+      "table": [
+        [
+          "Rubrique",
+          "Contenu"
+        ],
+        [
+          "Équipement",
+          "DEMO-C200"
+        ],
+        [
+          "Source",
+          "Document et page"
+        ],
+        [
+          "Approbation",
+          "Obligatoire"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    },
+    {
+      "id": "SYN-C200-19",
+      "family": "compresseurs",
+      "equipment": "DEMO-C200",
+      "short": "C200",
+      "topic": "ambiguite",
+      "title": "Cas de clarification sur le voyant orange",
+      "fact": "Le cas pédagogique VOYANT-C200 exige de confirmer l'équipement et le repère du voyant avant d'interpréter sa signification documentaire.",
+      "limitation": "Aucune observation visuelle réelle n'a été faite dans ce cas textuel. Demander une vue lisible du panneau et de sa référence.",
+      "table": [
+        [
+          "Information",
+          "État"
+        ],
+        [
+          "Identité du panneau",
+          "À confirmer"
+        ],
+        [
+          "Voyant",
+          "Repère à lire"
+        ],
+        [
+          "Diagnostic",
+          "Non établi"
+        ]
+      ],
+      "reference": "DEMO_compresseur_C200.pdf"
+    }
+  ]
+}

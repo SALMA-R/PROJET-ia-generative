@@ -16,7 +16,13 @@ class RealVLMTest(unittest.TestCase):
 
         buffer = io.BytesIO()
         Image.new("RGB", (64, 64), "white").save(buffer, format="PNG")
-        model = LocalVisionLanguageModel(VLMOptions(enabled=True, profile="light"))
+        model = LocalVisionLanguageModel(
+            VLMOptions(
+                enabled=True,
+                profile=os.getenv("MAINTIDOC_TEST_VLM_PROFILE", "light"),
+                device=os.getenv("MAINTIDOC_TEST_DEVICE", "cpu"),
+            )
+        )
         try:
             result = model.propose(
                 AnalysisInput(

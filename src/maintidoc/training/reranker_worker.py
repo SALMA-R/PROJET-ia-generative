@@ -17,6 +17,7 @@ def main():
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+    from maintidoc.core.hardware import worker_device
     from maintidoc.evaluation.ranking import (
         authorized_query,
         benchmark_from_triplets,
@@ -26,6 +27,7 @@ def main():
     from maintidoc.training.triplets import load_dataset
 
     options = request.get("options", {})
+    device = worker_device(torch, options.get("device", "cpu"), minimum_vram_gib=3)
     seed = options.get("seed", 42)
     random.seed(seed)
     torch.manual_seed(seed)
@@ -38,7 +40,7 @@ def main():
         local_files_only=True,
         trust_remote_code=False,
         use_safetensors=True,
-    ).to("cpu")
+    ).to(device)
     if model.config.num_labels != 1:
         raise ValueError("Le reranker doit produire un seul logit par paire.")
     max_length = options.get("max_length", 256)
@@ -53,7 +55,7 @@ def main():
             truncation="only_second",
             max_length=max_length,
             return_tensors="pt",
-        )
+        ).to(device)
 
     def scores(question, texts):
         model.eval()
@@ -93,7 +95,7 @@ def main():
             "base_revision": REVISION,
             "dataset_sha256": dataset_hash,
             "loss": "pairwise_softplus_negative_minus_positive",
-            "device": "cpu",
+            "device": device,
             "epochs": options["epochs"],
             "learning_rate": options["learning_rate"],
             "accumulation_steps": options["accumulation_steps"],

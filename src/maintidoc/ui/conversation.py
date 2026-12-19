@@ -51,6 +51,7 @@ def new_conversation():
 
 
 def choose_conversation(cid):
+    st.session_state.md_private_photo_epoch = st.session_state.get("md_private_photo_epoch", 0) + 1
     st.session_state.md_private_conversation_id = cid
     st.session_state.pop("md_sources", None)
     st.session_state.pop("md_private_context_choice", None)
@@ -83,16 +84,17 @@ def sidebar(client):
         ids = []
     st.selectbox("Équipement actif", ["Aucun"] + ids, key="md_private_active_equipment")
     st.caption("Équipements fictifs uniquement.")
-    st.button("Nouvelle conversation", on_click=new_conversation, width="stretch")
-    st.caption("CONVERSATIONS DE CETTE SESSION")
+    st.caption("CONVERSATIONS RÉCENTES")
     for cid, conversation in reversed(list(st.session_state.md_private_conversations.items())):
         st.button(
-            conversation["title"][:44],
+            conversation["title"],
+            help=conversation["title"],
             key="md_private_conversation_" + cid,
             on_click=choose_conversation,
             args=(cid,),
             width="stretch",
-            type="primary" if cid == st.session_state.md_private_conversation_id else "secondary",
+            type="secondary" if cid == st.session_state.md_private_conversation_id else "tertiary",
+            icon=":material/forum:",
         )
     with st.expander("Demandes enregistrées sur le serveur"):
         st.caption("Chaque parcours est conservé par FastAPI pour votre identité.")
@@ -119,6 +121,8 @@ def response_text(value):
     if mode == "simulated":
         st.warning("Simulation : ce résultat ne valide aucun modèle réel.")
     st.markdown(result.get("answer") or "Aucune réponse documentaire dans ce parcours.")
+    if result.get("clarification_question"):
+        st.info(result["clarification_question"])
     if result.get("clarification"):
         clarification = result["clarification"]
         st.info(
@@ -183,6 +187,10 @@ def evidence(client, exchange):
         st.info("Les sources, figures et résultats MCP apparaîtront après une demande.")
         st.caption("Aucune analyse, citation ou mesure n'est préremplie.")
         return
+    run = exchange.get("run", {})
+    eid = run.get("request", {}).get("equipment_id")
+    if eid:
+        st.caption("Équipement : " + eid + " · démonstration")
     value = exchange.get("answer", {})
     result = value.get("analysis", value)
     run = exchange.get("run", {})
@@ -231,13 +239,56 @@ def evidence(client, exchange):
             st.write(f"{event.get('date', '—')} · {event.get('description', '')}")
         if not history.get("history"):
             st.caption("Historique consulté : aucune intervention retournée.")
+    if run.get("open_tickets") is not None:
+        st.caption("TICKETS CONSULTÉS VIA MCP")
+        rows = run["open_tickets"]
+        if rows:
+            st.dataframe(
+                [
+                    {
+                        "Identifiant": t.get("ticket_id"),
+                        "Titre": t.get("title"),
+                        "Statut": label(t.get("status")),
+                    }
+                    for t in rows
+                ],
+                hide_index=True,
+                width="stretch",
+            )
+        else:
+            st.caption("Aucun ticket retourné pour cet équipement.")
     if run.get("ticket"):
         st.write("Ticket MCP : " + run["ticket"]["ticket_id"])
         st.caption("Statut : " + label(run["ticket"].get("status")))
     with st.expander("Traçabilité du parcours"):
         st.caption("Identifiant du workflow")
         st.code(fid, language=None)
-        st.write(" → ".join(run.get("trace", [])) or "Trace non disponible.")
+        st.caption("Nœuds traversés (un nœud peut décider de ne pas appeler d’outil).")
+        names = {
+            "identity": "Droits d’accès",
+            "analyze": "Analyse de la demande",
+            "retrieve": "Recherche / réponse",
+            "history": "Besoins MCP",
+            "verify_sources": "Vérification des références",
+            "respond": "Réponse",
+            "draft": "Brouillon éventuel",
+            "human_approval": "Approbation humaine",
+            "execute": "Création autorisée",
+        }
+        st.write(
+            " → ".join(names.get(n, n) for n in run.get("trace", [])) or "Trace non disponible."
+        )
+        for operation in run.get("operations", []):
+            if operation.get("component") == "mcp":
+                st.caption("Outil effectivement consulté : " + operation.get("tool", ""))
+        budget = run.get("execution", {})
+        if budget:
+            st.caption(
+                f"{budget.get('mcp_calls', 0)} appels MCP · "
+                f"{budget.get('model_calls', 0)} appels de modèle · "
+                f"{budget.get('automatic_seconds', 0):.1f} s de traitement automatique"
+            )
+        st.caption("Routage : règles françaises bornées ; aucun plan de LLM n’est simulé.")
         prompt = run.get("prompt", {})
         if prompt:
             st.caption("Prompt " + prompt.get("version", "non renseigné"))
@@ -245,191 +296,154 @@ def evidence(client, exchange):
         st.caption("Les scores de recherche ne sont pas des probabilités de diagnostic.")
 
 
-def assistant(client, user):
-    st.caption("MAINTIDOC / ASSISTANT DOCUMENTAIRE")
-    st.title("Une question. Des preuves. Une décision maîtrisée.")
-    st.write("Assistant documentaire multimodal et agentique pour la maintenance.")
-    with st.container(key="conversation-layout"):
-        center, right = st.columns([1.8, 1], gap="large")
-    chat = active_chat()
-    eid = st.session_state.get("md_private_active_equipment", "Aucun")
-    with center:
-        st.subheader("Conversation")
-        st.caption("Équipement : " + eid + " · démonstration sur équipements fictifs.")
-        if not chat:
-            st.info(
-                "Posez une question sur vos documents autorisés, avec une "
-                "photographie si le VLM est disponible."
-            )
-        for i, exchange in enumerate(chat):
-            with st.chat_message("user"):
-                st.write(exchange["question"])
-                if exchange.get("photo_id"):
-                    st.caption("Photographie privée jointe à cette demande.")
-            with st.chat_message("assistant"):
-                if exchange.get("kind") == "ticket":
-                    st.write("Le brouillon est prêt pour votre relecture.")
-                elif exchange.get("kind") == "history":
-                    st.write(
-                        "L'historique a été consulté via le serveur MCP. Consultez "
-                        "le volet de preuves."
+def submit_exchange(client, question, files, caps):
+    """Un seul envoi HTTP vers LangGraph ; fichiers contrôlés avant transfert privé."""
+    if len(question.strip()) < 3:
+        st.warning("Précisez votre question en trois caractères au minimum.")
+        return
+    try:
+        body = {"question": question.strip()}
+        eid = st.session_state.get("md_private_active_equipment", "Aucun")
+        if eid != "Aucun":
+            body["equipment_id"] = eid
+        if files:
+            photo = files[0]
+            preview_photo(photo.getvalue())
+            if caps.get("execution_mode", "disabled") == "disabled":
+                st.warning(
+                    "Analyse photographique indisponible : "
+                    + caps.get(
+                        "reason",
+                        "le VLM est désactivé. Envoyez une question sans photo "
+                        "pour le RAG textuel.",
                     )
-                else:
-                    response_text(exchange.get("answer", {}))
-                ticket_decision(
-                    client, exchange, f"{st.session_state.md_private_conversation_id}-{i}"
                 )
-        with st.expander("Exemples pour les manuels synthétiques"):
+                return
+            receipt = client.post(
+                "/multimodal/photos", files={"file": (photo.name, photo.getvalue(), photo.type)}
+            )
+            body["photo_id"] = receipt["photo_id"]
+        with st.spinner("Recherche de preuves et consultation des outils nécessaires…"):
+            run = client.post("/agent/runs", json=body)
+        append_exchange(question.strip(), run, photo_id=body.get("photo_id"))
+        st.rerun()
+    except (ValueError, OSError, Image.DecompressionBombError):
+        st.error("Photo illisible : utilisez un JPEG/PNG de 8 Mo et 12 mégapixels au maximum.")
+    except APIError as exc:
+        st.error(str(exc))
+        st.caption("Aucune réponse n’est fabriquée. Consultez l’état des services dans Paramètres.")
+
+
+def assistant(client, user):
+    st.caption("MAINTIDOC / ASSISTANT MULTIMODAL")
+    st.title("Une question. Des preuves. Une décision maîtrisée.")
+    st.caption(
+        "Interrogez vos manuels, joignez une photo et consultez la maintenance en une demande."
+    )
+    chat = active_chat()
+    try:
+        caps = client.get("/multimodal/capabilities")
+    except APIError:
+        caps = {"execution_mode": "disabled", "reason": "Le service multimodal ne répond pas."}
+    with st.container(key="conversation-layout"):
+        center, right = st.columns([1.9, 1], gap="large")
+    with center:
+        if not chat:
+            equipment = client.get("/equipment")
+            first_id = equipment[0]["equipment_id"] if equipment else "l’équipement sélectionné"
+            primary_question = (
+                "Quelle est la pression nominale de la pompe P-100 ?"
+                if "pompes" in user["groups"]
+                else f"Quelles consignes sont documentées pour {first_id} ?"
+            )
+            st.subheader("Comment puis-je vous aider ?")
+            st.caption(
+                "Documents autorisés, historique de maintenance et tickets soumis à votre accord."
+            )
             for i, question in enumerate(
                 [
-                    "Quelle est la pression nominale de la pompe P-100 ?",
-                    "À quelle fréquence faut-il contrôler le filtre ?",
+                    primary_question,
+                    f"Consulte l’historique et les tickets ouverts de {first_id}.",
+                    primary_question + " Consulte les dernières interventions "
+                    "et prépare un ticket de contrôle.",
                 ]
             ):
                 st.button(
                     question,
                     key=f"suggest-{i}",
-                    on_click=lambda q=question: st.session_state.update(md_private_question=q),
+                    icon=":material/arrow_outward:",
+                    on_click=lambda q=question: st.session_state.update(
+                        {
+                            "md_private_composer_"
+                            + str(st.session_state.get("md_private_photo_epoch", 0)): q
+                        }
+                    ),
                     width="stretch",
                 )
-        try:
-            caps = client.get("/multimodal/capabilities")
-        except APIError as exc:
-            st.warning(str(exc))
-            caps = {}
-        mode = caps.get("execution_mode", "disabled")
-        photo = st.file_uploader(
-            "Joindre une photographie JPEG ou PNG",
-            type=["jpg", "jpeg", "png"],
+        for i, exchange in enumerate(chat):
+            with st.chat_message("user", avatar=":material/person:"):
+                st.write(exchange["question"])
+                if exchange.get("photo_id"):
+                    st.caption("Photographie privée jointe à cette demande.")
+            with st.chat_message("assistant", avatar=":material/auto_awesome:"):
+                response_text(exchange.get("answer", {}))
+                run = exchange.get("run", {})
+                if run.get("ticket_clarification"):
+                    st.info(run["ticket_clarification"])
+                tools = [
+                    o.get("tool") for o in run.get("operations", []) if o.get("component") == "mcp"
+                ]
+                if tools:
+                    st.caption("Consultation MCP effectuée : " + ", ".join(tools))
+                if exchange.get("kind") == "history" or run.get("history"):
+                    st.caption("Historique disponible dans le panneau de preuves.")
+                ticket_decision(
+                    client, exchange, f"{st.session_state.md_private_conversation_id}-{i}"
+                )
+        if caps.get("execution_mode", "disabled") == "disabled":
+            st.caption(
+                "Photographies : analyse désactivée sur ce profil. "
+                "Les services textuels et MCP sont vérifiés au moment de la demande."
+            )
+        with st.expander("Disponibilité de la recherche multimodale", expanded=False):
+            st.caption(
+                caps.get("reason")
+                or "Le VLM doit être configuré et vérifié avant une analyse réelle."
+            )
+            st.caption(
+                "Recherche visuelle CLIP : "
+                + (
+                    "activée, à évaluer"
+                    if caps.get("visual_search_enabled")
+                    else "désactivée ; poids et mémoire requis."
+                )
+            )
+        submitted = st.chat_input(
+            "Écrivez votre question ou joignez une photographie…",
+            key="md_private_composer_" + str(st.session_state.get("md_private_photo_epoch", 0)),
+            accept_file=True,
+            file_type=["jpg", "jpeg", "png"],
             max_upload_size=8,
-            key="md_private_conversation_photo_"
-            + str(st.session_state.get("md_private_photo_epoch", 0)),
+            max_chars=2000,
         )
-        if mode == "disabled":
-            st.caption(
-                "VLM indisponible : les questions textuelles restent "
-                "possibles. Aucune analyse visuelle n'est simulée."
-            )
-        elif mode == "simulated":
-            st.warning("VLM simulé : ce mode ne valide pas une analyse visuelle réelle.")
-        invalid_photo = False
-        if not caps.get("visual_search_enabled"):
-            st.caption("CLIP désactivé : la recherche visuelle réelle n’est pas validée ici.")
-        if photo:
-            if photo.size > caps.get("max_photo_bytes", 8 * 1024 * 1024):
-                st.error("Photographie trop volumineuse : limite de 8 Mo.")
-                return
-            try:
-                st.image(
-                    preview_photo(photo.getvalue()),
-                    caption="Photographie envoyée, sans analyse implicite",
-                    width=360,
-                )
-            except (ValueError, OSError, Image.DecompressionBombError):
-                invalid_photo = True
-                st.error(
-                    "Photographie illisible ou dimensions excessives. Choisissez "
-                    "un JPEG/PNG valide, limité à 8 Mo et 12 mégapixels."
-                )
-            if mode == "disabled":
-                st.warning(
-                    "Retirez la photo pour poser une question textuelle, ou "
-                    "configurez un VLM réel après vérification des ressources."
-                )
-        with st.form("question"):
-            question = st.text_area(
-                "Votre question",
-                key="md_private_question",
-                placeholder="Interrogez un manuel, un voyant ou une procédure…",
-                max_chars=2000,
-            )
-            history = st.checkbox("Consulter aussi l'historique MCP", key="md_private_history_flag")
-            submitted = st.form_submit_button(
-                "Envoyer la question",
-                type="primary",
-                disabled=invalid_photo or bool(photo and mode == "disabled"),
-            )
+        st.caption(
+            "Une photographie · JPEG ou PNG · 8 Mo maximum. "
+            "L’ajout et la suppression se font dans la zone de saisie."
+        )
         if submitted:
-            if len(question.strip()) < 3:
-                st.warning("Saisissez une question d'au moins trois caractères.")
-            elif history and eid == "Aucun":
-                st.warning("Sélectionnez un équipement autorisé dans la navigation.")
-            else:
-                try:
-                    with st.spinner("Recherche des sources et vérification de la réponse…"):
-                        body = {
-                            "question": question.strip(),
-                            "equipment_id": None if eid == "Aucun" else eid,
-                            "include_history": history,
-                        }
-                        if photo:
-                            receipt = client.post(
-                                "/multimodal/photos",
-                                files={"file": (photo.name, photo.getvalue(), photo.type)},
-                            )
-                            body["photo_id"] = receipt["photo_id"]
-                        run = client.post("/agent/runs", json=body)
-                    append_exchange(question.strip(), run, photo_id=body.get("photo_id"))
-                    st.rerun()
-                except APIError as exc:
-                    st.error(str(exc))
-                    st.info(
-                        "Aucune réponse n'a été ajoutée. Consultez les services et "
-                        "les ressources dans Paramètres."
-                    )
-        if st.button("Consulter l'historique MCP", disabled=eid == "Aucun"):
-            try:
-                with st.spinner("Consultation MCP via LangGraph…"):
-                    run = client.post(
-                        "/agent/runs", json={"equipment_id": eid, "include_history": True}
-                    )
-                append_exchange("Consulter l'historique de " + eid, run, "history")
-                st.rerun()
-            except APIError as exc:
-                st.error(str(exc))
-        with st.expander("Préparer un ticket dans cette conversation"):
-            st.caption(
-                "Saisissez le contenu exact. Ce brouillon ne constitue ni un "
-                "diagnostic IA ni une intervention réelle."
-            )
-            with st.form("conversation-ticket"):
-                title = st.text_input(
-                    "Titre du ticket", max_chars=200, key="md_private_chat_ticket_title"
+            question = submitted if isinstance(submitted, str) else submitted.text
+            files = [] if isinstance(submitted, str) else submitted.files
+            submit_exchange(client, question, files, caps)
+    with right, st.container(key="evidence-panel"):
+        with st.expander("Sources et contexte", expanded=bool(chat)):
+            selected = chat[-1] if chat else None
+            if len(chat) > 1:
+                index = st.selectbox(
+                    "Preuves de la demande",
+                    range(len(chat)),
+                    index=len(chat) - 1,
+                    format_func=lambda i: chat[i]["question"][:60],
+                    key="md_private_context_choice",
                 )
-                description = st.text_area(
-                    "Description exacte à faire approuver",
-                    max_chars=4000,
-                    key="md_private_chat_ticket_description",
-                )
-                prepare = st.form_submit_button("Préparer le brouillon", disabled=eid == "Aucun")
-            if prepare:
-                if len(title.strip()) < 3 or len(description.strip()) < 3:
-                    st.warning("Titre et description : au moins trois caractères chacun.")
-                else:
-                    try:
-                        run = client.post(
-                            "/agent/runs",
-                            json={
-                                "ticket": {
-                                    "equipment_id": eid,
-                                    "title": title.strip(),
-                                    "description": description.strip(),
-                                }
-                            },
-                        )
-                        append_exchange("Préparer le ticket : " + title.strip(), run, "ticket")
-                        st.rerun()
-                    except APIError as exc:
-                        st.error(str(exc))
-    with right, st.container(border=True, key="evidence-panel"):
-        selected = chat[-1] if chat else None
-        if len(chat) > 1:
-            index = st.selectbox(
-                "Preuves de la demande",
-                range(len(chat)),
-                index=len(chat) - 1,
-                format_func=lambda i: chat[i]["question"][:60],
-                key="md_private_context_choice",
-            )
-            selected = chat[index]
-        evidence(client, selected)
+                selected = chat[index]
+            evidence(client, selected)

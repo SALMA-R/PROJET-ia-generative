@@ -97,3 +97,86 @@ def test_hybrid_select_prefers_lexical_overlap(hit, metadata, services):
     assert selected[0].chunk.passage_id == hit.chunk.passage_id
     assert lexical_overlap("pression nominale pompe", hit.chunk.text) > 0
     assert hybrid_select("pression", [], 4) == []
+
+
+def test_wrapped_pdf_quote_restored_to_exact_original(hit):
+    hit.chunk.text = "La pression nominale de la pompe\nest de 4 bars."
+    raw = json.dumps(
+        {
+            "answer": "La pression est de 4 bars.",
+            "evidence": [
+                {
+                    "passage_id": hit.chunk.passage_id,
+                    "quote": "La pression nominale de la pompe est de 4 bars.",
+                }
+            ],
+        }
+    )
+    result = grounded_answer(
+        raw, [hit], lambda answer, quotes: {"supported": True, "used_quotes": [1]}
+    )
+    assert result.status == "answered"
+    assert result.sources[0].quote == hit.chunk.text
+    assert "\n" in result.sources[0].quote
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "La pression nominale de la pompe est de 40 bars.",
+        "La pression nominale de la pompe est de 4 pascals.",
+        "La pression nominale de la pompe est de 4 bars!",
+        "La pression NOMINALE de la pompe est de 4 bars.",
+    ],
+)
+def test_quote_restoration_never_accepts_semantic_or_punctuation_changes(hit, quote):
+    raw = json.dumps({"evidence": [{"passage_id": hit.chunk.passage_id, "quote": quote}]})
+    result = grounded_answer(raw, [hit])
+    assert result.status == "unverified" and not result.sources
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "La température maximale de la pompe P-100 est de 100°C.",
+        "La température maximale de la pompe P-100 est de 100 degrés Celsius.",
+        "La pression de la pompe P-100 est de 4 pascals.",
+    ],
+)
+def test_equipment_number_or_wrong_unit_cannot_support_quantity(hit, claim):
+    hit.chunk.text = "La pompe P-100 est identifiée dans le dossier. Sa pression est de 4 bars."
+    raw = json.dumps(
+        {
+            "answer": claim,
+            "evidence": [{"passage_id": hit.chunk.passage_id, "quote": hit.chunk.text}],
+        }
+    )
+    result = grounded_answer(raw, [hit], lambda *_: True)
+    assert result.status == "unverified" and not result.sources
+
+
+def test_equipment_name_alone_does_not_support_unknown_topic(services, metadata):
+    from maintidoc.generation.rag import topic_supported
+
+    assert not topic_supported(
+        "Quelle est la température maximale admissible de la pompe P-100 ?",
+        "Le formulaire de consignation de la pompe P-100 est CONS-P100.",
+    )
+    assert topic_supported(
+        "Quelle est la pression nominale de la pompe P-100 ?", "La pression nominale est de 4 bars."
+    )
+    chunk = chunk_pages(
+        [PageText(page=1, text="Le formulaire de consignation P-100 est CONS-P100.")],
+        metadata,
+        "a" * 64,
+        "b" * 64,
+        services.embeddings.tokenizer,
+    )[0]
+    result = services.rag.answer(
+        {
+            "question": "Quelle température maximale admissible ?",
+            "hits": [SearchHit(chunk=chunk, score=0.9)],
+        }
+    )
+    assert result.status == "no_source" and not result.sources
+    assert services.generator.calls == 0

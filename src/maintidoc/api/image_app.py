@@ -66,7 +66,12 @@ def create_app():
         enabled=options.clip_enabled,
     )
     reranker = (
-        OfflineReranker(options.reranker_cache, adapted=options.reranker_adapted, enabled=True)
+        OfflineReranker(
+            options.reranker_cache,
+            adapted=options.reranker_adapted,
+            enabled=True,
+            device=options.reranker_device,
+        )
         if options.reranker_enabled
         else None
     )

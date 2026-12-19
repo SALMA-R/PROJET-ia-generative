@@ -3,11 +3,21 @@
 import argparse
 import json
 import os
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from streamlit.testing.v1 import AppTest
 
 from maintidoc.ui.pages import PAGES
+
+
+def navigate(app, page):
+    if page == "Analyse multimodale":
+        next(b for b in app.button if b.key == "nav-Paramètres").click().run()
+        next(b for b in app.button if b.label == "Ouvrir l’analyse détaillée").click().run()
+    else:
+        next(b for b in app.button if b.key == "nav-" + page).click().run()
 
 
 def main():
@@ -26,14 +36,14 @@ def main():
     next(w for w in app.selectbox if w.label == "Compte de démonstration").set_value(
         "responsable_pompes"
     ).run()
+    next(b for b in app.button if b.label == "Se connecter").click().run()
     results = []
     for page in PAGES:
-        next(w for w in app.radio if w.label == "Navigation").set_value(page).run()
+        navigate(app, page)
         if app.exception or app.error:
             raise SystemExit(f"Échec du rendu de la page {page} ; inspecter les services.")
         results.append({"page": page, "rendered": True, "http": "real_local_api"})
-    nav = next(w for w in app.radio if w.label == "Navigation")
-    nav.set_value("Gestion documentaire").run()
+    navigate(app, "Gestion documentaire")
     next(b for b in app.button if b.label == "Consulter la source").click().run()
     cached = app.session_state["md_sources"]
     if not cached or not all(value[0].startswith(b"%PDF-") for value in cached.values()):
@@ -41,6 +51,8 @@ def main():
     next(w for w in app.selectbox if w.label == "Compte de démonstration").set_value(
         "responsable_compresseurs"
     ).run()
+    next(b for b in app.button if b.label == "Se connecter").click().run()
+    navigate(app, "Gestion documentaire")
     labels = [w.label for w in app.expander]
     if any("DEMO_pompe" in text for text in labels) or not any(
         "DEMO_compresseur" in text for text in labels
@@ -55,11 +67,11 @@ def main():
         next(w for w in app.selectbox if w.label == "Compte de démonstration").set_value(
             "responsable_pompes"
         ).run()
-        next(w for w in app.radio if w.label == "Navigation").set_value("Assistant IA").run()
-        next(w for w in app.text_area if w.label == "Votre question").set_value(
-            "Quelle est la pression nominale de la pompe P-100 ?"
+        next(b for b in app.button if b.label == "Se connecter").click().run()
+        navigate(app, "Assistant IA")
+        app.chat_input[0].set_value("Quelle est la pression nominale de la pompe P-100 ?").run(
+            timeout=90
         )
-        next(b for b in app.button if b.label == "Envoyer la question").click().run(timeout=300)
         if app.exception or app.error or not app.session_state["md_private_chat"]:
             raise SystemExit("La question RAG n'a pas été validée dans l'interface.")
         answer = app.session_state["md_private_chat"][-1]["answer"]
@@ -70,8 +82,9 @@ def main():
             or answer["sources"][0]["page"] != 1
         ):
             raise SystemExit("La réponse et sa citation n'ont pas passé les contrôles UI.")
+    run_day = datetime.now(ZoneInfo("Africa/Casablanca")).date()
     proof = {
-        "date": "2026-12-02",
+        "date": run_day.isoformat(),
         "framework": "Streamlit AppTest",
         "browser_visual_inspection": False,
         "pages": results,
@@ -79,7 +92,7 @@ def main():
         "identity_isolation": "passed",
         "new_ai_inference": args.ask_real,
     }
-    Path("docs/checks/live-ui-20261202.json").write_text(
+    Path(f"docs/checks/live-ui-{run_day:%Y%m%d}.json").write_text(
         json.dumps(proof, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(json.dumps(proof, ensure_ascii=False, indent=2))

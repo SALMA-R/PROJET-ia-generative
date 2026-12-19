@@ -44,9 +44,11 @@ def conversation(monkeypatch):
             )
         if method == "POST" and path == "/agent/runs":
             body = kwargs.get("json", {})
-            if body.get("ticket"):
-                return httpx.Response(201, json={**pending, "draft": {**draft, **body["ticket"]}})
-            if body.get("include_history") and not body.get("question"):
+            if body.get("ticket") or "Prépare un ticket" in body.get("question", ""):
+                return httpx.Response(
+                    201, json={**pending, "draft": {**draft, **body.get("ticket", {})}}
+                )
+            if "historique" in body.get("question", "").lower():
                 return httpx.Response(
                     201,
                     json={
@@ -97,7 +99,8 @@ def conversation(monkeypatch):
     app = AppTest.from_file(
         str(Path("src/maintidoc/ui/full_app.py").resolve()), default_timeout=20
     ).run()
-    next(w for w in app.text_input if w.label == "Jeton personnel").set_value("fixture-token").run()
+    next(w for w in app.text_input if w.label == "Jeton personnel").set_value("fixture-token")
+    next(b for b in app.button if b.label == "Se connecter").click().run()
     assert not app.exception
     return app, calls
 
@@ -108,7 +111,8 @@ def button(app, name):
 
 def test_assistant_is_default_and_has_scoped_equipment(conversation):
     app, _ = conversation
-    assert next(w for w in app.radio if w.label == "Navigation").value == "Assistant IA"
+    assert app.session_state["md_page"] == "Assistant IA"
+    assert len([b for b in app.button if str(b.key).startswith("nav-")]) == 6
     assert next(w for w in app.selectbox if w.label == "Équipement actif").options == [
         "Aucun",
         "DEMO-P100",
@@ -118,12 +122,11 @@ def test_assistant_is_default_and_has_scoped_equipment(conversation):
 
 def test_question_shows_real_http_payload_sources_and_trace(conversation):
     app, calls = conversation
-    next(w for w in app.text_area if w.label == "Votre question").set_value("Question de fixture")
-    button(app, "Envoyer la question").click().run()
+    app.chat_input[0].set_value("Question de fixture").run()
     assert not app.exception
     assert len(app.session_state["md_private_chat"]) == 1
     assert any("FIXTURE.pdf" in w.label and "p. 2" in w.label for w in app.expander)
-    assert any("verify_sources" in item.value for item in app.markdown)
+    assert any("Vérification des références" in item.value for item in app.markdown)
     body = next(
         kw["json"] for method, path, kw in calls if method == "POST" and path == "/agent/runs"
     )
@@ -134,25 +137,21 @@ def test_question_shows_real_http_payload_sources_and_trace(conversation):
 def test_mcp_history_can_be_requested_without_any_model(conversation):
     app, calls = conversation
     next(w for w in app.selectbox if w.label == "Équipement actif").set_value("DEMO-P100").run()
-    button(app, "Consulter l'historique MCP").click().run()
+    app.chat_input[0].set_value("Consulte l'historique de DEMO-P100").run()
     assert not app.exception
     run = app.session_state["md_private_chat"][-1]["run"]
     assert run["history"]["equipment_id"] == "DEMO-P100"
     body = next(
         kw["json"] for method, path, kw in calls if method == "POST" and path == "/agent/runs"
     )
-    assert body == {"equipment_id": "DEMO-P100", "include_history": True}
+    assert body == {"equipment_id": "DEMO-P100", "question": "Consulte l'historique de DEMO-P100"}
 
 
 @pytest.mark.parametrize("approve", [True, False])
 def test_inline_ticket_has_explicit_approval_and_cancel(conversation, approve):
     app, calls = conversation
     next(w for w in app.selectbox if w.label == "Équipement actif").set_value("DEMO-P100").run()
-    next(w for w in app.text_input if w.label == "Titre du ticket").set_value("Inspection")
-    next(w for w in app.text_area if w.label.startswith("Description exacte")).set_value(
-        "Description fictive à approuver"
-    )
-    button(app, "Préparer le brouillon").click().run()
+    app.chat_input[0].set_value("Prépare un ticket de contrôle pour DEMO-P100").run()
     assert not app.exception
     assert button(app, "Approuver et créer le ticket").disabled
     assert not any(path.endswith("/decision") for _, path, _ in calls)
@@ -169,8 +168,7 @@ def test_inline_ticket_has_explicit_approval_and_cancel(conversation, approve):
 
 def test_new_conversation_preserves_old_session_conversation(conversation):
     app, _ = conversation
-    next(w for w in app.text_area if w.label == "Votre question").set_value("Question conservée")
-    button(app, "Envoyer la question").click().run()
+    app.chat_input[0].set_value("Question conservée").run()
     before = app.session_state["md_private_conversation_id"]
     button(app, "Nouvelle conversation").click().run()
     assert not app.exception
@@ -185,7 +183,7 @@ def test_identity_switch_removes_all_conversation_context(conversation):
     app.session_state["md_private_conversations"] = {"private": {"messages": ["secret"]}}
     next(w for w in app.text_input if w.label == "Jeton personnel").set_value("other-fixture").run()
     assert not app.exception
-    assert "private" not in app.session_state["md_private_conversations"]
+    assert "md_private_conversations" not in app.session_state
     assert app.session_state["md_private_chat"] == []
 
 

@@ -32,6 +32,10 @@ STATUS = {
     "indexed": "Indexé",
     "prepared": "Préparé — non indexé",
     "unknown": "Non vérifié",
+    "tool_result": "Consultation d’outils",
+    "model_missing": "Modèle absent",
+    "not_configured": "Non configuré",
+    "no_visuals": "Aucun visuel extrait",
 }
 
 
@@ -64,7 +68,24 @@ def source_button(client, source, key):
                 "application/pdf",
                 key=f"download-{key}",
             )
-            st.caption(f"Consultez la page {source.get('page', 'indiquée')} du fichier original.")
+            page_number = source.get("page", 1)
+            st.caption(f"Page {page_number} du fichier original autorisé.")
+            try:
+                import pymupdf
+
+                with pymupdf.open(stream=content, filetype="pdf") as pdf:
+                    if type(page_number) is not int or not 1 <= page_number <= len(pdf):
+                        raise ValueError("Page non valide.")
+                    page = pdf[page_number - 1]
+                    scale = min(512 / page.rect.width, 700 / page.rect.height)
+                    image = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+                    st.image(
+                        image.tobytes("png"),
+                        caption=f"Aperçu sécurisé · page {page_number}",
+                        width="stretch",
+                    )
+            except (ValueError, RuntimeError):
+                st.warning("Aperçu indisponible : consultez le PDF original téléchargé.")
 
 
 def render_answer(client, value, key):

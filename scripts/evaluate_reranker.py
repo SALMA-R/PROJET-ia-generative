@@ -23,6 +23,7 @@ def main():
     parser.add_argument("--original-cache", type=Path)
     parser.add_argument("--adapted-cache", type=Path)
     parser.add_argument("--allow-inference", action="store_true")
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument(
         "--dataset", type=Path, help="Corpus partitionné pour contrôler le test tenu à l'écart"
     )
@@ -53,8 +54,8 @@ def main():
                     )
             result = compare_configurations(
                 benchmark,
-                OfflineReranker(args.original_cache, enabled=True),
-                OfflineReranker(args.adapted_cache, adapted=True, enabled=True),
+                OfflineReranker(args.original_cache, enabled=True, device=args.device),
+                OfflineReranker(args.adapted_cache, adapted=True, enabled=True, device=args.device),
             )
             result["ranking_source"] = "local_models"
         else:
@@ -68,6 +69,9 @@ def main():
                 "benchmark_sha256": sha256(args.benchmark.read_bytes()).hexdigest(),
                 "synthetic": benchmark.synthetic,
                 "pool_origin": benchmark.pool_origin,
+                "held_out_checked": bool(args.dataset),
+                "models_executed": bool(args.allow_inference and not args.rankings),
+                "sample_size": len(benchmark.queries),
             }
         )
         if args.track:

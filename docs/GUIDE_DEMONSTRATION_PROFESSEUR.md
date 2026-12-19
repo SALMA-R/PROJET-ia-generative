@@ -1,102 +1,61 @@
-﻿# Démonstration MaintiDoc devant le professeur
+# Démonstration de MaintiDoc devant le professeur
 
-Durée indicative : 8 à 12 minutes. Tous les équipements et manuels DEMO sont fictifs.
+Mise à jour du 10 décembre 2026. Démonstration légère vérifiée ; multimodalité
+réelle et fine-tuning non validés. Tous les équipements et manuels DEMO sont
+synthétiques, identifiés comme tels.
 
-## Préparer avant la séance
-
-Depuis la racine du projet, conserver les comptes, modèles et données existants.
+## Préparer
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start_application.ps1 -LocalQdrant
-& .\.venv\Scripts\python.exe scripts\prepare_demo_catalog.py
 ```
 
-Ouvrir **http://127.0.0.1:8503**. Le lanceur active le choix de compte local dans
-l'encadré Connexion. Sélectionner `responsable_pompes`, sans afficher ou recopier
-le jeton pendant la projection. L'API reste sur http://127.0.0.1:8003.
+Ouvrir http://127.0.0.1:8503, choisir `responsable_pompes`, puis **Se connecter**.
+Ne pas projeter les fichiers privés ni révéler le jeton. Ollama doit disposer de
+Qwen2.5:1.5b et du cache E5-small. Le lanceur ne récupère pas les poids.
+La RAM est contrôlée avant toute requête ; ne pas démarrer Docker pour ce parcours.
 
-Pour la génération, Ollama doit répondre et les poids E5-small/Qwen2.5:1.5b doivent
-être présents. Aucun téléchargement n'est lancé automatiquement. Ne pas démarrer
-Docker pour ce parcours : il utilise le moteur Qdrant local réel et un stockage
-séparé. Conserver une marge mémoire ; les modèles sont chargés successivement.
+## Parcours conversationnel réellement éprouvé
 
-## Scénario principal dans une conversation — vérifié le 9 décembre
+1. Montrer la connexion, le logo commun et les six destinations de navigation.
+2. Dans la bibliothèque, ouvrir le manuel synthétique P100, consulter la source
+   sécurisée et la page du PDF. Un compte technicien ne peut pas importer.
+3. Revenir à l’assistant. Poser : « Quelle est la pression nominale de la pompe
+   P-100 ? Consulte les dernières interventions et les tickets ouverts et prépare
+   un ticket de contrôle. »
+4. Le parcours testé a donné **4 bars**, citation exacte du manuel P100 page 1,
+   historique et tickets MCP réels sur les données fictives, puis un brouillon.
+   Le traitement automatique observé sur cet unique essai est **55,509 s** : ce
+   n’est pas un benchmark ni une valeur p95, et l’objectif proposé de 30 s n’est
+   pas établi. Budget observé : 3 appels de modèle et 2 appels MCP.
+5. À droite, montrer la source, l’historique, la trace des nœuds et les outils
+   effectivement appelés. Une traversée de nœud ne signifie pas un appel d’outil.
+6. Relire le brouillon exact dans le fil. **L’utilisatrice doit approuver elle-même**
+   si elle souhaite créer ce ticket fictif. Il n’a pas été approuvé automatiquement
+   pendant la validation réelle. Les tests isolés vérifient approbation, refus,
+   annulation, expiration et idempotence. Une annulation réelle a aussi été testée.
+7. Montrer le refus d’accès aux documents et workflows d’une autre famille. Changer
+   de compte efface la conversation, le contexte et les saisies non envoyées.
+8. Montrer Évaluation : tests logiciels mesurés, comparaison des rerankers et
+   performances IA encore « Non évalué ».
 
-L'Assistant IA s'ouvre par défaut. À gauche, choisir DEMO-P100. Au centre,
-poser « Quelle est la pression nominale de la pompe P-100 ? » et demander aussi
-l'historique MCP. Le parcours réel a produit une réponse de 4 bars citant le manuel
-pompe page 1, avec l'historique fictif retourné par MCP à droite. Vérifier la réponse
-du jour et ouvrir le PDF ; cette réussite ne garantit pas toute autre question.
+Pour rouvrir le parcours validé, utiliser **Demandes enregistrées sur le serveur**
+avec le compte propriétaire. Les parcours ne sont pas partagés entre identités.
+Si le budget restant ne permet pas une nouvelle opération, le serveur refuse :
+ne pas contourner cette garde pour la présentation.
 
-Dans le même fil, ouvrir « Préparer un ticket dans cette conversation », saisir
-un titre et une description clairement fictifs, puis préparer. Montrer la pause
-LangGraph et le bouton désactivé avant accord ; relire le contenu exact, cocher
-l'approbation et créer, ou annuler. La création par MCP et son idempotence ont été
-testées. La préparation actuelle est saisie/revue, pas une rédaction IA autonome.
+## Présenter honnêtement les limites
 
-La photographie peut être jointe dans ce même assistant **quand un vrai VLM est
-configuré**. Actuellement VLM/CLIP sont désactivés : expliquer ce blocage et ne
-présenter ni la mire de test ni un résultat simulé comme une analyse réelle.
-La démonstration académique complète avec photo, figure, bot et fine-tuning mesuré
-reste à réaliser. Voir [le bilan de reprise](RECUPERATION_VERSION_COMPLETE.md).
-Les pages ci-dessous restent utiles comme vues complémentaires.
+La saisie native accepte une photo, montre son aperçu et permet de la supprimer.
+Le VLM et CLIP sont désactivés et leurs caches sont absents ; aucune photographie
+n’est interprétée par une simulation. Les deux PDF ne contiennent aucune figure
+extraite : ne pas annoncer une réponse page + figure validée.
 
-## Parcours à présenter
+La démonstration officielle P, p. 9–10 / F, p. 4 exige aussi photo, figures, bot réel
+et performances après adaptation. Elle reste à réaliser avec les modèles, données
+et ressources autorisés. Voir [GPU et expérimentations](GPU_ET_EXPERIMENTATIONS.md)
+et [configuration Telegram](TELEGRAM_CONFIGURATION.md).
 
-1. **Tableau de bord** — expliquer les compteurs réellement retournés, le périmètre
-   des groupes et la disponibilité des services. Montrer les accès rapides.
-2. **Gestion documentaire** — ouvrir le manuel pompe, sa version et sa famille.
-   Consulter la source puis télécharger le PDF original. Expliquer les états
-   « préparé » et « indexé » : préparer un PDF seul ne le rend pas recherchable.
-3. **Assistant IA** — poser : « Quelle est la pression nominale de la pompe P-100 ? »
-   La réponse attendue pour le manuel synthétique est **4 bars**, page **1**.
-   Vérifier la réponse du jour et ouvrir sa citation, plutôt que promettre un résultat
-   avant l'exécution. Montrer l'historique et la nouvelle conversation.
-4. **Absence de source** — demander la température maximale admissible de la pompe.
-   Le manuel ne la documente pas : attendre une abstention ou une clarification,
-   sans citation fabriquée.
-5. **Analyse multimodale** — expliquer l'importation JPEG/PNG, l'aperçu et les preuves.
-   Si le VLM est désactivé, le bouton d'analyse reste désactivé et la limite est affichée.
-   Ne pas prétendre analyser une photographie avec un modèle réel absent.
-6. **Maintenance et tickets** — choisir `DEMO-P100`, cliquer sur la consultation MCP.
-   Présenter l'historique fictif réellement lu et les tickets existants.
-7. Préparer « Inspection fictive de la pompe » avec une description DEMO.
-   Montrer le contenu exact, l'empreinte et l'état « Validation humaine attendue ».
-   Le bouton de création doit être désactivé tant que la case n'est pas cochée.
-8. Cocher l'approbation explicite puis créer le ticket. Montrer son identifiant et
-   reconsulter la liste. Aucun équipement industriel n'est actionné.
-9. Préparer un second brouillon puis l'annuler. Le serveur interdit sa création
-   avec une autorisation annulée. Les tests vérifient aussi expiration et idempotence.
-10. Passer au compte `responsable_compresseurs` : le manuel pompe et les états privés
-    précédents disparaissent. Montrer le manuel compresseur autorisé.
-11. **Paramètres** — montrer profil léger, RAM disponible, état des modèles et
-    vérification MCP à la demande. Ne jamais projeter les fichiers de secrets.
-
-## Contrôles reproductibles
-
-```powershell
-# Six pages AppTest et HTTP réel, sans nouvelle génération :
-& .\.venv\Scripts\python.exe scripts\validate_live_ui.py
-# Même parcours avec question générative réelle, si les ressources le permettent :
-& .\.venv\Scripts\python.exe scripts\validate_live_ui.py --ask-real
-# Scénario RAG complet, deux PDF, citations et ACL :
-& .\.venv\Scripts\python.exe scripts\smoke_v1.py --api http://127.0.0.1:8003
-```
-
-Ne pas lancer ces scénarios d'inférence simultanément. Le script RAG peut mettre
-plusieurs minutes sur CPU ; attendre la fin avant une nouvelle question.
-
-## Ce qu'il faut annoncer honnêtement
-
-- Le scénario léger réel peut être démontré ; BGE-M3 reste la cible académique.
-- CLIP/VLM et reranker adapté ne sont pas validés avec leurs modèles réels.
-- Aucun fine-tuning ni gain nDCG/MRR n'est revendiqué sans corpus vérifié et mesures.
-- Les 150 fiches restent synthétiques et non relues.
-- Telegram réseau, PostgreSQL, MinIO et Docker exigent des essais complémentaires.
-- Une vérification AppTest, même avec HTTP réel, n'est pas une inspection visuelle
-  complète dans un navigateur. Les captures ne doivent être ajoutées qu'après prise réelle.
-
-Les résultats du jour et blocages sont dans [le rapport final](RAPPORT_FINAL_MAINTIDOC.md).
-Les [captures réelles et contrôles responsive](RAPPORT_CORRECTION_INTERFACE.md)
-sont disponibles. Pour les commandes et résultats de la dernière vérification,
-consulter [le rapport de tests](RAPPORT_TESTS.md).
+Ne pas présenter les 150 gabarits non revus comme 150 scénarios évalués. Les essais
+sur textes/OCR/images et retours MCP injectés doivent être étendus sur le corpus
+réel. Les tests automatisés ne constituent pas une garantie générale de sécurité.

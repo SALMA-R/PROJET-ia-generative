@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-10",
+  "execution": "real_local_models",
+  "models": [
+    "intfloat/multilingual-e5-small",
+    "qwen2.5:1.5b"
+  ],
+  "answer": "La pression nominale de la pompe fictive P-100 est de 4 bars.\n\n[1]",
+  "sources": [
+    {
+      "document": "DEMO_pompe_P100.pdf",
+      "page": 1,
+      "quote": "La pression nominale de la pompe fictive P-100 est de 4 bars."
+    }
+  ],
+  "pdf_quote_verified": true,
+  "mcp_history_real": true,
+  "open_tickets_mcp_real": true,
+  "execution_budget": {
+    "mcp_calls": 2,
+    "model_calls": 3,
+    "automatic_seconds": 55.509,
+    "limits": {
+      "mcp_calls": 3,
+      "model_calls": 6,
+      "automatic_seconds": 60
+    }
+  },
+  "draft": "awaiting_human_approval",
+  "foreign_workflow_access_denied": true,
+  "foreign_approval_denied": true,
+  "automatic_approval": false,
+  "sample_size": 1,
+  "performance_benchmark": false
+}

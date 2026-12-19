@@ -9,6 +9,7 @@ from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
 from maintidoc.core.errors import Forbidden
+from maintidoc.core.execution import bounded_timeout, reserve_call
 
 
 class MaintenanceMCP:
@@ -29,7 +30,7 @@ class MaintenanceMCP:
             args=["-m", "maintidoc.mcp_server.server"],
             env=env,
         )
-        async with Client(parameters, read_timeout_seconds=30) as client:
+        async with Client(parameters, read_timeout_seconds=bounded_timeout(30)) as client:
             result = await client.call_tool(name, arguments)
         # Lever nos erreurs après fermeture du TaskGroup du transport.
         if result.is_error:
@@ -45,4 +46,5 @@ class MaintenanceMCP:
         return data
 
     def call(self, name, arguments):
+        reserve_call("mcp")
         return asyncio.run(self._call(name, arguments))

@@ -2,11 +2,29 @@
 
 import ctypes
 import sys
+from pathlib import Path
 
 from maintidoc.core.errors import Unavailable
 
 
 def available_memory_gib() -> float | None:
+    if sys.platform == "linux":
+        try:
+            values = dict(
+                line.split(":", 1) for line in Path("/proc/meminfo").read_text().splitlines()
+            )
+            available = int(values["MemAvailable"].split()[0]) * 1024
+            limit_path, usage_path = (
+                Path("/sys/fs/cgroup/memory.max"),
+                Path("/sys/fs/cgroup/memory.current"),
+            )
+            if limit_path.exists() and usage_path.exists():
+                limit = limit_path.read_text().strip()
+                if limit != "max":
+                    available = min(available, max(0, int(limit) - int(usage_path.read_text())))
+            return available / 1024**3
+        except (OSError, ValueError, KeyError):
+            raise Unavailable("Impossible de vérifier la RAM Linux ; chargement bloqué.") from None
     if sys.platform != "win32":
         return None
 

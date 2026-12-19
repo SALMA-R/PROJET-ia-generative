@@ -4,7 +4,10 @@ import json
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from validate_global_ui import button, idle, sidebar
+from validate_login_ui import choose
 
+from maintidoc.ui.navigation import NAVIGATION
 from maintidoc.ui.pages import PAGES
 
 SIZES = [(1920, 1080), (1536, 864), (1366, 768), (1280, 720), (1024, 768), (768, 900), (390, 844)]
@@ -51,25 +54,32 @@ def main():
         browser = p.chromium.launch(channel="msedge", headless=True)
         page = browser.new_page(viewport={"width": 1366, "height": 768})
         page.goto("http://127.0.0.1:8503", wait_until="domcontentloaded")
-        page.get_by_text("Bienvenue sur MaintiDoc", exact=True).wait_for(timeout=45000)
+        page.get_by_role("heading", name="Bienvenue !", exact=True).wait_for(timeout=45000)
         page.screenshot(path=str(target / "connexion.png"), full_page=True)
-        page.get_by_role("combobox", name="Compte de démonstration").click()
-        page.get_by_role("option", name="responsable_pompes", exact=True).click()
-        page.get_by_role("radio", name="Tableau de bord", exact=False).wait_for(timeout=45000)
+        choose(page, "responsable_pompes")
+        page.get_by_role("button", name="Se connecter", exact=True).click()
+        button(page, "Tableau de bord").wait_for(timeout=45000)
         for index, name in enumerate(PAGES):
-            page.locator('section[data-testid="stSidebar"] label').filter(has_text=name).click()
-            if not page.get_by_role("radio", name=name, exact=False).is_checked():
-                raise RuntimeError("La navigation n'a pas sélectionné la page demandée.")
+            if name == "Analyse multimodale":
+                button(page, "Paramètres").click()
+                idle(page)
+                button(page, "Ouvrir l’analyse détaillée").click()
+            else:
+                destination = dict((key, title) for key, title, _ in NAVIGATION)[name]
+                button(page, destination).click()
+            idle(page)
             title = {
                 "Tableau de bord": "Votre espace de maintenance",
                 "Paramètres": "Paramètres et état du système",
+                "Assistant IA": "Une question. Des preuves. Une décision maîtrisée.",
+                "Gestion documentaire": "Bibliothèque documentaire",
             }.get(name, name)
             page.get_by_role("heading", name=title, exact=True).wait_for(timeout=30000)
             if index == 0:
                 page.get_by_role("button", name="Ouvrir", exact=True).first.wait_for(timeout=30000)
                 page.get_by_text("Comprendre l'architecture", exact=True).wait_for(timeout=30000)
             elif index == 1:
-                page.get_by_role("button", name="Envoyer la question", exact=True).wait_for()
+                page.get_by_test_id("stChatInputTextArea").wait_for()
             elif index == 2:
                 page.get_by_role("button", name="Analyser la photographie", exact=True).wait_for()
                 page.get_by_text("8MB per file", exact=False).wait_for()
@@ -78,7 +88,7 @@ def main():
             elif index == 4:
                 page.get_by_role("button", name="Préparer le brouillon", exact=True).wait_for()
             elif index == 5:
-                page.get_by_text("Bot Telegram :", exact=False).wait_for(timeout=30000)
+                page.get_by_role("heading", name="Telegram", exact=True).wait_for(timeout=30000)
             page.get_by_text("Stop", exact=True).wait_for(state="hidden", timeout=60000)
             page.wait_for_timeout(300)
             filename = f"page-{index}.png"
@@ -95,7 +105,7 @@ def main():
                 if max(positions) - min(positions) > 2:
                     raise RuntimeError("Boutons des accès rapides non alignés.")
             page.locator('[data-testid="stSidebar"]').hover()
-            page.get_by_role("button", name="Collapse sidebar", exact=True).click()
+            sidebar(page, False)
             for width, height in SIZES:
                 page.set_viewport_size({"width": width, "height": height})
                 page.wait_for_timeout(600)
@@ -152,8 +162,8 @@ def main():
                                 flush=True,
                             )
                             raise
-                    for name in PAGES:
-                        control = page.get_by_role("radio", name=name, exact=False)
+                    for _, title, _ in NAVIGATION:
+                        control = button(page, title)
                         control.scroll_into_view_if_needed()
                         if not control.is_visible():
                             raise RuntimeError("Navigation inaccessible.")
@@ -188,13 +198,14 @@ def main():
             summary = page.locator("summary").filter(has_text="Changer de compte")
             if not summary.evaluate("el => el.parentElement.open"):
                 summary.click()
-            page.get_by_role("combobox", name="Compte de démonstration").click()
-            page.get_by_role("option", name=account, exact=True).click()
+            choose(page, account)
+            button(page, "Se connecter").click()
+            idle(page)
             page.get_by_text(account, exact=True).first.wait_for()
             page.get_by_text("Stop", exact=True).wait_for(state="hidden", timeout=60000)
             report["accounts"].append(account)
         page.get_by_role("button", name="Se déconnecter", exact=True).click()
-        page.get_by_role("heading", name="Bienvenue sur MaintiDoc", exact=True).wait_for()
+        page.get_by_role("heading", name="Bienvenue !", exact=True).wait_for()
         report["logout"] = True
         browser.close()
     report["completed"] = True
@@ -208,4 +219,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        message = str(exc)
+        credentials = Path("artifacts/demo-credentials.json")
+        if credentials.exists():
+            for value in json.loads(credentials.read_text("utf-8-sig")).values():
+                if isinstance(value, str) and value:
+                    message = message.replace(value, "[JETON MASQUÉ]")
+        print(type(exc).__name__ + ": " + message[:3500])
+        raise SystemExit(1) from None

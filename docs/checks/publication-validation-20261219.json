@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-19",
+  "passed": 282,
+  "failed": 0,
+  "skipped": 7,
+  "subtests_passed": 10,
+  "seconds": 223.385,
+  "scope": "software_tests_not_model_evaluation",
+  "source": "local_pytest_junit",
+  "ruff_check": "passed",
+  "ruff_format": "passed",
+  "pip_check": "passed",
+  "relative_readme_links": "verified"
+}

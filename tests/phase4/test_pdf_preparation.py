@@ -40,9 +40,14 @@ def test_prepare_pdf_offline_and_access_controls(tmp_path, monkeypatch, pdf_byte
         did = result.json()["document_id"]
         assert client.get("/catalog/documents").json()[0]["index_status"] == "prepared"
         assert client.get(f"/catalog/documents/{did}/file").content == pdf_bytes
+        details = client.get(f"/catalog/documents/{did}/details")
+        assert details.status_code == 200
+        assert details.json()["pages"] == 2
+        assert details.json()["figure_count"] == 0
         actor[0] = Principal(name="bob", groups=["compresseurs"], can_ingest=True)
         assert client.get("/catalog/documents").json() == []
         assert client.get(f"/catalog/documents/{did}/file").status_code == 404
+        assert client.get(f"/catalog/documents/{did}/details").status_code == 404
         actor[0] = Principal(name="reader", groups=["pompes"])
         assert (
             client.post(

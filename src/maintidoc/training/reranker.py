@@ -6,6 +6,7 @@ import math
 from hashlib import sha256
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Literal
 
 import httpx
 from pydantic import Field
@@ -30,6 +31,7 @@ def file_sha256(path: Path):
 
 class TrainingOptions(Contract):
     cache: Path = Path("models/mmarco-minilm-reranker")
+    device: Literal["cpu", "cuda"] = "cpu"
     epochs: int = Field(default=3, ge=1, le=3)
     max_length: int = Field(default=256, ge=64, le=256)
     accumulation_steps: int = Field(default=8, ge=1, le=16)
@@ -123,7 +125,8 @@ def train(dataset: Path, output: Path, options: TrainingOptions, *, execute=Fals
         raise Unavailable("Installer les dépendances minimales du reranker avant entraînement.")
     require_model_memory(options.minimum_free_gib)
     verify_cache(options.cache)
-    require_idle_models()
+    if options.device == "cpu":
+        require_idle_models()
     return run_worker(
         "maintidoc.training.reranker_worker",
         {
@@ -146,8 +149,11 @@ def train(dataset: Path, output: Path, options: TrainingOptions, *, execute=Fals
 class OfflineReranker:
     """Compatible TextReranker ; un worker CPU par appel, jamais chargé à l'import."""
 
-    def __init__(self, cache: Path, *, adapted=False, enabled=False):
+    def __init__(self, cache: Path, *, adapted=False, enabled=False, device="cpu"):
+        if device not in {"cpu", "cuda"}:
+            raise ValueError("Device attendu : cpu ou cuda.")
         self.cache, self.adapted, self.enabled = cache, adapted, enabled
+        self.device = device
 
     def score(self, question, authorized_texts):
         if not self.enabled:
@@ -162,11 +168,13 @@ class OfflineReranker:
             raise ValueError("Question ou passage vide/trop long.")
         require_model_memory(4.0)
         verify_cache(self.cache, adapted=self.adapted)
-        require_idle_models()
+        if self.device == "cpu":
+            require_idle_models()
         response = run_worker(
             "maintidoc.training.reranker_worker",
             {
                 "action": "score",
+                "options": {"device": self.device},
                 "cache": str(self.cache.resolve()),
                 "question": question,
                 "passages": list(authorized_texts),

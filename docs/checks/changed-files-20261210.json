@@ -1,0 +1,369 @@
+{
+  "scope": "working_tree_including_prior_login_changes",
+  "files": [
+    {
+      "status": " M",
+      "path": ".env.example"
+    },
+    {
+      "status": " M",
+      "path": ".streamlit/config.toml"
+    },
+    {
+      "status": " M",
+      "path": "README.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/AUDIT_CONFORMITE_PROFESSEUR.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/GUIDE_DEMONSTRATION_PROFESSEUR.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/GUIDE_UTILISATEUR.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/README.md"
+    },
+    {
+      "status": " M",
+      "path": "pyproject.toml"
+    },
+    {
+      "status": " M",
+      "path": "requirements/application-windows.lock.txt"
+    },
+    {
+      "status": " M",
+      "path": "requirements/constraints-all.txt"
+    },
+    {
+      "status": " M",
+      "path": "requirements/phase4.txt"
+    },
+    {
+      "status": " M",
+      "path": "scripts/audit_publication.py"
+    },
+    {
+      "status": " M",
+      "path": "scripts/evaluate_reranker.py"
+    },
+    {
+      "status": " M",
+      "path": "scripts/start_application.ps1"
+    },
+    {
+      "status": " M",
+      "path": "scripts/train_reranker.py"
+    },
+    {
+      "status": " M",
+      "path": "scripts/validate_live_ui.py"
+    },
+    {
+      "status": " M",
+      "path": "scripts/visual_uiux.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/agents/workflow.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/api/full_app.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/api/image_app.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/api/image_routes.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/bots/telegram.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/core/application.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/core/resources.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/core/worker.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/mcp_server/client.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/multimodal/clip_encoder.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/multimodal/clip_worker.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/multimodal/runtime.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/multimodal/vlm.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/multimodal/vlm_worker.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/retrieval/e5.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/training/reranker.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/training/reranker_worker.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/ui/application.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/ui/assets/theme.css"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/ui/conversation.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/ui/pages.py"
+    },
+    {
+      "status": " M",
+      "path": "src/maintidoc/ui/presentation.py"
+    },
+    {
+      "status": " M",
+      "path": "tests/phase2_clip_real/test_clip_real.py"
+    },
+    {
+      "status": " M",
+      "path": "tests/phase2_vlm_real/test_vlm_real.py"
+    },
+    {
+      "status": " M",
+      "path": "tests/phase4/test_conversation.py"
+    },
+    {
+      "status": " M",
+      "path": "tests/phase4/test_dashboard.py"
+    },
+    {
+      "status": " M",
+      "path": "tests/phase4/test_pdf_preparation.py"
+    },
+    {
+      "status": " M",
+      "path": "tests/phase4/test_professional_ui.py"
+    },
+    {
+      "status": "??",
+      "path": "data/corpus/README.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/GPU_ET_EXPERIMENTATIONS.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/RAPPORT_CORRECTION_GLOBALE.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/RAPPORT_REFONTE_CONNEXION.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/TELEGRAM_CONFIGURATION.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/checks/agent-real-20261210.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/checks/changed-files-20261210.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/checks/global-ui-20261210.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/checks/live-ui-20261209.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/checks/live-ui-20261210.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/checks/login-ui-20261210.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/checks/publication-audit-20261210.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/global/approbation-pendante.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/global/assistant-mobile.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/global/conversation-reelle.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/global/page-0.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/global/page-1.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/global/page-2.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/global/page-3.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/global/page-4.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/global/page-5.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/login/connexion-desktop.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/screenshots/login/connexion-mobile.png"
+    },
+    {
+      "status": "??",
+      "path": "evaluation/latest-validation.json"
+    },
+    {
+      "status": "??",
+      "path": "requirements/gpu.txt"
+    },
+    {
+      "status": "??",
+      "path": "scripts/audit_corpus.py"
+    },
+    {
+      "status": "??",
+      "path": "scripts/prepare_gpu_bundle.py"
+    },
+    {
+      "status": "??",
+      "path": "scripts/prepare_phase2_models.py"
+    },
+    {
+      "status": "??",
+      "path": "scripts/validate_global_ui.py"
+    },
+    {
+      "status": "??",
+      "path": "scripts/validate_login_ui.py"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/agents/planning.py"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/bots/state.py"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/bots/telegram_sdk.py"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/core/execution.py"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/core/hardware.py"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/evaluation/summary.py"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/ui/assets/login-industrial.svg"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/ui/assets/login.css"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/ui/design.py"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/ui/login.py"
+    },
+    {
+      "status": "??",
+      "path": "src/maintidoc/ui/navigation.py"
+    },
+    {
+      "status": "??",
+      "path": "tests/phase3/test_natural_workflow.py"
+    },
+    {
+      "status": "??",
+      "path": "tests/phase4/test_evaluation_summary.py"
+    },
+    {
+      "status": "??",
+      "path": "tests/phase4/test_login.py"
+    },
+    {
+      "status": "??",
+      "path": "tests/phase4/test_telegram_sdk.py"
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/test_linux_resources.py"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-10",
+  "browser": "Microsoft Edge headless",
+  "ai_inference": false,
+  "http_authentication": "real_local_fastapi",
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "no_overflow": true,
+      "form_width": 420
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "no_overflow": true,
+      "form_width": 420
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "no_overflow": true,
+      "form_width": 420
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "no_overflow": true,
+      "form_width": 420
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "no_overflow": true,
+      "form_width": 420
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "no_overflow": true,
+      "form_width": 420
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "no_overflow": true,
+      "form_width": 420
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "no_overflow": true,
+      "form_width": 346
+    }
+  ],
+  "accounts": [
+    {
+      "name": "responsable_pompes",
+      "login": true,
+      "assistant_redirect": true
+    },
+    {
+      "name": "technicien_pompes",
+      "login": true,
+      "assistant_redirect": true
+    },
+    {
+      "name": "responsable_compresseurs",
+      "login": true,
+      "assistant_redirect": true
+    }
+  ],
+  "completed": true,
+  "invalid_token_rejected": true,
+  "password_toggle": true,
+  "logout_clears_token": true,
+  "account_switch_clears_question": true
+}

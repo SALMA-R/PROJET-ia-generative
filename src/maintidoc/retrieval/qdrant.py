@@ -105,3 +105,29 @@ class TextIndex:
             return None
         chunk = Chunk.model_validate(points[0].payload)
         return chunk if set(chunk.metadata.allowed_groups).intersection(groups) else None
+
+    def passages(self, doc_id: str, groups: list[str], *, maximum=5000) -> list[Chunk]:
+        """Export borné des passages réellement indexés, filtrés avant lecture."""
+        if not groups:
+            return []
+        found, offset = [], None
+        while True:
+            points, offset = self.client.scroll(
+                self.collection,
+                scroll_filter=self.acl(groups, doc_id),
+                limit=100,
+                offset=offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+            for point in points:
+                chunk = Chunk.model_validate(point.payload)
+                if chunk.document_id == doc_id and set(chunk.metadata.allowed_groups).intersection(
+                    groups
+                ):
+                    found.append(chunk)
+                if len(found) > maximum:
+                    raise Unavailable("Export trop volumineux ; réduire le document.")
+            if offset is None:
+                break
+        return sorted(found, key=lambda c: (c.page, c.start, c.passage_id))

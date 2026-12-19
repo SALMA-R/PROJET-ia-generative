@@ -393,3 +393,30 @@ réussis, **150,96 s**. Preuves : `artifacts/recovery-20261209/release-tests.xml
 et son journal. Le recontrôle UI isolé compte 27 réussites. Le lanceur a été
 rejoué : services existants réutilisés, accents corrigés, santé API/Swagger/UI
 HTTP 200 ; Ollama `/api/ps` vide. Aucun modèle ne reste chargé pour cette validation.
+
+
+## Addendum — correction globale du 10 décembre 2026
+
+Le [rapport actualisé des 25 livrables](RAPPORT_CORRECTION_GLOBALE.md) fait foi pour
+l’état après cette correction. Les preuves et observations datées ci-dessus
+restent conservées comme historique.
+
+Écarts de code traités depuis l’audit : routage français naturel dans LangGraph,
+séparation de la sous-question documentaire, budgets globaux 3 MCP/6 modèles/60 s,
+réutilisation des consultations à la reprise, composition automatique d’un
+brouillon à partir des sources validées, chat natif avec photo, thème commun et
+navigation sans radios. Le SDK python-telegram-bot remplace par défaut le
+transport personnalisé, conservé en secours ; aucun bot réel n’est encore connecté.
+Les workers ont un device CPU/CUDA explicite, vérifient la VRAM et mesurent la RAM
+Linux/cgroup, mais leur exécution sur GPU reste non validée.
+
+La demande réelle RAG/MCP/brouillon a réussi en 55,509 s (3 modèles, 2 MCP), avec
+la citation du manuel synthétique P100 page 1, sans approbation automatique.
+La campagne Edge couvre six vues principales et sept résolutions ; une analyse
+détaillée reste accessible sous Paramètres. La suite de livraison compte 257
+réussites, 0 échec, 7 ignorés et 10 sous-tests réussis.
+
+Restent notamment : corpus 30–50 (2 PDF uniques présents, aucune figure extraite),
+vrais VLM/CLIP, 800–1 500 triplets vérifiés, adaptation et comparaison réelles,
+150 scénarios revus/exécutés, bot réseau, PostgreSQL/MinIO/Compose, quotas et
+provenance de toutes les versions d’exécution. Ces exigences ne sont pas closes.

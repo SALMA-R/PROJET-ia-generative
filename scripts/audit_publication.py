@@ -1,9 +1,12 @@
 """Audit des fichiers suivis et de l'historique Git, sans secrets en sortie."""
 
+import argparse
 import json
 import re
 import subprocess
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 PATTERNS = [
     re.compile(rb"gh[pousr]_[A-Za-z0-9]{30,}"),
@@ -20,7 +23,19 @@ def git(*args):
 def private_path(name):
     path = name.replace("\\", "/").strip('"').lower()
     return (
-        path.startswith((".venv/", "data/private/", "data/raw/uploads/", "models/"))
+        path.startswith(
+            (
+                ".venv/",
+                "data/private/",
+                "data/professor/",
+                "data/volumes/",
+                "data/raw/uploads/",
+                "models/",
+                "logs/",
+                "artifacts/",
+                "mlruns/",
+            )
+        )
         and not path.endswith(".gitkeep")
         or path
         in {
@@ -31,12 +46,14 @@ def private_path(name):
             ".streamlit/secrets.toml",
         }
         or path.endswith((".db", ".sqlite", ".sqlite3", ".pem", ".key"))
+        or (path.startswith(".env.") and path != ".env.example")
+        or path.endswith((".safetensors", ".gguf", ".pt", ".pth", ".onnx", ".ckpt", ".tflite"))
         or "/__pycache__/" in path
         or path.startswith("projet ia generative/")
     )
 
 
-def run():
+def run(target=None):
     known = []
     credentials = Path("artifacts/demo-credentials.json")
     if credentials.exists():
@@ -95,19 +112,24 @@ def run():
         blob = file.read_bytes()
         if any(secret in blob for secret in known) or any(p.search(blob) for p in PATTERNS):
             issues.append({"scope": "worktree_secret", "path": name})
+    day = datetime.now(ZoneInfo("Africa/Casablanca")).date()
     result = {
-        "date": "2026-12-02",
+        "date": day.isoformat(),
         "history_and_index_blobs_inspected": inspected,
         "tracked_files": len(list(filter(None, tracked))),
         "issues": issues,
         "scope": "reachable_git_history_index_and_public_worktree_known_tokens_and_key_patterns",
         "limitations": "Heuristiques ciblées ; ne garantit pas l'absence de tout secret inconnu.",
     }
-    target = Path("docs/checks/publication-audit-20261202.json")
+    target = target or Path(f"docs/checks/publication-audit-{day:%Y%m%d}.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 1 if issues else 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(run())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    raise SystemExit(run(args.output))

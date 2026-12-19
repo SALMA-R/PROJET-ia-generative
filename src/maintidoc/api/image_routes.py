@@ -42,6 +42,17 @@ def image_router(
     def capabilities(user: user_dep):
         return {
             "execution_mode": service.vlm.execution_mode,
+            "reason": (
+                "VLM désactivé par la configuration locale ; les poids visuels "
+                "doivent être acquis avec autorisation et la RAM doit être suffisante."
+                if service.vlm.execution_mode == "disabled"
+                else "VLM configuré ; disponibilité et preuves contrôlées à chaque analyse."
+            ),
+            "minimum_free_gib": getattr(service.vlm, "minimum_free_gib", None),
+            "cache_manifest_present": bool(
+                getattr(service.vlm, "cache", None)
+                and (service.vlm.cache / "cache-manifest.json").is_file()
+            ),
             "model_id": service.vlm.model_id,
             "max_photo_bytes": PhotoOptions().max_bytes,
             "formats": ["image/jpeg", "image/png"],

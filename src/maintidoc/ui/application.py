@@ -1,14 +1,18 @@
-"""Point de composition du tableau de bord MaintiDoc, sans chargement de modèle."""
+"""Composition de l'interface ; connexion validée par FastAPI avant tout accès privé."""
 
 import json
 import os
 from hashlib import sha256
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import streamlit as st
 
 from maintidoc.ui.client import APIClient, APIError
-from maintidoc.ui.pages import PAGES, RENDERERS
+from maintidoc.ui.design import wordmark
+from maintidoc.ui.login import render_login
+from maintidoc.ui.navigation import new_chat, render_navigation
+from maintidoc.ui.pages import RENDERERS
 from maintidoc.ui.theme import inject_css
 
 
@@ -18,11 +22,69 @@ def clear_private_state():
             del st.session_state[key]
 
 
-def logout():
+def invalidate_login():
     clear_private_state()
+    st.session_state.md_private_chat = []
+    st.session_state.pop("md_authenticated_identity", None)
+    st.session_state.pop("md_permissions", None)
+    st.session_state.pop("md_login_error", None)
+
+
+def logout():
+    invalidate_login()
     st.session_state.md_token = ""
     st.session_state.md_demo_role = "Saisie manuelle"
-    st.session_state.pop("md_permissions", None)
+    st.session_state.pop("md_identity", None)
+
+
+def identity_key(api, token):
+    return sha256(f"{api}:{token}".encode()).hexdigest()
+
+
+def verified_user(api, token):
+    try:
+        _ = urlsplit(api).port  # Valide aussi les ports et les adresses IPv6 mal formées.
+        client = APIClient(api, token)
+    except ValueError:
+        raise APIError("Adresse de l’API invalide. Vérifiez la configuration avancée.") from None
+    user = client.get("/me")
+    if (
+        not isinstance(user, dict)
+        or not isinstance(user.get("name"), str)
+        or not user["name"]
+        or not isinstance(user.get("groups"), list)
+        or not user["groups"]
+        or not all(isinstance(group, str) and group for group in user["groups"])
+        or type(user.get("can_ingest", False)) is not bool
+    ):
+        raise APIError("Le service d'identité a renvoyé une réponse inattendue.")
+    return client, user
+
+
+def permissions(user):
+    return user["name"], tuple(sorted(user["groups"])), user.get("can_ingest", False)
+
+
+def submit_login(api, token):
+    invalidate_login()
+    if not token:
+        return "Saisissez votre jeton d’accès ou sélectionnez un compte de démonstration."
+    try:
+        _, user = verified_user(api, token)
+    except APIError as exc:
+        message = (
+            "Jeton d’accès invalide ou non autorisé. Vérifiez votre compte et réessayez."
+            if exc.status in {401, 403}
+            else str(exc)
+        )
+        st.session_state.md_login_error = message
+        return message
+    fingerprint = identity_key(api, token)
+    st.session_state.md_authenticated_identity = fingerprint
+    st.session_state.md_identity = fingerprint
+    st.session_state.md_permissions = permissions(user)
+    st.session_state.md_page = "Assistant IA"
+    return None
 
 
 def main():
@@ -34,114 +96,79 @@ def main():
     )
     st.markdown(inject_css(), unsafe_allow_html=True)
     credentials = {}
-    demo = os.getenv("MAINTIDOC_UI_DEMO_LOGIN", "false").lower() == "true"
-    if demo:
+    if os.getenv("MAINTIDOC_UI_DEMO_LOGIN", "false").lower() == "true":
         try:
-            data = json.loads(
-                Path("artifacts/demo-credentials.json").read_text(encoding="utf-8-sig")
-            )
+            data = json.loads(Path("artifacts/demo-credentials.json").read_text("utf-8-sig"))
             credentials = {k: v for k, v in data.items() if isinstance(v, str)}
         except (OSError, ValueError, AttributeError):
             pass
-    with st.sidebar:
-        st.markdown(
-            '<div class="md-brand"><span class="md-monogram">MD</span>'
-            "<div><strong>MaintiDoc</strong><small>Espace de maintenance</small></div></div>",
-            unsafe_allow_html=True,
-        )
-    identity_slot = st.sidebar.container()
-    navigation_slot = st.sidebar.container()
-    context_slot = st.sidebar.container()
-    connection_slot = st.sidebar.container()
-    connected = bool(st.session_state.get("md_token"))
-    if not connected:
-        st.caption("DOCUMENTATION • MAINTENANCE • DÉCISIONS CONTRÔLÉES")
-        st.title("Bienvenue sur MaintiDoc")
-        st.write("Assistant documentaire multimodal et agentique pour la maintenance.")
-    connection_parent = connection_slot if connected else st.container(border=True)
-    with connection_parent:
-        with st.expander("Changer de compte" if connected else "Connexion", expanded=not connected):
-            with st.expander("Configuration avancée", expanded=False):
-                api = st.text_input(
-                    "Adresse de l'API",
-                    value=os.getenv("MAINTIDOC_APP_API_URL", "http://127.0.0.1:8003"),
-                    key="md_api",
-                )
-            if credentials:
 
-                def select_identity():
-                    st.session_state.md_token = credentials.get(st.session_state.md_demo_role, "")
-                    clear_private_state()
+    def select_identity():
+        st.session_state.md_token = credentials.get(st.session_state.md_demo_role, "")
+        invalidate_login()
 
-                st.selectbox(
-                    "Compte de démonstration",
-                    ["Saisie manuelle"] + list(credentials),
-                    key="md_demo_role",
-                    on_change=select_identity,
-                )
-                st.caption("Mode local explicite · les permissions restent vérifiées par FastAPI.")
-            token = st.text_input("Jeton personnel", type="password", key="md_token").strip()
-            st.button("Se connecter", type="primary", width="stretch")
-    identity = sha256(f"{api}:{token}".encode()).hexdigest()
-    if st.session_state.get("md_identity") != identity:
-        clear_private_state()
-        st.session_state.md_identity = identity
-    if not token:
-        st.write(
-            "MaintiDoc réunit vos manuels, les preuves documentaires et "
-            "les demandes de maintenance dans un espace sécurisé."
-        )
-        st.info("Sélectionnez votre compte de démonstration ou saisissez votre jeton personnel.")
-        cols = st.columns(3)
-        for column, title, body in zip(
-            cols,
-            ["Interroger", "Vérifier", "Décider"],
-            [
-                "Retrouver les passages utiles dans les documents autorisés.",
-                "Consulter les pages et figures citées, avec leurs limites.",
-                "Approuver explicitement chaque création de ticket.",
-            ],
-            strict=True,
-        ):
-            with column, st.container(border=True):
-                st.subheader(title)
-                st.write(body)
+    api = st.session_state.get(
+        "md_api", os.getenv("MAINTIDOC_APP_API_URL", "http://127.0.0.1:8003")
+    ).strip()
+    token = st.session_state.get("md_token", "").strip()
+    fingerprint = identity_key(api, token)
+    if not token or st.session_state.get("md_authenticated_identity") != fingerprint:
+        render_login(credentials, select_identity, submit_login)
         return
     try:
-        client = APIClient(api, token)
-        user = client.get("/me")
+        client, user = verified_user(api, token)
     except APIError as exc:
-        clear_private_state()
-        st.error(str(exc))
+        invalidate_login()
+        st.session_state.md_login_error = (
+            "Votre session n’est plus autorisée. Connectez-vous à nouveau."
+            if exc.status in {401, 403}
+            else str(exc)
+        )
+        render_login(credentials, select_identity, submit_login)
         return
-    permissions = (user["name"], tuple(sorted(user["groups"])), bool(user.get("can_ingest")))
-    if st.session_state.get("md_permissions") != permissions:
+    if st.session_state.get("md_permissions") != permissions(user):
         clear_private_state()
-        st.session_state.md_permissions = permissions
-    with identity_slot:
+        st.session_state.md_permissions = permissions(user)
+    with st.sidebar:
+        st.markdown(wordmark(), unsafe_allow_html=True)
+        st.button(
+            "Nouvelle conversation",
+            icon=":material/add_comment:",
+            on_click=new_chat,
+            width="stretch",
+            type="secondary",
+        )
+        render_navigation()
+        st.divider()
+        from maintidoc.ui.conversation import sidebar
+
+        sidebar(client)
+        st.divider()
         st.write("**" + user["name"] + "**")
         st.caption(" · ".join(user["groups"]))
         st.caption(
             "Importation autorisée" if user.get("can_ingest") else "Consultation documentaire"
         )
-    with navigation_slot:
-        symbols = ["▦", "◌", "▧", "▤", "⚒", "⚙"]
-        page = st.radio(
-            "Navigation",
-            PAGES,
-            key="md_page",
-            index=PAGES.index("Assistant IA"),
-            label_visibility="collapsed",
-            format_func=lambda name: f"{symbols[PAGES.index(name)]}  {name}",
-        )
-        st.button("Se déconnecter", on_click=logout, width="stretch")
+        st.button("Se déconnecter", icon=":material/logout:", on_click=logout, width="stretch")
+        with st.expander("Changer de compte", expanded=False):
+            if credentials:
+                st.selectbox(
+                    "Compte de démonstration",
+                    ["Saisie manuelle", *credentials],
+                    key="md_demo_role",
+                    index=None,
+                    on_change=select_identity,
+                )
+            st.text_input(
+                "Jeton personnel", type="password", key="md_token", on_change=invalidate_login
+            )
+            with st.expander("Configuration avancée", expanded=False):
+                st.text_input("Adresse de l'API", key="md_api", on_change=invalidate_login)
+            st.caption("Le changement d’identité efface le contexte et nécessite une connexion.")
+            st.button("Ouvrir la page de connexion", on_click=invalidate_login, width="stretch")
+    page = st.session_state.get("md_page", "Assistant IA")
     try:
-        if page == "Assistant IA":
-            from maintidoc.ui.conversation import sidebar
-
-            with context_slot:
-                sidebar(client)
-        RENDERERS[page](client, user)
+        RENDERERS.get(page, RENDERERS["Assistant IA"])(client, user)
     except APIError as exc:
         st.error(str(exc))
         st.info("Vous pouvez continuer sur une autre page. Aucune réponse ni action n'est simulée.")

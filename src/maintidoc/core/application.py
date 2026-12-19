@@ -1,6 +1,7 @@
 """Options V3/V4 indépendantes des profils documentaires V1."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -13,6 +14,7 @@ class ApplicationOptions(BaseSettings):
     telegram_bindings: Path = Path("configs/telegram-bindings.json")
     telegram_token: SecretStr = SecretStr("")
     telegram_enable: bool = False
+    telegram_transport: Literal["ptb", "httpx"] = "ptb"
     api_url: str = "http://127.0.0.1:8003"
     object_backend: str = "local"
     object_root: Path = Path("data/private/objects")
